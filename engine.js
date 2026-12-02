@@ -6,17 +6,17 @@
 (function (root) {
   "use strict";
 
-  /* Type chart from the creature bible: Wave > Hearth > Moss > Wave, plus
-     Storm > Wave, Stone > Storm, Bog > Stone, Hearth > Bog. Glimmer and Star
-     beat each other (no Star Púcas yet). */
+  /* Type chart signed off by Mark, 21 Nov 2026 (claude/PUCAS_ROSTER.md):
+     every type is Strong vs 2 and Careful of 2. Glimmer and Star beat each other. */
   var TYPES = {
-    wave:    { name: "Wave",    col: "#3fb7a6", dark: "#13453f", beats: ["hearth"],         gem: "Sapphire" },
-    hearth:  { name: "Hearth",  col: "#ef7a3a", dark: "#5a2414", beats: ["moss", "bog"],    gem: "Ruby" },
-    moss:    { name: "Moss",    col: "#8bbf52", dark: "#2c4318", beats: ["wave"],           gem: "Emerald" },
-    storm:   { name: "Storm",   col: "#8fb6d9", dark: "#2a4460", beats: ["wave"],           gem: "Pearl" },
-    stone:   { name: "Stone",   col: "#a9a39a", dark: "#46423c", beats: ["storm"],          gem: "Quartz" },
-    bog:     { name: "Bog",     col: "#b0803a", dark: "#4a3416", beats: ["stone"],          gem: "Amber" },
-    glimmer: { name: "Glimmer", col: "#b98ae0", dark: "#45305e", beats: ["star"],           gem: "Opal" }
+    wave:    { name: "Wave",    col: "#3fb7a6", dark: "#13453f", beats: ["hearth", "stone"],  gem: "Sapphire" },
+    hearth:  { name: "Hearth",  col: "#ef7a3a", dark: "#5a2414", beats: ["moss", "bog"],      gem: "Ruby" },
+    moss:    { name: "Moss",    col: "#8bbf52", dark: "#2c4318", beats: ["wave", "bog"],      gem: "Emerald" },
+    storm:   { name: "Storm",   col: "#8fb6d9", dark: "#2a4460", beats: ["wave", "hearth"],   gem: "Pearl" },
+    stone:   { name: "Stone",   col: "#a9a39a", dark: "#46423c", beats: ["storm", "glimmer"], gem: "Quartz" },
+    bog:     { name: "Bog",     col: "#b0803a", dark: "#4a3416", beats: ["stone", "star"],    gem: "Amber" },
+    glimmer: { name: "Glimmer", col: "#b98ae0", dark: "#45305e", beats: ["star", "moss"],     gem: "Opal" },
+    star:    { name: "Star",    col: "#e9d57a", dark: "#4a4220", beats: ["glimmer", "storm"], gem: "Diamond" }
   };
   function beats(a, b) { return TYPES[a].beats.indexOf(b) >= 0; }
 
@@ -52,19 +52,19 @@
                   moves: [mv("Dig Dig", 1, 10, "Digs up a little stone."), mv("Stone Roll", 2, 30, "Takes 10 less next turn.", "guard")] },
     cairnback:  { no: "014", name: "Cairnback",  ga: "broc",        say: "bruck",         type: "stone",   stage: 2, puff: 80,  rarity: 2, line: "cairnie", kind: "Young badger",      home: "The drumlin hills, Monaghan",
                   moves: [mv("Rock Bump", 1, 20, "A bump with its stony back."), mv("Cairn Crash", 2, 60, "Down come the stones.")] },
-    brocmor:    { no: "015", name: "Brocmór",    ga: "Broc Mór",    say: "bruck MORE",    type: "stone",   stage: 3, puff: 120, rarity: 4, line: "cairnie", kind: "Great badger",      home: "The drumlin hills, Monaghan",
+    brocmor:    { no: "015", name: "Brocmór",    ga: "Broc Mór",    say: "bruck MORE",    type: "stone",   stage: 3, puff: 120, rarity: 3, line: "cairnie", kind: "Great badger",      home: "The drumlin hills, Monaghan",
                   moves: [mv("Stone Wall", 1, 30, "Takes 10 less next turn.", "guard"), mv("Landslide", 3, 105, "The whole hill rumbles.")] },
     bogbop:     { no: "016", name: "Bogbop",     ga: "cnádán",      say: "KNAW-dawn",     type: "bog",     stage: 1, puff: 50,  rarity: 1, line: "bogbop",  kind: "Natterjack toad",   home: "The Bog Heart, Offaly",
                   moves: [mv("Croak", 1, 10, "A very loud croak."), mv("Bog Splat", 2, 30, "Mud! The other Púca's next move does 10 less.", "mist")] },
     bogbellow:  { no: "017", name: "Bogbellow",  ga: "cnádán",      say: "KNAW-dawn",     type: "bog",     stage: 2, puff: 80,  rarity: 2, line: "bogbop",  kind: "Young toad",        home: "The Bog Heart, Offaly",
                   moves: [mv("Big Croak", 1, 20, "So loud the reeds shake."), mv("Mud Wave", 2, 60, "A wave of soft bog mud.")] },
-    monog:      { no: "018", name: "Mónóg",      ga: "Mónóg",       say: "MOE-nogue",     type: "bog",     stage: 3, puff: 120, rarity: 4, line: "bogbop",  kind: "Bog keeper",        home: "The Bog Heart, Offaly",
+    monog:      { no: "018", name: "Mónóg",      ga: "Mónóg",       say: "MOE-nogue",     type: "bog",     stage: 3, puff: 120, rarity: 3, line: "bogbop",  kind: "Bog keeper",        home: "The Bog Heart, Offaly",
                   moves: [mv("Peat Puff", 1, 30, "The other Púca's next move does 10 less.", "mist"), mv("Bog Flood", 3, 105, "The bog rises up.")] },
     puffle:     { no: "019", name: "Puffle",     ga: "puifín",      say: "PWIF-een",      type: "storm",   stage: 1, puff: 50,  rarity: 1, line: "puffle",  kind: "Puffin chick",      home: "The causeway cliffs, Antrim",
                   moves: [mv("Peck", 1, 10, "A tiny peck."), mv("Gust", 2, 30, "A gust of sea wind.")] },
     gustbeak:   { no: "020", name: "Gustbeak",   ga: "puifín",      say: "PWIF-een",      type: "storm",   stage: 2, puff: 80,  rarity: 2, line: "puffle",  kind: "Young puffin",      home: "The causeway cliffs, Antrim",
                   moves: [mv("Wing Flap", 1, 20, "Flap flap flap!"), mv("Sea Squall", 2, 60, "A squall off the sea.")] },
-    toirni:     { no: "021", name: "Toirní",     ga: "Toirní",      say: "TUR-nee",       type: "storm",   stage: 3, puff: 120, rarity: 4, line: "puffle",  kind: "Thunder puffin",    home: "The causeway cliffs, Antrim",
+    toirni:     { no: "021", name: "Toirní",     ga: "Toirní",      say: "TUR-nee",       type: "storm",   stage: 3, puff: 120, rarity: 3, line: "puffle",  kind: "Thunder puffin",    home: "The causeway cliffs, Antrim",
                   moves: [mv("Thunder Dive", 1, 30, "Dives like a bolt."), mv("Storm Call", 3, 105, "Calls up the whole storm.")] },
     mactire:    { no: "022", name: "Mac Tíre",   ga: "mac tíre",    say: "mok TEER-eh",   type: "glimmer", stage: 3, puff: 140, rarity: 5, line: "mactire", kind: "Grey wolf (Mythic)", home: "Brownshill, Carlow", mythic: 1,
                   moves: [mv("Moon Howl", 1, 30, "The other Púca's next move does 10 less.", "mist"), mv("Silver Run", 3, 110, "Runs like moonlight on the hills.")] },
@@ -82,12 +82,12 @@
   function st(no, lives, loves, habit, fact, legend) { return { no: no, lives: lives, loves: loves, habit: habit, fact: fact, legend: legend }; }
   var STORY = {
     dabbit: st("001", "Rock pools under the cliffs of the Wild North, Donegal", "Sliding down wet rocks into the sea", "Keeps a favourite pebble tucked under its arm, even when asleep", "Real otters hold hands while they sleep so they don't drift apart.", "The Dobharchú guards the loughs of the north-west. It only shows itself to children who are kind to the water."),
-    sparkit: st("002", "A warm den by the cave at Rathcroghan, Roscommon", "Curling up in warm turf ashes", "Its tail tip glows just before it sneezes", "A fox can hear a mouse squeak from 100 metres away.", "Long ago, bright creatures came out of the cave at Rathcroghan. Cruachan is the one who stayed to guard the doorway."),
+    sparkit: st("002", "A warm den by the cave at Rathcroghan, Roscommon", "Curling up in warm turf ashes", "Its tail tip glows just before it sneezes", "A fox can hear a mouse squeak from 100 metres away.", "Long ago, bright creatures came out of the cave at Rathcroghan. Cruachan stayed to keep the fire burning at the cave mouth, so every traveller can find the way."),
     mossnub: st("003", "Under the lone hawthorn tree in the Old Woods", "Beetles and fallen apples", "Rolls up into a ball when it laughs", "A hedgehog has about 5,000 spines.", "Nobody cuts a lone hawthorn, because Whitethorn sleeps in its roots and keeps the doorway open."),
     splashtail: st("004", "The rock pools and sea caves of the Wild North, Donegal", "Racing the waves back to shore", "Wears its lucky pebble on a cord and checks it is still there", "Otters can close their ears and noses when they dive under the water.", "Splashtail practises guarding the rock pools every evening, getting ready to become the Dobharchú."),
     dobharchu: st("005", "Deep, quiet loughs in the north-west of Ireland", "Moonlit swims and children who are kind to the water", "Its glowing stone shines brighter when someone nearby is sad", "Otters live along rivers, lakes and coasts all over Ireland.", "Old stories from Glenade Lough tell of a great water-hound. Ours guards the loughs and only shows itself to kind children."),
     emberbrush: st("006", "The grassy mounds around the cave at Rathcroghan, Roscommon", "Chasing its own glowing tail", "Its tail flickers brighter when it is excited", "Young foxes leave home in their first autumn to find a place of their own.", "Emberbrush keeps watch at the cave mouth on cold nights, learning the old songs of the doorway."),
-    cruachan: st("007", "The cave gate at Rathcroghan, Roscommon", "Telling old stories by the turf fire", "Curls its tail around itself like a warm blanket", "Rathcroghan in Roscommon was the royal seat of Connacht, home of Queen Medb in the old tales.", "Long ago, bright creatures came out of the cave at Rathcroghan. Cruachan is the one who stayed to guard the doorway."),
+    cruachan: st("007", "The cave gate at Rathcroghan, Roscommon", "Telling old stories by the turf fire", "Curls its tail around itself like a warm blanket", "Rathcroghan in Roscommon was the royal seat of Connacht, home of Queen Medb in the old tales.", "Long ago, bright creatures came out of the cave at Rathcroghan. Cruachan stayed to keep the fire burning at the cave mouth, so every traveller can find the way."),
     thornback: st("008", "Under the hawthorn hedges of the Old Woods", "Haws, the red hawthorn berries", "Shakes off petals like confetti when it laughs", "Hawthorn flowers are called May blossom because they open in May.", "Every spring Thornback's back bursts into blossom, just like the lone hawthorn where Whitethorn sleeps."),
     hopsy: st("010", "The wide grassy plains of the Curragh, Kildare", "Moonlit races across the grass", "Its ears glow lilac when it is happy", "A baby hare is called a leveret. It is born with fur and its eyes open.", "Hares see the doorways to Wild Éire first. Some say they can hear the stars."),
     moonhopper: st("011", "The Curragh, Kildare", "Jumping over moonbeams", "Stamps its foot to say hello", "Hares do not live in burrows. They rest in a dip in the grass called a form.", "On the night of a full moon, Moonhopper hops higher than the hawthorn trees."),
@@ -95,7 +95,7 @@
     cairnie: st("013", "A sett in the drumlin hills of Monaghan", "Digging, worms and blackberries", "Collects shiny stones and lines them up", "Badgers keep their homes, called setts, clean and bring in fresh bedding.", "Cairnie helps build the dry stone walls that keep Wild Éire's fields safe."),
     cairnback: st("014", "The drumlin hills of Monaghan", "Stacking stones into little cairns", "Grows tiny stones on its back like a wall", "A badger's sett can have lots of tunnels and many doors.", "Every stone on Cairnback's back is from a wall it helped to mend."),
     brocmor: st("015", "Under the oldest hill in Monaghan", "Moss beds and long naps", "Moss grows on its stones like a crown", "Broc is the Irish word for badger, and mór means big.", "Brocmór guards the old stone circles and keeps them standing."),
-    bogbop: st("016", "Bog pools in the Bog Heart, Offaly", "Puddles, beetles and singing at night", "Its croak sounds like a drum: bop, bop, bop!", "The natterjack is Ireland's only toad.", "On warm nights, Bogbop sings the bog awake."),
+    bogbop: st("016", "Bog pools in the Bog Heart, Offaly", "Puddles, beetles and singing at night", "Its croak sounds like a drum: bop, bop, bop!", "The natterjack is Ireland's only toad. Real ones only live in Kerry and Wexford.", "On warm nights, Bogbop sings the bog awake."),
     bogbellow: st("017", "The Bog Heart, Offaly", "Mud baths", "Puffs up its throat like a balloon when it sings", "Natterjack toads walk and run instead of hopping.", "Bogbellow's song can be heard all across the bog."),
     monog: st("018", "The deepest part of the Bog Heart", "Bog cotton and long, slow days", "Grows reeds like a little hat", "Bogs grow very slowly, about 1 millimetre a year.", "Mónóg keeps the bog's secrets, buried deep and safe."),
     puffle: st("019", "The causeway cliffs of Antrim", "Small fish and windy days", "Waddles when it walks and zooms when it flies", "A puffin can carry lots of small fish in its beak at once.", "Puffle races the gulls along the giant's stepping stones."),
@@ -134,6 +134,7 @@
     quartz:   { name: "Quartz",   icon: "quartz", img: "gem-quartz.png",   d: "Put it on any of your Púcas: +1 gem. On a Stone Púca its moves also do +10.", gem: "stone" },
     amber:    { name: "Amber",    icon: "amber", img: "gem-amber.png",    d: "Put it on any of your Púcas: +1 gem. On a Bog Púca its moves also do +10.", gem: "bog" },
     opal:     { name: "Opal",     icon: "opal", img: "gem-opal.png",     d: "Put it on any of your Púcas: +1 gem. On a Glimmer Púca its moves also do +10.", gem: "glimmer" },
+    diamond:  { name: "Diamond",  icon: "diamond", img: "gem-diamond.png", d: "Put it on any of your Púcas: +1 gem. On a Star Púca its moves also do +10.", gem: "star" },
     water:    { name: "Rest Well Water", icon: "water", img: "help-water.png", d: "+30 Puff for a Púca that is waiting.", bench: 30 },
     pebble:   { name: "Lucky Pebble", img: "toy-pebble.png", d: "Your Púca's next move does +10.", power: 10 },
     tune:     { name: "Proin's Tune", icon: "tune", img: "help-tune.png", d: "A tune so lovely the other Púca swaps out for one that is waiting." },
@@ -147,10 +148,10 @@
   };
 
   /* Where each card goes on the table: on your Púca out front, on the other Púca, or anywhere. */
-  var TARGET = { oatcake: "mine", honey: "mine", berries: "mine", emerald: "mine", sapphire: "mine", ruby: "mine", pearl: "mine", quartz: "mine", amber: "mine", opal: "mine",
+  var TARGET = { oatcake: "mine", honey: "mine", berries: "mine", emerald: "mine", sapphire: "mine", ruby: "mine", pearl: "mine", quartz: "mine", amber: "mine", opal: "mine", diamond: "mine",
     mist: "theirs", wisp: "any", den: "any", water: "bench", pebble: "mine", tune: "theirs", fish: "mine", apple: "mine", pinecone: "theirs",
     setanta: "theirs", hound: "mine", conchobar: "any", gigi: "any" };
-  var GEM_OF = { wave: "sapphire", hearth: "ruby", moss: "emerald", storm: "pearl", stone: "quartz", bog: "amber", glimmer: "opal" };
+  var GEM_OF = { wave: "sapphire", hearth: "ruby", moss: "emerald", storm: "pearl", stone: "quartz", bog: "amber", glimmer: "opal", star: "diamond" };
   /* Normal (big-kid) mode uses trading-card gems: one gem card a turn goes ON a Púca
      and stays there. Moves need that many gems on the Púca out front; gems are not used
      up. Swapping sends 1 gem home. A free Emerald arrives whenever you have no gem
@@ -194,6 +195,14 @@
   var PACK_ORDER = ["#a1", "hopsy", "#b1", "cairnie", "#a2", "bogbop", "puffle", "#b2", "moonhopper", "cairnback",
     "bogbellow", "gustbeak", "mactire", "gealach", "brocmor", "monog", "toirni", "mor"];
   var LEGEND_AT = { 6: "setanta", 9: "gigi", 12: "hound", 15: "conchobar" };
+  /* Story Púcas (signed off 1 Dec 2026): never in a pack. A kid gets the card when they
+     read its book, like Blue with The Hawthorn Door. Boireann's card art is cut out later. */
+  var STORY_CARDS = { boireann: { book: "burrenBear", title: "The Burren Bear", name: "Boireann" } };
+  function storyCardsReady(read, own) {
+    return Object.keys(STORY_CARDS).filter(function (id) {
+      return read && read[STORY_CARDS[id].book] && CARDS[id] && !(own && own[id]);
+    });
+  }
   var HELP_TURN = ["apple", "water", "pebble", "tune", "honey", "berries", "mist", "fish", "pinecone", "oatcake", "wisp", "den"];
 
   function madeIds(families) {
@@ -210,7 +219,7 @@
   function waitingFor(puca, own, families) {
     var made = madeIds(families);
     return packOrder(puca).filter(function (id) {
-      return made.indexOf(id) >= 0 && !(own && own[id]) && CARDS[id] && CARDS[id].line !== puca;
+      return made.indexOf(id) >= 0 && !(own && own[id]) && CARDS[id] && CARDS[id].line !== puca && !STORY_CARDS[id];
     });
   }
   /* n = packs opened so far (this pack is number n + 1). */
@@ -661,7 +670,7 @@
     puffFor: puffFor, MON_GEMS: MON_GEMS, isGem: isGem, tcg: tcg, gemTargets: gemTargets, attach: attach,
     MAX_GEMS: MAX_GEMS, TARGET: TARGET, GEM_OF: GEM_OF, isGrow: isGrow, growTargets: growTargets, grow: grow, prevOf: P_LINE_PREV, HAND_MAX: HAND_MAX, PACK_PRICE: PACK_PRICE, WIN_POINTS: WIN_POINTS,
     stageFor: stageFor, myCard: myCard, others: others, starterDeck: starterDeck, packPath: packPath, packContents: packContents,
-    packsToLegendary: packsToLegendary, packsToPuca: packsToPuca, packsAhead: packsAhead, waitingFor: waitingFor, madeIds: madeIds, FAMILIES: FAMILIES, TOTAL_PUCAS: TOTAL_PUCAS, PACK_SIZE: PACK_SIZE, helpList: helpList, shuffle: shuffle,
+    packsToLegendary: packsToLegendary, packsToPuca: packsToPuca, packsAhead: packsAhead, waitingFor: waitingFor, madeIds: madeIds, STORY_CARDS: STORY_CARDS, storyCardsReady: storyCardsReady, FAMILIES: FAMILIES, TOTAL_PUCAS: TOTAL_PUCAS, PACK_SIZE: PACK_SIZE, helpList: helpList, shuffle: shuffle,
     ruaTeam: ruaTeam, ruaLittle: ruaLittle, newMatch: newMatch, front: front, card: card, dmgFor: dmgFor,
     canMove: canMove, placeToken: placeToken, usePouch: usePouch, pouchBlock: pouchBlock, effGems: effGems, POUCH_MAX: POUCH_MAX, useMove: useMove, canSwap: canSwap, pickNext: pickNext, swap: swap, helpBlock: helpBlock, playHelp: playHelp,
     pass: pass, benchAlive: benchAlive, aiNext: aiNext, aiStep: aiStep };

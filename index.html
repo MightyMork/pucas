@@ -82,7 +82,7 @@ h1{font-size:30px}h2{font-size:22px}
 .tbadge{width:22px;height:22px;border-radius:50%;background:var(--tcol);border:2px solid var(--ink);display:inline-flex;align-items:center;justify-content:center;flex:none;vertical-align:middle}
 .tbadge svg{width:13px;height:13px}
 .tc .art{height:118px;border:3px solid var(--tdark);outline:1px solid var(--tcol);background-size:cover;background-position:50% 62%;position:relative;overflow:hidden;flex:none}
-.tc .art img{position:absolute;left:50%;bottom:4px;height:92%;transform:translateX(-50%)}
+.tc .art img{position:absolute;left:50%;bottom:4px;height:92%;width:auto;max-width:94%;object-fit:contain;object-position:50% 100%;transform:translateX(-50%)}
 .tc .wh{font-size:10px;color:#d9cdb3;text-align:center}
 .tc .mv{display:flex;align-items:center;gap:6px;background:rgba(243,230,204,.07);border-radius:4px;padding:3px 5px}
 .tc .mv .c{width:30px;display:flex;gap:3px;justify-content:center;flex:none}
@@ -928,7 +928,8 @@ const TICON = {
   storm: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 13a4 4 0 0 1 1-8 6 6 0 0 1 11 2 3 3 0 0 1 0 6z" fill="#1a2a3a"/><path d="M12 13l-3 5h3l-2 4 5-6h-3l2-3z" fill="#1a2a3a"/></svg>',
   stone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l3-8 5-3 6 3 2 8z" fill="#2a2620"/><path d="M9 11l3-1" stroke="#a9a39a" stroke-width="1.5"/></svg>',
   bog: '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="18" rx="9" ry="3" fill="#2a1c0a"/><path d="M8 17V8M12 17V5M16 17V9" stroke="#2a1c0a" stroke-width="2"/><rect x="11" y="3" width="2" height="4" fill="#2a1c0a"/></svg>',
-  glimmer: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2 7 7 3-7 3-2 7-2-7-7-3 7-3z" fill="#2a1a3e"/></svg>'
+  glimmer: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2 7 7 3-7 3-2 7-2-7-7-3 7-3z" fill="#2a1a3e"/></svg>',
+  star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5-4.9-4.5 6.6-.8z" fill="#3a3214"/></svg>'
 };
 const HICON = {
   wisp: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="14" r="9" fill="#7fe0cf" opacity=".35"/><circle cx="16" cy="14" r="5" fill="#3fb7a6"/><circle cx="14" cy="12" r="2" fill="#e8fffb"/><path d="M16 19c-1 4-4 6-6 9M16 19c1 3 3 5 5 7" stroke="#3fb7a6" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
@@ -941,6 +942,7 @@ const HICON = {
   quartz: gemSvg("#d9d4cc", "#6f6a62", "#ffffff"),
   amber: gemSvg("#e0962a", "#7a4a10", "#ffe2a8"),
   opal: gemSvg("#c9a8f0", "#5a3a80", "#e8fff8"),
+  diamond: gemSvg("#eef4ff", "#5b6b8f", "#ffffff"),
   water: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C11 11 7 15 7 20a9 9 0 0 0 18 0c0-5-4-9-9-17z" fill="#5fb7e8" stroke="#1f5f8a" stroke-width="2"/><path d="M12 19a4 4 0 0 0 4 5" stroke="#e8f6ff" stroke-width="2" fill="none"/></svg>',
   tune: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 24V7l14-3v16" stroke="#3b2a10" stroke-width="2.5" fill="none"/><ellipse cx="9" cy="24" rx="4" ry="3" fill="#3b2a10"/><ellipse cx="23" cy="21" rx="4" ry="3" fill="#3b2a10"/></svg>'
 };
@@ -1144,7 +1146,14 @@ function cardsHTML() {
   ${list.length ? "" : `<p class="sub" style="text-align:center">No Púcas match. <button class="link" data-act="cfclear">Show all</button></p>`}
   <div class="grid">${list.map((x, i) => `<button data-act="holdcol" data-i="${i}">${tcard(x, { mine: x === id })}</button>`).join("")}</div>
   <h2 style="margin-top:18px">Help cards (${Object.values(help).reduce((a, b) => a + b, 0)})</h2><p class="sub">All your Help cards go in your deck.</p>
-  <div class="grid">${helpKeys.map((k, i) => `<button data-act="holdhelp" data-i="${i}" style="text-align:center">${hcard(k)}<div class="px" style="color:var(--gold);font-size:20px">× ${help[k]}</div></button>`).join("")}</div>`;
+  <div class="grid">${helpKeys.map((k, i) => `<button data-act="holdhelp" data-i="${i}" style="text-align:center">${hcard(k)}<div class="px" style="color:var(--gold);font-size:20px">× ${help[k]}</div></button>`).join("")}</div>${storyCardsHTML()}`;
+}
+/* Story Púcas: they come from books, never from packs. */
+function storyCardsHTML() {
+  const read = K().read || {};
+  return `<h2 style="margin-top:18px">📖 Story Púcas</h2><p class="sub">These Púcas never come in packs. Read their book to meet them.</p>` +
+    Object.keys(P.STORY_CARDS).map(id => { const s = P.STORY_CARDS[id], got = !!read[s.book];
+      return `<div class="panel" style="display:flex;gap:12px;align-items:center"><div style="font-size:34px">${got ? "🐻" : "🔒"}</div><div><b>${s.name}</b><br><span class="sub">${got ? `You read ${s.title}! ${s.name} has joined your cards. (Its card picture is still to be cut out.)` : `Read ${s.title} to meet ${s.name}.`}</span></div></div>`; }).join("");
 }
 function packsHTML() {
   const k = K(), d = deck();
@@ -1356,7 +1365,7 @@ function matchHelp() {
 }
 function gemPop() { const on = [...document.querySelectorAll("#sk" + VIEW + " .sk.on")]; if (on.length) dropGem(on[on.length - 1], "#2fbf71"); SFX.gem(); }
 function bc(p) { return p > .5 ? "" : p > .25 ? "mid" : "low"; }
-const GEMCOL = { wave: "#3a7bdc", hearth: "#e0435a", moss: "#2fbf71", storm: "#eef2f7", stone: "#d9d4cc", bog: "#e0962a", glimmer: "#c9a8f0" };
+const GEMCOL = { wave: "#3a7bdc", hearth: "#e0435a", moss: "#2fbf71", storm: "#eef2f7", stone: "#d9d4cc", bog: "#e0962a", glimmer: "#c9a8f0", star: "#eef4ff" };
 function pips(mon, small) {
   if (!M || M.mode !== "normal" || mon.out) return "";
   return `<div class="pips${small ? " sm" : ""}" aria-label="${mon.gems} gems">${mon.gemTypes.map(t => `<i style="background:${GEMCOL[t]}"></i>`).join("")}${mon.gems ? "" : '<span>0</span>'}</div>`;
@@ -1375,7 +1384,7 @@ function tagTo(i) {
   return `✨`;
 }
 /* ---------- card board v2: real cards, moves + gems on the card, much more motion ---------- */
-const GEMIMG = { wave: "sapphire", hearth: "ruby", moss: "emerald", storm: "pearl", stone: "quartz", bog: "amber", glimmer: "opal" };
+const GEMIMG = { wave: "sapphire", hearth: "ruby", moss: "emerald", storm: "pearl", stone: "quartz", bog: "amber", glimmer: "opal", star: "diamond" };
 const REDUCE = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
 const buzz = ms => { try { if (!REDUCE() && navigator.vibrate) navigator.vibrate(ms); } catch (e) {} };
 function anim(el, kf, o) { if (!el || REDUCE() || !el.animate) return null; try { return el.animate(kf, o); } catch (e) { return null; } }

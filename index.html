@@ -623,8 +623,8 @@ h1{font-size:30px}h2{font-size:22px}
 .moment [hidden]{display:none!important}
 .coin.hare .cf{display:none}.coin.hare .cb{transform:none}
 .coin .cf,.coin .cb{background:none!important;border:0!important;box-shadow:none!important}
-.coin .pxcoin{position:absolute;inset:0;width:100%!important;height:100%!important;shape-rendering:crispEdges}
-.coin .av{position:absolute;left:50%;bottom:13%;translate:-50% 0;width:30px!important;height:30px!important;border-radius:0;border:3px solid #6b4a0e!important}
+.coin .pxcoin{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain;filter:drop-shadow(0 6px 8px #0007)}
+.coin .av{position:absolute;left:auto;right:-8%;bottom:-6%;translate:none;width:40px!important;height:40px!important;border-radius:50%;border:3px solid #e8b93a!important;box-shadow:0 2px 6px #0008}
 .moment h1{font:700 34px 'Pixelify Sans',monospace;color:var(--gold);margin:0;text-shadow:3px 3px 0 #000}
 .moment .pair{display:flex;align-items:center;justify-content:center;gap:18px}
 .moment .pair img{height:130px;image-rendering:pixelated}
@@ -1752,16 +1752,8 @@ const ruaAv = px => `<span class="av" style="background-image:url(img/av/rua.jpg
 /* A pixel-art Punt coin: round gold with a dark rim, and a harp or a hare in the middle */
 const HARP_PX = [".X..........", ".XX.........", ".X.X........", ".X.XX.......", ".X.X.XX.....", ".X.X.X.X....", ".X.X.X.XX...", ".X.X.X.X.X..", ".X.X.X.X.XX.", ".X.X.X.X.XX.", ".X.X.X.X.XX.", ".XXXXXXXXXX."];
 const HARE_PX = ["..XXX....XXX..", "..XXX....XXX..", "..XXX....XXX..", "..XXX....XXX..", "..XXXX..XXXX..", "..XXXXXXXXXX..", "..XXXXXXXXXX..", "..XX.XXXX.XX..", "..XXXXXXXXXX..", "..XXXX..XXXX..", "...XXXXXXXX...", "....XXXXXX...."];
-function pxCoin(bits) {
-  const N = 26, c = (N - 1) / 2; let h = "";
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    const d = Math.hypot(x - c, y - c); if (d > 12.9) continue;
-    const col = d > 11.6 ? "#7a5410" : d > 10.2 ? "#e8b93a" : (x + y < 16 ? "#ffe9a0" : x + y > 34 ? "#c9961f" : "#f2c94c");
-    h += `<rect x="${x}" y="${y}" width="1" height="1" fill="${col}"/>`;
-  }
-  const w = bits[0].length, ox = Math.round((N - w) / 2), oy = 2;
-  bits.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === "X") h += `<rect x="${ox + x}" y="${oy + y}" width="1" height="1" fill="#6b4a0e"/>`; }));
-  return `<svg class="pxcoin" viewBox="0 0 ${N} ${N}" aria-hidden="true">${h}</svg>`;
+function pxCoin(px) { /* the Punt coin from Gemini (Art drops › Drop 2): harp on the front, hare on the back */
+  return `<img class="pxcoin" src="img/${px === HARE_PX ? "punt-hare" : "punt-harp"}.png" alt="" draggable="false">`;
 }
 const SECOND_NOTE = "Going second gets a bonus gem and an extra card.";
 /* Who goes first? Little: you do, always. Other matches: flip the Punt with Rua. Returns 0 (you) or 1 (Rua). */

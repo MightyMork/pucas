@@ -8,13 +8,10 @@
 <link rel="manifest" href="app.webmanifest">
 <link rel="icon" href="icons/rua-favicon-64.png">
 <link rel="apple-touch-icon" href="icons/rua-apple-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
 <style>
 /* Numbers in the pixel font: its 5, 8 and 2 look like S and 8, so digits 0-9 are drawn in Andika (the reading font).
    Words keep the pixel look. If this font can't load, the pixel font draws the digits as before. */
-@font-face{font-family:"PxDigits";font-weight:400 600;font-display:swap;src:url(https://fonts.gstatic.com/s/andika/v27/mem_Ya6iyW-LwqgwarYQ.woff2) format("woff2");unicode-range:U+0030-0039}
-@font-face{font-family:"PxDigits";font-weight:700 900;font-display:swap;src:url(https://fonts.gstatic.com/s/andika/v27/mem8Ya6iyW-Lwqg40ZMFVZ0b.woff2) format("woff2");unicode-range:U+0030-0039}
 :root{--navy:#121B33;--night:#1c1a2e;--ink:#f3e6cc;--cream:#fff4d6;--soft:#b9afd0;--gold:#E3B23C;--line:#4a4370;--emer:#2fbf71}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
@@ -737,6 +734,8 @@ h1{font-size:30px}h2{font-size:22px}
 .dmgpop{position:absolute;right:6px;top:-6px;font:700 15px 'Andika',sans-serif;color:#ffe08a;text-shadow:0 1px 0 #000,0 0 4px #000;pointer-events:none;z-index:5}
 .dmgpop.dn{color:#ff8f80}
 </style>
+<link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <div id="pbar"><a class="pback" href="/donrifamily/" aria-label="Back to Donrí">‹ Donrí</a><span class="sp" id="pwho"></span><span id="psync" aria-live="polite"></span><button data-act="grown" aria-label="Grown-ups">Grown-ups ⚙</button></div>
@@ -2914,5 +2913,12 @@ document.addEventListener("click", e => {
 
 render();
 </script>
+<!-- Field Guide look (signed off 3 Dec 2026): pixel icons, motion, Wild Éire regions, Slate theme -->
+<script src="pix.js"></script>
+<script src="fx.js"></script>
+<script src="regions.js"></script>
+<script src="wild.js"></script>
+<script src="theme.js"></script>
+<script>render();</script>
 </body>
 </html>

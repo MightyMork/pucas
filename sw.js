@@ -1,7 +1,7 @@
 // Púcas Cards service worker: pages and scripts fresh when online (saved copy when offline),
-// pictures from the saved copy. Only this game's own files under /pucas/; Microsoft, OneDrive and ntfy are never touched.
-const CACHE = "pucas-v21";
-self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "app.webmanifest", "engine.js", "link.js", "icons/rua-icon-192.png", "icons/rua-icon-512.png"].map(u => new Request(u, {cache:"reload"})))).then(() => self.skipWaiting())); });
+// styles too; pictures and fonts from the saved copy. Only this game's own files under /pucas/; Microsoft, OneDrive and ntfy are never touched.
+const CACHE = "pucas-v22";
+self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "app.webmanifest", "engine.js", "link.js", "pix.js", "fx.js", "regions.js", "wild.js", "theme.js", "fx.css", "theme.css", "fonts.css", "img/pucas-logo.png", "icons/rua-icon-192.png", "icons/rua-icon-512.png"].map(u => new Request(u, {cache:"reload"})))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("pucas-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
   const req = e.request; if (req.method !== "GET") return;
@@ -10,7 +10,7 @@ self.addEventListener("fetch", e => {
     e.respondWith(fetch(new Request(req.url, {cache:"no-cache", credentials:"same-origin"})).then(res => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then(x => x.put("./", c)); } return res; }).catch(() => caches.match("./")));
     return;
   }
-  if (/\.(js|webmanifest)$/.test(url.pathname)) {
+  if (/\.(js|css|webmanifest)$/.test(url.pathname)) {
     e.respondWith(fetch(req, {cache:"no-cache"}).then(res => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then(x => x.put(req, c)); } return res; }).catch(() => caches.match(req)));
     return;
   }

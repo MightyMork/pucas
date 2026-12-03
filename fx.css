@@ -1,0 +1,81 @@
+/* Shared prototype layer: pixel icons in place, gem-card type badges, and the motion pieces.
+   Themes set the variables at the top of theme.css. */
+:root{--disp:"PxDigits",'Pixelify Sans',monospace;--fx-a:#e3b23c;--fx-b:#fff4d6;--fx-ink:#1f1428;--rib-bg:#000c;--rib-ink:var(--fx-a)}
+img,.tc .art,.hero,.lart{image-rendering:pixelated}
+
+/* one display font per look (numbers stay in Andika digits, as in the live game) */
+h1,h2,.px,.logo,.cb .w,.tc .nm,.tc .pf,.tc .ft,.tc .mine,.tc .mv .p,.hc .nm,.hc .kind,.hc .ft,.lc .kind,.lc .nm,.lc .ft,.sb .hd b,.sb .k,.sb .ft,
+#pbar b,.turnpill,.growrib,.leftpop b,.stamp,.gm-say,.winm .wm-title,.drawpop h2,.hand-over h1,.hand-over .big,.bignum2,.banner2,.zzz2,.wcard .wn{font-family:var(--disp)!important}
+
+/* pixel icons sit nicely in every context */
+.pi{vertical-align:-.22em}
+.vsb .pi,.fxc .pi,.bz .pi{width:1.25em;height:1.25em;vertical-align:-.3em}
+.cico .pi{width:16px;height:16px;vertical-align:-3px}
+.tagto .pi,.fl-grow .pi{width:18px;height:18px}
+.wcard .wn .pi{width:18px;height:18px}
+.btn .pi{width:24px;height:24px;vertical-align:-5px}
+.btn.small .pi{width:20px;height:20px}
+.pcw.outf::after{content:"PUFFED OUT";padding-left:40px;background:#000b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23b58cf0' d='M2 2h6v1H2zM6 3h2v1H6zM5 4h2v1H5zM4 5h2v1H4zM3 6h2v1H3zM2 7h7v1H2zM11 8h5v1h-5zM13 9h2v1h-2zM12 10h2v1h-2zM11 11h5v1h-5z'/%3E%3C/svg%3E") 10px 50%/24px no-repeat}
+.stamp .pi{width:24px;height:24px;margin-right:4px}
+
+/* gem cards carry their type so they're easy to match to a Púca */
+.hc.gemc{background:var(--tcol);position:relative}
+.hc.gemc .in{border-color:var(--tdark)}
+.hc .kind.gk{display:flex;align-items:center;gap:6px;letter-spacing:1px;font-size:13px;color:var(--tdark);font-weight:700}
+.gtb{width:26px;height:26px;border-radius:50%;border:2px solid var(--tdark);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.gtb svg{width:16px;height:16px}
+.hc .pic{position:relative}
+.gcorner{position:absolute;right:-12px;top:-12px;width:46px;height:46px;border-radius:50%;border:3px solid #1f1428;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #0006;z-index:2}
+.gcorner svg{width:28px!important;height:28px!important}
+.gty svg{shape-rendering:crispEdges}
+
+/* motion pieces */
+.px-part{position:absolute;z-index:8;width:7px;height:7px;background:var(--c);pointer-events:none;transform:translate(-50%,-50%);box-shadow:0 0 0 1px #0006}
+.px-part.trail{box-shadow:none;z-index:7}
+.px-ring{position:absolute;z-index:7;width:44px;height:44px;border:4px solid var(--c);outline:2px solid #fff8;pointer-events:none;transform:translate(-50%,-50%) rotate(45deg)}
+.px-flash{position:absolute;z-index:7;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,var(--c) 55%,transparent 72%);pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:screen}
+.proj2{position:absolute;z-index:9;width:40px;height:40px;display:flex;align-items:center;justify-content:center;pointer-events:none;transform:translate(-50%,-50%);
+ background:radial-gradient(circle,#fff 0 24%,var(--c) 46%,color-mix(in srgb,var(--c) 40%,transparent) 62%,transparent 72%);filter:drop-shadow(0 0 6px var(--c))}
+.proj2 svg{width:22px;height:22px}
+.impact{position:absolute;z-index:9;width:64px;height:64px;pointer-events:none;transform:translate(-50%,-50%);
+ background:conic-gradient(from 22deg,#fff 0 12%,transparent 0 25%,#fff 0 37%,transparent 0 50%,#fff 0 62%,transparent 0 75%,#fff 0 87%,transparent 0);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 6px var(--c))}
+.screenflash{position:absolute;inset:0;z-index:8;background:#fff;pointer-events:none;mix-blend-mode:overlay}
+.bignum2{position:absolute;z-index:10;display:flex;flex-direction:column;align-items:center;pointer-events:none;white-space:nowrap;font-style:normal;transform:translate(-50%,-50%);line-height:1}
+.bignum2 b{display:inline-block;font-size:62px;color:#fff;text-shadow:3px 0 0 var(--fx-ink),-3px 0 0 var(--fx-ink),0 3px 0 var(--fx-ink),0 -3px 0 var(--fx-ink),3px 3px 0 var(--fx-ink),-3px 3px 0 var(--fx-ink),3px -3px 0 var(--fx-ink),-3px -3px 0 var(--fx-ink),0 6px 0 #0007}
+.bignum2{flex-direction:row;flex-wrap:wrap;justify-content:center;width:220px}
+.bignum2 small{flex-basis:100%;text-align:center;margin-top:2px}
+.bignum2 small{display:inline-block;font:700 18px 'Andika',sans-serif;color:var(--fx-ink);background:var(--fx-a);padding:2px 10px;border:3px solid var(--fx-ink)}
+.bignum2.strong b{color:var(--fx-a);font-size:76px}
+.bignum2.heal b{color:#7dffb0}
+.banner2{position:fixed;left:0;right:0;z-index:40;transform:translateY(-50%);pointer-events:none;display:flex;justify-content:center}
+.bn-rib{width:100%;padding:12px 0;background:var(--rib-bg);text-align:center;border-block:3px solid var(--rib-line,var(--fx-a))}
+.bn-t{display:inline-flex;font-size:42px;line-height:1;color:var(--rib-ink);text-shadow:3px 3px 0 #000,-2px -2px 0 #000}
+.bn-t span{display:inline-block}
+.banner2.r .bn-t{color:#d8b8ff}
+.bn-sp{position:fixed;width:20px;height:20px}
+.gsp{position:absolute;z-index:9;width:16px;height:16px;transform:translate(-50%,-50%);pointer-events:none}
+.artglow{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at 12% 30%,var(--c),transparent 60%);mix-blend-mode:screen}
+.dust{position:absolute;z-index:7;width:12px;height:12px;background:#e8e2f0;box-shadow:4px 0 0 #e8e2f0,0 4px 0 #cfc8dd,4px 4px 0 #cfc8dd;opacity:.9;pointer-events:none;transform:translate(-50%,-50%)}
+.zzz2{position:absolute;z-index:8;font-size:30px;color:#d8b8ff;text-shadow:2px 2px 0 #000;pointer-events:none;opacity:0}
+.px-conf i{position:absolute;top:-24px;animation:none!important}
+
+/* new cards */
+.dp2 .dcards{perspective:900px}
+.dc2{position:relative;will-change:transform}
+.dc2 .tcw{zoom:.62}
+.dflip{position:relative;transform-style:preserve-3d}
+.dff,.dfb{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.dfb{position:absolute;inset:0;transform:rotateY(180deg)}
+.dff{position:relative;overflow:hidden}
+.dshine{position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,#fff9,transparent);pointer-events:none;opacity:0}
+.dp2.still .dflip{transform:none}
+.dp2 h2 span{display:inline-block}
+
+/* every pressable answers a tap */
+.btn,.pxb,.tile,.who,.chip,.wcard,.hfan>button,.mv.live{transition:transform 140ms var(--ease-o,ease-out),filter 140ms ease-out}
+@media (prefers-reduced-motion:reduce){.dust,.px-part,.bn-sp{display:none}}
+/* the real logo */
+.logoh{margin:4px 0 6px;line-height:0}
+.logoh .logoimg{width:min(300px,78vw);height:auto;image-rendering:pixelated;filter:drop-shadow(0 4px 0 #0006)}
+.cb .logoimg{width:200px;height:auto;image-rendering:pixelated}
+.cb .in{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}

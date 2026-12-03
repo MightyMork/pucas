@@ -30,46 +30,66 @@
     mossnub:    { no: "003", name: "Mossnub",    ga: "gráinneog",    say: "GRAWN-yog",       type: "moss",   stage: 1, puff: 50,  rarity: 1, line: "mossnub", kind: "Hedgehog",         home: "The Old Woods, Leitrim",
                   moves: [mv("Apple Bonk", 1, 10, "A friendly bonk with a red apple."), mv("Roll Up", 2, 30, "Rolls into a spiky ball. Takes 10 less next turn.", "guard")] },
     splashtail: { no: "004", name: "Splashtail", ga: "madra uisce",  say: "MOD-ruh ISH-keh", type: "wave",   stage: 2, puff: 80,  rarity: 2, line: "dabbit",  kind: "Young otter",      home: "The Wild North, Donegal",
-                  moves: [mv("Pebble Sling", 1, 20, "Flicks its lucky pebble. Never misses."), mv("Tide Rush", 2, 60, "Rides a wave in.")] },
+                  moves: [mv("Pebble Sling", 2, 30, "Flicks its lucky pebble. Never misses."), mv("Tide Rush", 3, 50, "Rides a wave in.")] },
     dobharchu:  { no: "005", name: "Dobharchú",  ga: "an Dobharchú", say: "un DOW-ar-koo",   type: "wave",   stage: 3, puff: 120, rarity: 4, line: "dabbit",  kind: "Water-hound",      home: "The loughs of the north-west",
-                  moves: [mv("Lough Guard", 1, 30, "Stands firm. Takes 10 less next turn.", "guard"), mv("Rolling Wave", 3, 105, "A great wave rolls in.")] },
+                  moves: [mv("Lough Guard", 3, 40, "Stands firm. Takes 10 less next turn.", "guard"), mv("Rolling Wave", 4, 95, "A great wave rolls in.")] },
     emberbrush: { no: "006", name: "Emberbrush", ga: "sionnach",     say: "SHUN-ukh",        type: "hearth", stage: 2, puff: 80,  rarity: 2, line: "sparkit", kind: "Young fox",        home: "The Cave Plains, Roscommon",
-                  moves: [mv("Quick Pounce", 1, 20, "Fast as a flicker."), mv("Ember Burst", 2, 60, "A burst of warm sparks.")] },
+                  moves: [mv("Quick Pounce", 2, 30, "Fast as a flicker."), mv("Ember Burst", 3, 50, "A burst of warm sparks.")] },
     cruachan:   { no: "007", name: "Cruachan",   ga: "Cruachan",     say: "KROO-uh-khun",    type: "hearth", stage: 3, puff: 120, rarity: 4, line: "sparkit", kind: "Fire fox",         home: "The cave gate at Rathcroghan",
-                  moves: [mv("Cave Glow", 1, 30, "A warm glow. Gets 10 Puff back.", "heal"), mv("Turf Fire", 3, 105, "A sweep of glowing sparks.")] },
+                  moves: [mv("Cave Glow", 3, 40, "A warm glow. Gets 10 Puff back.", "heal"), mv("Turf Fire", 4, 95, "A sweep of glowing sparks.")] },
     thornback:  { no: "008", name: "Thornback",  ga: "gráinneog",    say: "GRAWN-yog",       type: "moss",   stage: 2, puff: 80,  rarity: 2, line: "mossnub", kind: "Young hedgehog",   home: "The Old Woods, Leitrim",
-                  moves: [mv("Thorn Poke", 1, 20, "A quick, prickly poke."), mv("Blossom Roll", 2, 60, "Rolls into a spiky ball. Takes 10 less next turn.", "guard")] },
+                  moves: [mv("Thorn Poke", 2, 30, "A quick, prickly poke."), mv("Blossom Roll", 3, 50, "Rolls into a spiky ball. Takes 10 less next turn.", "guard")] },
     whitethorn: { no: "009", name: "Whitethorn", ga: "Sceach Gheal", say: "SHKAKH yal",      type: "moss",   stage: 3, puff: 120, rarity: 4, line: "mossnub", kind: "Guardian hedgehog", home: "The lone hawthorn",
-                  moves: [mv("Hedge Shield", 1, 30, "A wall of thorns. Takes 10 less next turn.", "guard"), mv("Petal Storm", 3, 105, "A shower of hawthorn petals.")] },
+                  moves: [mv("Hedge Shield", 3, 40, "A wall of thorns. Takes 10 less next turn.", "guard"), mv("Petal Storm", 4, 95, "A shower of hawthorn petals.")] },
     /* New families for testing: stand-in art, names still to check */
     hopsy:      { no: "010", name: "Hopsy",      ga: "giorria",     say: "GIR-ee-uh",     type: "glimmer", stage: 1, puff: 50,  rarity: 1, line: "hopsy",   kind: "Baby hare",         home: "The Curragh, Kildare",
                   moves: [mv("Hop Skip", 1, 10, "A bouncy little hop."), mv("Starlight", 2, 30, "Twinkly light. Pick up a card.", "draw")] },
     moonhopper: { no: "011", name: "Moonhopper", ga: "giorria",     say: "GIR-ee-uh",     type: "glimmer", stage: 2, puff: 80,  rarity: 2, line: "hopsy",   kind: "Young hare",        home: "The Curragh, Kildare",
-                  moves: [mv("Moon Leap", 1, 20, "A leap as high as the moon."), mv("Starlight Rain", 2, 60, "Falling stars. Pick up a card.", "draw")] },
+                  moves: [mv("Moon Leap", 2, 30, "A leap as high as the moon."), mv("Starlight Rain", 3, 50, "Falling stars. Pick up a card.", "draw")] },
     gealach:    { no: "012", name: "Gealach",    ga: "an Ghealach", say: "un YAL-ukh",    type: "glimmer", stage: 3, puff: 120, rarity: 4, line: "hopsy",   kind: "Moon hare",         home: "The Curragh, Kildare",
-                  moves: [mv("Silver Hop", 1, 30, "Gets 10 Puff back.", "heal"), mv("Moonbeam", 3, 105, "A beam of pure moonlight.")] },
+                  moves: [mv("Silver Hop", 3, 40, "Gets 10 Puff back.", "heal"), mv("Moonbeam", 4, 95, "A beam of pure moonlight.")] },
     cairnie:    { no: "013", name: "Cairnie",    ga: "broc",        say: "bruck",         type: "stone",   stage: 1, puff: 50,  rarity: 1, line: "cairnie", kind: "Badger cub",        home: "The drumlin hills, Monaghan",
                   moves: [mv("Dig Dig", 1, 10, "Digs up a little stone."), mv("Stone Roll", 2, 30, "Takes 10 less next turn.", "guard")] },
     cairnback:  { no: "014", name: "Cairnback",  ga: "broc",        say: "bruck",         type: "stone",   stage: 2, puff: 80,  rarity: 2, line: "cairnie", kind: "Young badger",      home: "The drumlin hills, Monaghan",
-                  moves: [mv("Rock Bump", 1, 20, "A bump with its stony back."), mv("Cairn Crash", 2, 60, "Down come the stones.")] },
+                  moves: [mv("Rock Bump", 2, 30, "A bump with its stony back."), mv("Cairn Crash", 3, 50, "Down come the stones.")] },
     brocmor:    { no: "015", name: "Brocmór",    ga: "Broc Mór",    say: "bruck MORE",    type: "stone",   stage: 3, puff: 120, rarity: 3, line: "cairnie", kind: "Great badger",      home: "The drumlin hills, Monaghan",
-                  moves: [mv("Stone Wall", 1, 30, "Takes 10 less next turn.", "guard"), mv("Landslide", 3, 105, "The whole hill rumbles.")] },
+                  moves: [mv("Stone Wall", 3, 40, "Takes 10 less next turn.", "guard"), mv("Landslide", 4, 95, "The whole hill rumbles.")] },
     bogbop:     { no: "016", name: "Bogbop",     ga: "cnádán",      say: "KNAW-dawn",     type: "bog",     stage: 1, puff: 50,  rarity: 1, line: "bogbop",  kind: "Natterjack toad",   home: "The Bog Heart, Offaly",
                   moves: [mv("Croak", 1, 10, "A very loud croak."), mv("Bog Splat", 2, 30, "Mud! The other Púca's next move does 10 less.", "mist")] },
     bogbellow:  { no: "017", name: "Bogbellow",  ga: "cnádán",      say: "KNAW-dawn",     type: "bog",     stage: 2, puff: 80,  rarity: 2, line: "bogbop",  kind: "Young toad",        home: "The Bog Heart, Offaly",
-                  moves: [mv("Big Croak", 1, 20, "So loud the reeds shake."), mv("Mud Wave", 2, 60, "A wave of soft bog mud.")] },
+                  moves: [mv("Big Croak", 2, 30, "So loud the reeds shake."), mv("Mud Wave", 3, 50, "A wave of soft bog mud.")] },
     monog:      { no: "018", name: "Mónóg",      ga: "Mónóg",       say: "MOE-nogue",     type: "bog",     stage: 3, puff: 120, rarity: 3, line: "bogbop",  kind: "Bog keeper",        home: "The Bog Heart, Offaly",
-                  moves: [mv("Peat Puff", 1, 30, "The other Púca's next move does 10 less.", "mist"), mv("Bog Flood", 3, 105, "The bog rises up.")] },
+                  moves: [mv("Peat Puff", 3, 40, "The other Púca's next move does 10 less.", "mist"), mv("Bog Flood", 4, 95, "The bog rises up.")] },
     puffle:     { no: "019", name: "Puffle",     ga: "puifín",      say: "PWIF-een",      type: "storm",   stage: 1, puff: 50,  rarity: 1, line: "puffle",  kind: "Puffin chick",      home: "The causeway cliffs, Antrim",
                   moves: [mv("Peck", 1, 10, "A tiny peck."), mv("Gust", 2, 30, "A gust of sea wind.")] },
     gustbeak:   { no: "020", name: "Gustbeak",   ga: "puifín",      say: "PWIF-een",      type: "storm",   stage: 2, puff: 80,  rarity: 2, line: "puffle",  kind: "Young puffin",      home: "The causeway cliffs, Antrim",
-                  moves: [mv("Wing Flap", 1, 20, "Flap flap flap!"), mv("Sea Squall", 2, 60, "A squall off the sea.")] },
+                  moves: [mv("Wing Flap", 2, 30, "Flap flap flap!"), mv("Sea Squall", 3, 50, "A squall off the sea.")] },
     toirni:     { no: "021", name: "Toirní",     ga: "Toirní",      say: "TUR-nee",       type: "storm",   stage: 3, puff: 120, rarity: 3, line: "puffle",  kind: "Thunder puffin",    home: "The causeway cliffs, Antrim",
-                  moves: [mv("Thunder Dive", 1, 30, "Dives like a bolt."), mv("Storm Call", 3, 105, "Calls up the whole storm.")] },
+                  moves: [mv("Thunder Dive", 3, 45, "Dives like a bolt."), mv("Storm Call", 4, 100, "Calls up the whole storm.")] },
+    /* Batch 1 (Mark, 3 Dec 2026): bear, dolphin and pine marten. Data: Donri › Docs › PUCAS_BATCH1_DATA.md.
+       Irish still to proofread. Boireann (144) is the bear line's story card, not in packs. */
+    cubbit:     { no: "024", name: "Cubbit",      ga: "béar",        say: "BAIR",          type: "stone",  stage: 1, puff: 50,  rarity: 1, line: "cubbit",  kind: "Bear cub",          home: "Aillwee Cave, the Burren, Clare",
+                  moves: [mv("Tumble", 1, 10, "Rolls over and bumps right into them."), mv("Burren Hug", 2, 30, "A big bear hug. Takes 10 less next turn.", "guard")] },
+    cavegrumble:{ no: "025", name: "Cavegrumble", ga: "béar",        say: "BAIR",          type: "stone",  stage: 2, puff: 80,  rarity: 2, line: "cubbit",  kind: "Young bear",        home: "Aillwee Cave, the Burren, Clare",
+                  moves: [mv("Grumble", 2, 30, "A low grumble rolls out of the cave."), mv("Shoulder Slam", 3, 50, "Stony shoulders first!")] },
+    mathuin:    { no: "026", name: "Mathúin",     ga: "Mathúin",     say: "MAH-hoon",      type: "stone",  stage: 3, puff: 120, rarity: 3, line: "cubbit",  kind: "Great bear",        home: "Aillwee Cave, the Burren, Clare",
+                  moves: [mv("Limestone Guard", 3, 40, "Curls behind its stony back. Takes 10 less next turn.", "guard"), mv("Burren Quake", 4, 95, "The whole stone pavement shakes.")] },
+    splishy:    { no: "027", name: "Splishy",     ga: "deilf",       say: "delf",          type: "wave",   stage: 1, puff: 50,  rarity: 1, line: "splishy", kind: "Dolphin calf",      home: "Dingle harbour, Kerry",
+                  moves: [mv("Squirt", 1, 10, "A cheeky squirt from its blowhole."), mv("Happy Clicks", 2, 30, "Clicks and whistles. Pick up a card.", "draw")] },
+    surfspin:   { no: "028", name: "Surfspin",    ga: "deilf",       say: "delf",          type: "wave",   stage: 2, puff: 80,  rarity: 2, line: "splishy", kind: "Young dolphin",     home: "Dingle harbour, Kerry",
+                  moves: [mv("Spin Flip", 2, 30, "A spinning leap out of the water."), mv("Surf Crash", 3, 50, "Rides the surf right in.")] },
+    deilf:      { no: "029", name: "Deilf",       ga: "an Deilf",    say: "un DELF",       type: "wave",   stage: 3, puff: 120, rarity: 3, line: "splishy", kind: "Bottlenose dolphin", home: "Dingle harbour, Kerry",
+                  moves: [mv("Harbour Song", 3, 40, "A whistle across the harbour. Gets 10 Puff back.", "heal"), mv("Crest Wave", 4, 95, "Rides the biggest wave in Dingle Bay.")] },
+    scampit:    { no: "030", name: "Scampit",     ga: "cat crainn",  say: "kot KRAN",      type: "hearth", stage: 1, puff: 50,  rarity: 1, line: "scampit", kind: "Pine marten kit",   home: "The Slieve Bloom woods, Laois",
+                  moves: [mv("Nibble", 1, 10, "A tiny, cheeky nibble."), mv("Tree Scamper", 2, 30, "Up and down the tree so fast that the other Púca's next move does 10 less.", "mist")] },
+    branchdash: { no: "031", name: "Branchdash",  ga: "cat crainn",  say: "kot KRAN",      type: "hearth", stage: 2, puff: 80,  rarity: 2, line: "scampit", kind: "Young pine marten", home: "The Slieve Bloom woods, Laois",
+                  moves: [mv("Branch Leap", 2, 30, "Leaps from branch to branch."), mv("Glow Dash", 3, 50, "A dash with its bib glowing bright.")] },
+    catcrainn:  { no: "032", name: "Cat Crainn",  ga: "Cat Crainn",  say: "kot KRAN",      type: "hearth", stage: 3, puff: 120, rarity: 3, line: "scampit", kind: "Tree cat",          home: "The Slieve Bloom woods, Laois",
+                  moves: [mv("Fire Tail Flash", 3, 40, "Its ember tail flashes. The other Púca's next move does 10 less.", "mist"), mv("Ember Glow Rush", 4, 95, "A rush of warm, glowing embers.")] },
     mactire:    { no: "022", name: "Mac Tíre",   ga: "mac tíre",    say: "mok TEER-eh",   type: "glimmer", stage: 3, puff: 140, rarity: 5, line: "mactire", kind: "Grey wolf (Mythic)", home: "Brownshill, Carlow", mythic: 1,
-                  moves: [mv("Moon Howl", 1, 30, "The other Púca's next move does 10 less.", "mist"), mv("Silver Run", 3, 110, "Runs like moonlight on the hills.")] },
+                  moves: [mv("Moon Howl", 3, 45, "The other Púca's next move does 10 less.", "mist"), mv("Silver Run", 4, 95, "Runs like moonlight on the hills.")] },
     mor:        { no: "023", name: "Mór",        ga: "an fia mór",  say: "un FEE-uh MORE", type: "bog",    stage: 3, puff: 140, rarity: 5, line: "mor",     kind: "Giant elk (Mythic)", home: "The Bog Heart, Offaly", mythic: 1,
-                  moves: [mv("Antler Shield", 1, 30, "Takes 10 less next turn.", "guard"), mv("Ancient Stomp", 3, 110, "10,000 years of sleep, one big stomp.")] }
+                  moves: [mv("Antler Shield", 3, 45, "Takes 10 less next turn.", "guard"), mv("Ancient Stomp", 4, 95, "10,000 years of sleep, one big stomp.")] }
   };
   /* Puff changes with the game: big-kid matches use big Puff for long, back-and-forth
      matches; Little mode uses the small numbers (20 Nov 2026). */
@@ -103,6 +123,15 @@
     toirni: st("021", "The stormy sea cliffs of Antrim", "Thunder and big waves", "Little sparks crackle on its wings", "Toirneach is the Irish word for thunder.", "When the sky rumbles over the Sea of Moyle, it is Toirní saying hello."),
     mactire: st("022", "The hills around Brownshill, Carlow", "Running under the moon with friends", "Howls softly to the stars every night", "Mac tíre means wolf in Irish. It means son of the land.", "Wolves are gone from our Ireland, but in Wild Éire the grey wolf still runs. It became Mythic."),
     mor: st("023", "Asleep deep in the Bog Heart, Offaly", "Long, long sleeps", "Its antlers are wider than a car", "The giant Irish elk had antlers up to 3.6 metres wide.", "Mór slept in the bog for 10,000 years. Now it is Mythic, and it woke up to meet you."),
+    cubbit: st("024", "A snug corner of Aillwee Cave, in the Burren", "Rolling down grassy slopes", "Falls asleep in the middle of playing", "Brown bears lived in Ireland long ago. Their bones have been found in caves in the Burren."),
+    cavegrumble: st("025", "The caves under the Burren", "Sniffing out wild honey", "Grumbles when it's happy, too", "Bear cubs are born in the middle of winter, while their mother sleeps in her den."),
+    mathuin: st("026", "The deepest cave in the Burren", "Blue gentians in the spring", "Moss grows on its stones while it naps", "A bear bone found in a cave in Clare shows that people were in Ireland about 12,500 years ago."),
+    splishy: st("027", "The calm water of Dingle harbour", "Racing the waves into the harbour", "Clicks a hello to every seal it meets", "A friendly bottlenose dolphin called Fungie lived in Dingle harbour from 1983 to 2020, and swam beside the boats every day."),
+    surfspin: st("028", "The waves at the mouth of Dingle Bay", "Spinning out of the surf", "Spins three times before it dives", "Dolphins rest one half of their brain at a time, so they can keep swimming while they sleep."),
+    deilf: st("029", "The deep water off Dingle", "Sea-foam and moonlit waves", "Leaves a trail of foam wherever it goes", "Each bottlenose dolphin has its own whistle, a bit like a name."),
+    scampit: st("030", "A hollow tree in the Slieve Bloom woods", "Wild raspberries", "Hides snacks and forgets where", "Pine marten kits are born blind and stay snug in the den for about two months."),
+    branchdash: st("031", "The treetops of the Slieve Bloom woods", "Jumping the gaps between trees", "Never touches the ground if it can help it", "Pine martens chase grey squirrels, and that helps our red squirrels come back."),
+    catcrainn: st("032", "The oldest pine in the Slieve Bloom woods", "Warm sunny branches", "Its tail glows brighter at bedtime", "Cat crainn means \"tree cat\" in Irish, but it is really a cousin of the otter and the badger."),
     whitethorn: st("009", "In the roots of the lone hawthorn tree, in an old fairy fort", "Quiet mornings and the first blossom of May", "Hums so softly the hawthorn flowers sway", "People in Ireland have long left lone hawthorn trees uncut, believing they belong to the fairies.", "Nobody cuts a lone hawthorn, because Whitethorn sleeps in its roots and keeps the doorway open.")
   };
   var LINES = {
@@ -113,11 +142,14 @@
     cairnie: ["cairnie", "cairnback", "brocmor"],
     bogbop:  ["bogbop", "bogbellow", "monog"],
     puffle:  ["puffle", "gustbeak", "toirni"],
+    cubbit:  ["cubbit", "cavegrumble", "mathuin"],
+    splishy: ["splishy", "surfspin", "deilf"],
+    scampit: ["scampit", "branchdash", "catcrainn"],
     mactire: ["mactire"],
     mor:     ["mor"]
   };
   var LINE_ORDER = ["dabbit", "sparkit", "mossnub"];
-  var ALL_LINES = ["dabbit", "sparkit", "mossnub", "hopsy", "cairnie", "bogbop", "puffle"];
+  var ALL_LINES = ["dabbit", "sparkit", "mossnub", "hopsy", "cairnie", "bogbop", "puffle", "cubbit", "splishy", "scampit"];
   var RARITY = { 1: "◆ Common · Gnáth", 2: "◆◆ Uncommon · Annamh", 3: "◆◆◆ Rare · Fíorannamh", 4: "✦ Legendary · Finscéal", 5: "✸ Mythic · Miotas" };
 
   var HELP = {
@@ -140,6 +172,8 @@
     tune:     { name: "Proin's Tune", icon: "tune", img: "help-tune.png", d: "A tune so lovely the other Púca swaps out for one that is waiting." },
     fish:     { name: "Fresh Fish", img: "treat-fish.png", d: "+20 Puff. Wave Púcas love it: +40 instead.", heal: 20, fav: "wave" },
     apple:    { name: "Crab Apple", img: "treat-apple.png", d: "+10 Puff and +1 gem for your Púca out front.", heal: 10, gemPlus: 1 },
+    carrot:   { name: "Proin's Carrots", img: "treat-carrot.png", d: "+20 Puff. Moss Púcas love it: +40 instead.", heal: 20, fav: "moss" },
+    feather:  { name: "Tickle Feather", img: "toy-feather.png", d: "The other Púca giggles so much it loses 1 gem.", gemMinus: 1 },
     pinecone: { name: "Pine Cone", img: "toy-pinecone.png", d: "Bonk! 10 Puff off the other Púca out front.", hit: 10 },
     setanta:  { name: "Setanta", legend: 1, art: "legend-setanta.jpg", d: "Setanta's sliotar flies! 50 Puff off the other Púca out front.", hit: 50 },
     hound:    { name: "Culann's Hound", legend: 1, art: "legend-hound.jpg", d: "The great hound guards your Púca. The next move against it does nothing." },
@@ -149,7 +183,7 @@
 
   /* Where each card goes on the table: on your Púca out front, on the other Púca, or anywhere. */
   var TARGET = { oatcake: "mine", honey: "mine", berries: "mine", emerald: "mine", sapphire: "mine", ruby: "mine", pearl: "mine", quartz: "mine", amber: "mine", opal: "mine", diamond: "mine",
-    mist: "theirs", wisp: "any", den: "any", water: "bench", pebble: "mine", tune: "theirs", fish: "mine", apple: "mine", pinecone: "theirs",
+    mist: "theirs", wisp: "any", den: "any", water: "bench", pebble: "mine", tune: "theirs", fish: "mine", apple: "mine", pinecone: "theirs", carrot: "mine", feather: "theirs",
     setanta: "theirs", hound: "mine", conchobar: "any", gigi: "any" };
   var GEM_OF = { wave: "sapphire", hearth: "ruby", moss: "emerald", storm: "pearl", stone: "quartz", bog: "amber", glimmer: "opal", star: "diamond" };
   /* Normal (big-kid) mode uses trading-card gems: one gem card a turn goes ON a Púca
@@ -187,13 +221,19 @@
     { name: "The badgers", ids: ["cairnie", "cairnback", "brocmor"] },
     { name: "The toads", ids: ["bogbop", "bogbellow", "monog"] },
     { name: "The puffins", ids: ["puffle", "gustbeak", "toirni"] },
-    { name: "The Mythics", ids: ["mactire", "mor"] }
+    { name: "The Mythics", ids: ["mactire", "mor"] },
+    /* Batch 1 (3 Dec 2026) */
+    { name: "The bears", ids: ["cubbit", "cavegrumble", "mathuin"], batch: 1 },
+    { name: "The dolphins", ids: ["splishy", "surfspin", "deilf"], batch: 1 },
+    { name: "The pine martens", ids: ["scampit", "branchdash", "catcrainn"], batch: 1 }
   ];
   var TOTAL_PUCAS = 150;
   /* The order packs hand Púcas out: young forms of the other starters first, babies
      before grown forms, Mythics late. Anything not listed (new families) goes after. */
   var PACK_ORDER = ["#a1", "hopsy", "#b1", "cairnie", "#a2", "bogbop", "puffle", "#b2", "moonhopper", "cairnback",
-    "bogbellow", "gustbeak", "mactire", "gealach", "brocmor", "monog", "toirni", "mor"];
+    "bogbellow", "gustbeak", "mactire", "gealach", "brocmor", "monog", "toirni", "mor",
+    /* Batch 1: babies first, then young, then grown, never three of one family in a row (roster pack order). */
+    "cubbit", "splishy", "scampit", "cavegrumble", "surfspin", "branchdash", "mathuin", "deilf", "catcrainn"];
   var LEGEND_AT = { 6: "setanta", 9: "gigi", 12: "hound", 15: "conchobar" };
   /* Story Púcas (signed off 1 Dec 2026): never in a pack. A kid gets the card when they
      read its book, like Blue with The Hawthorn Door. Boireann's card art is cut out later. */
@@ -204,6 +244,16 @@
     });
   }
   var HELP_TURN = ["apple", "water", "pebble", "tune", "honey", "berries", "mist", "fish", "pinecone", "oatcake", "wisp", "den"];
+  /* Each batch's support cards start turning up in packs once that batch's families are out. */
+  var BATCH_HELP = { 1: ["carrot", "feather"] };
+  var HELP_WITH = { cubbit: "carrot", splishy: "feather" };
+  function helpTurn(families) {
+    var out = HELP_TURN.slice();
+    FAMILIES.slice(0, families == null ? FAMILIES.length : families).forEach(function (f) {
+      if (f.batch && BATCH_HELP[f.batch]) BATCH_HELP[f.batch].forEach(function (k) { if (out.indexOf(k) < 0) out.push(k); });
+    });
+    return out;
+  }
 
   function madeIds(families) {
     var out = []; FAMILIES.slice(0, families == null ? FAMILIES.length : families).forEach(function (f) { out = out.concat(f.ids); });
@@ -232,8 +282,10 @@
     var g = GEM_OF[CARDS[pucas[0] || puca].type];
     cards.push({ k: "help", id: g });
     if (!pucas.length) cards.push({ k: "help", id: GEM_OF[CARDS[puca].type] === g ? "emerald" : GEM_OF[CARDS[puca].type] });
-    var i = n * 3;
-    while (cards.length < PACK_SIZE) cards.push({ k: "help", id: HELP_TURN[i++ % HELP_TURN.length] });
+    var i = n * 3, ht = helpTurn(families);
+    /* A new batch's own support cards come in the packs that bring its first Púcas. */
+    pucas.forEach(function (id) { if (HELP_WITH[id] && cards.length < PACK_SIZE) cards.push({ k: "help", id: HELP_WITH[id] }); });
+    while (cards.length < PACK_SIZE) cards.push({ k: "help", id: ht[i++ % ht.length] });
     return { cards: cards, pucas: pucas, legend: LEGEND_AT[num] || null, double: count === 2, helper: !pucas.length, waiting: wait.length - count };
   }
   /* Look ahead at the next packs, assuming no new Púcas are made in the meantime. */
@@ -286,19 +338,29 @@
              guard: 0, mist: 0, power: 0, freeSwap: false, helpUsed: false, swapped: false, grew: false, token: null, pouch: [], bonusUsed: false };
   }
   function front(s) { return s.mons[s.front]; }
+  /* New gem costs (Mark, 3 Dec 2026): small and big moves cost 1+2 (baby), 2+3 (young), 3+4 (grown and Mythic).
+     Little mode keeps the old costs and powers (pucas-v17) (Mark, 3 Dec 2026). littleOld:false turns that off. */
+  var OLD_LITTLE = { 1: [[1, 10], [2, 30]], 2: [[1, 20], [2, 60]], 3: [[1, 30], [3, 105]], 4: [[1, 30], [3, 110]] };
+  var oldCache = {};
+  function movesOf(m, id) {
+    var c = CARDS[id];
+    if (!(m && m.mode === "little" && m.littleOld)) return c.moves;
+    if (!oldCache[id]) { var t = OLD_LITTLE[c.mythic ? 4 : c.stage]; oldCache[id] = c.moves.map(function (x, i) { return { n: x.n, d: x.d, fx: x.fx, c: t[i][0], p: id === "toirni" && i === 1 ? 105 : t[i][1] }; }); }
+    return oldCache[id];
+  }
   function card(mon) { return CARDS[mon.id]; }
 
   function newMatch(o) {
     var rng = o.rng || Math.random;
     var first = o.first === 1 ? 1 : 0;
-    var m = { mode: o.mode, auto: !!o.auto && o.mode === "normal", rng: rng, first: first, turn: first, round: 1, over: null, events: [],
+    var m = { mode: o.mode, auto: !!o.auto && o.mode === "normal", littleOld: o.littleOld !== false, rng: rng, first: first, turn: first, round: 1, over: null, events: [],
               sides: [mkSide(o.kidTeam, o.mode === "normal" ? o.kidHelp : null, rng, o.mode === "normal" ? o.kidGrow : null, o.mode === "little"),
                       mkSide(o.ruaTeam, o.mode === "normal" ? o.ruaHelp : null, rng, o.mode === "normal" ? o.ruaGrow : null, o.mode === "little")] };
     if (m.mode === "normal") {
       m.sides.forEach(function (s) { s.handMax = NORMAL_HAND; s.gems = 0; s.auto = m.auto; draw(s, 3); });
       var secSide = m.sides[1 - first], sec = secSide.mons[0];
       if (m.auto) { var sg = o.secondGems === undefined ? 1 : o.secondGems; for (var q = 0; q < sg; q++) { sec.gems++; sec.gemTypes.push(CARDS[sec.id].type); } draw(secSide, o.secondCards === undefined ? 1 : o.secondCards); }
-      else { sec.gems = 1; sec.gemTypes.push("moss"); draw(secSide, 1); } // going second: a gem on its Púca and one extra card
+      else { var g2 = o.secondGem === undefined ? 1 : o.secondGem; sec.gems = g2; for (var q2 = 0; q2 < g2; q2++) sec.gemTypes.push("moss"); draw(secSide, 1); } // going second: a gem on its Púca and one extra card
     }
     startTurn(m);
     return m;
@@ -382,7 +444,7 @@
 
   function dmgFor(m, si, mi) {
     var s = m.sides[si], o = m.sides[1 - si];
-    var a = card(front(s)), d = card(front(o)), mvv = a.moves[mi];
+    var a = card(front(s)), d = card(front(o)), mvv = movesOf(m, front(s).id)[mi];
     var dmg = mvv.p, strong = beats(a.type, d.type);
     if (strong) dmg += 10;
     if (o.shield) return { dmg: 0, strong: strong, mist: false, guard: false, power: false, shield: true };
@@ -397,13 +459,13 @@
   function effGems(s) { var f = s.mons[s.front]; return f.gems + (s.token && f.gems < MON_GEMS ? 1 : 0); }
   function canMove(m, mi) {
     var s = m.sides[m.turn];
-    return !m.over && card(front(s)).moves[mi].c <= (tcg(m) ? effGems(s) : s.gems);
+    return !m.over && movesOf(m, front(s).id)[mi].c <= (tcg(m) ? effGems(s) : s.gems);
   }
   function useMove(m, mi) {
     if (!canMove(m, mi)) return null;
     autoPlace(m);
     var si = m.turn, s = m.sides[si], o = m.sides[1 - si];
-    var me = front(s), mvv = card(me).moves[mi], target = front(o);
+    var me = front(s), mvv = movesOf(m, me.id)[mi], target = front(o);
     var r = dmgFor(m, si, mi);
     if (!tcg(m)) s.gems -= mvv.c;
     s.mist = 0; s.power = 0; o.guard = 0; o.shield = false;
@@ -505,6 +567,7 @@
     if (k === "water" && damagedBench(s) < 0) return "No waiting Púca needs puff.";
     if (k === "tune" && !benchAlive(o).length) return "The other side has no one waiting.";
     if (k === "pebble" && s.power) return "Your Púca already has a boost.";
+    if (h.gemMinus && (tcg(m) ? front(o).gems : o.gems) < 1) return "The other Púca has no gems to lose.";
     return null;
   }
   /* Which of your Púcas a gem card can go on. */
@@ -560,6 +623,10 @@
       if (rest >= 0) { s.mons[rest].out = false; s.mons[rest].puff = 40; ev.back = s.mons[rest].id; }
       else { var gg = Math.min(40, f.max - f.puff); f.puff += gg; ev.heal = gg; }
     }
+    if (h.gemMinus) {
+      if (tcg(m)) { var of2 = front(o), lose = Math.min(h.gemMinus, of2.gems); of2.gems -= lose; of2.gemTypes.splice(of2.gemTypes.length - lose, lose); ev.gemMinus = lose; ev.target = of2.id; }
+      else { var lose2 = Math.min(h.gemMinus, o.gems); o.gems -= lose2; ev.gemMinus = lose2; }
+    }
     if (h.hit) { var t = front(o); t.puff = Math.max(0, t.puff - h.hit); ev.hit = h.hit; ev.target = t.id; }
     if (h.draw) ev.drew = draw(s, h.draw);
     if (k === "mist") o.mist = 10;
@@ -582,9 +649,9 @@
     var si = m.turn, s = m.sides[si], o = m.sides[1 - si], f = front(s), fc = card(f), of = front(o), oc = card(of);
     var rng = m.rng;
     if (m.mode === "little") {
-      var big = fc.moves[1];
+      var big = movesOf(m, f.id)[1];
       if (s.gems >= big.c && rng() < 0.6) return { a: "move", mi: 1 };
-      if (s.gems >= fc.moves[0].c) return { a: "move", mi: 0 };
+      if (s.gems >= movesOf(m, f.id)[0].c) return { a: "move", mi: 0 };
       return { a: "pass" };
     }
     var beaten = beats(oc.type, fc.type);
@@ -636,10 +703,12 @@
         if (k === "berries" && f.max - f.puff >= 10) return { a: "help", i: i };
         if (k === "den" && wantSwap && (tcg(m) ? f.gems < 2 : s.gems < 2)) return { a: "help", i: i };
         if (k === "mist" && (tcg(m) ? of.gems : o.gems) >= 1) return { a: "help", i: i };
-        if (h.gem && !tcg(m) && (h.gem === fc.type || fc.moves[1].c === s.gems + 1)) return { a: "help", i: i };
+        if (h.gem && !tcg(m) && (h.gem === fc.type || movesOf(m, f.id)[1].c === s.gems + 1)) return { a: "help", i: i };
         if (h.gem) continue;
         if (k === "pebble" || k === "pinecone" || k === "water" || k === "apple") return { a: "help", i: i };
         if (k === "fish" && f.max - f.puff >= 20) return { a: "help", i: i };
+        if (k === "carrot" && f.max - f.puff >= 20) return { a: "help", i: i };
+        if (k === "feather" && (tcg(m) ? of.gems : o.gems) >= 1) return { a: "help", i: i };
         if (k === "tune" && beats(oc.type, fc.type)) return { a: "help", i: i };
         if (k === "wisp" && s.hand.length <= 2) return { a: "help", i: i };
       }
@@ -649,7 +718,7 @@
     var kills = aff.filter(function (j) { return dmgFor(m, si, j).dmg >= of.puff; });
     if (kills.length) return { a: "move", mi: kills[0] };
     if (aff.indexOf(1) >= 0) return { a: "move", mi: 1 };
-    if (!tcg(m) && s.gems + 1 === fc.moves[1].c && s.gems < MAX_GEMS && rng() < 0.4) return { a: "pass" };
+    if (!tcg(m) && s.gems + 1 === movesOf(m, f.id)[1].c && s.gems < MAX_GEMS && rng() < 0.4) return { a: "pass" };
     if (aff.indexOf(0) >= 0) return { a: "move", mi: 0 };
     return { a: "pass" };
   }
@@ -667,10 +736,10 @@
 
   var API = { TYPES: TYPES, CARDS: CARDS, STORY: STORY, LINES: LINES, LINE_ORDER: LINE_ORDER, HELP: HELP, RARITY: RARITY,
     ALL_LINES: ALL_LINES, beats: beats, packsTo: packsTo, damagedBench: damagedBench,
-    puffFor: puffFor, MON_GEMS: MON_GEMS, isGem: isGem, tcg: tcg, gemTargets: gemTargets, attach: attach,
+    puffFor: puffFor, movesOf: movesOf, MON_GEMS: MON_GEMS, isGem: isGem, tcg: tcg, gemTargets: gemTargets, attach: attach,
     MAX_GEMS: MAX_GEMS, TARGET: TARGET, GEM_OF: GEM_OF, isGrow: isGrow, growTargets: growTargets, grow: grow, prevOf: P_LINE_PREV, HAND_MAX: HAND_MAX, PACK_PRICE: PACK_PRICE, WIN_POINTS: WIN_POINTS,
     stageFor: stageFor, myCard: myCard, others: others, starterDeck: starterDeck, packPath: packPath, packContents: packContents,
-    packsToLegendary: packsToLegendary, packsToPuca: packsToPuca, packsAhead: packsAhead, waitingFor: waitingFor, madeIds: madeIds, STORY_CARDS: STORY_CARDS, storyCardsReady: storyCardsReady, FAMILIES: FAMILIES, TOTAL_PUCAS: TOTAL_PUCAS, PACK_SIZE: PACK_SIZE, helpList: helpList, shuffle: shuffle,
+    packsToLegendary: packsToLegendary, packsToPuca: packsToPuca, packsAhead: packsAhead, waitingFor: waitingFor, madeIds: madeIds, STORY_CARDS: STORY_CARDS, storyCardsReady: storyCardsReady, FAMILIES: FAMILIES, TOTAL_PUCAS: TOTAL_PUCAS, PACK_SIZE: PACK_SIZE, helpList: helpList, shuffle: shuffle, helpTurn: helpTurn, BATCH_HELP: BATCH_HELP,
     ruaTeam: ruaTeam, ruaLittle: ruaLittle, newMatch: newMatch, front: front, card: card, dmgFor: dmgFor,
     canMove: canMove, placeToken: placeToken, usePouch: usePouch, pouchBlock: pouchBlock, effGems: effGems, POUCH_MAX: POUCH_MAX, useMove: useMove, canSwap: canSwap, pickNext: pickNext, swap: swap, helpBlock: helpBlock, playHelp: playHelp,
     pass: pass, benchAlive: benchAlive, aiNext: aiNext, aiStep: aiStep };

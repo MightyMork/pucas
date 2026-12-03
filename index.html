@@ -688,6 +688,54 @@ h1{font-size:30px}h2{font-size:22px}
 #tut .tdots i.on{background:var(--gold)}
 #tut .tstop{position:fixed;top:46px;left:8px;min-height:48px;min-width:48px;padding:6px 14px;background:#2c2852;color:var(--ink);border:2px solid #4a4370;font:700 17px 'Andika',sans-serif;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){#tut .tring,#tut .thand .hi{animation:none!important}}
+
+/* ---------- the grow moment: the old card spins into the new one ---------- */
+.growm{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 45%,#2a2550ee,#0b0d1cf2 70%);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);overflow:hidden;cursor:pointer}
+.growm .gm-rays{position:absolute;left:50%;top:45%;width:170vmax;height:170vmax;translate:-50% -50%;opacity:0;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,var(--gc) 0deg 7deg,transparent 7deg 22deg);
+  -webkit-mask:radial-gradient(circle,#000 0,#0009 18%,transparent 46%);mask:radial-gradient(circle,#000 0,#0009 18%,transparent 46%)}
+.growm .gm-glow{position:absolute;left:50%;top:45%;width:340px;height:340px;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,var(--gc) 0,transparent 65%);opacity:.0;pointer-events:none;filter:blur(8px)}
+.growm .gm-stage{perspective:900px;position:relative}
+.growm .gm-card{zoom:1.45;transform-style:preserve-3d;will-change:transform,filter;border-radius:14px}
+.growm .gm-card .tc{margin:0}
+.growm .gm-flash{position:absolute;left:50%;top:50%;width:60px;height:60px;translate:-50% -50%;border-radius:50%;background:#fff;opacity:0;pointer-events:none;mix-blend-mode:screen}
+.growm .gm-say{font:700 24px/1.25 'Pixelify Sans',monospace;color:var(--gold);text-align:center;margin:0 18px;opacity:0;text-shadow:0 2px 0 #0008}
+.growm .gm-say small{display:block;font:16px Andika,sans-serif;color:var(--cream);margin-top:4px}
+.growm .gm-spark{position:absolute;width:10px;height:10px;pointer-events:none;background:var(--gc);rotate:45deg;box-shadow:0 0 8px var(--gc)}
+.growm .gm-skip{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#ffffff88;font-size:14px}
+@keyframes gmspin{to{rotate:360deg}}
+
+/* ---------- the win moment: title drops in letter by letter, Punt coins rain, the team cheers ---------- */
+.winm{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;cursor:pointer;
+  background:radial-gradient(circle at 50% 40%,#3b3266f0,#0b0d1cf5 72%)}
+.winm .wm-rays{position:absolute;left:50%;top:40%;width:170vmax;height:170vmax;translate:-50% -50%;opacity:0;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,var(--wc) 0deg 6deg,transparent 6deg 20deg);
+  -webkit-mask:radial-gradient(circle,#000 0,#0008 20%,transparent 50%);mask:radial-gradient(circle,#000 0,#0008 20%,transparent 50%)}
+.winm .wm-title{position:relative;display:flex;gap:2px;font:700 46px/1 'Pixelify Sans',monospace;color:var(--wc);text-shadow:0 4px 0 #0009,0 0 18px color-mix(in srgb,var(--wc) 60%,transparent);letter-spacing:1px}
+.winm .wm-title span{display:inline-block;opacity:0;will-change:transform}
+.winm .wm-sub{font:18px Andika,sans-serif;color:var(--cream);opacity:0;text-align:center;margin:0 20px}
+.winm .wm-card{zoom:1.15;opacity:0;will-change:transform;filter:drop-shadow(0 0 18px var(--wc))}
+.winm .wm-card .tc{margin:0}
+.winm .wm-team{display:flex;gap:18px;align-items:flex-end;height:96px;margin-top:4px}
+.winm .wm-team img{height:84px;width:auto;opacity:0;image-rendering:pixelated;will-change:transform;filter:drop-shadow(0 4px 4px #0008)}
+.winm .wm-coin{position:absolute;top:-60px;width:44px;height:44px;pointer-events:none;will-change:transform}
+.winm .wm-coin img{width:100%;height:100%;object-fit:contain}
+.winm .wm-skip{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#ffffff88;font-size:14px}
+@keyframes wmspin{to{rotate:360deg}}
+
+/* bench of up to 5 (big kids): two more waiting spots, stacked above the first two */
+.wcard.w2{left:1px;transform:rotate(-5deg);bottom:112px}
+.wcard.w3{right:1px;left:auto;transform:rotate(5deg);bottom:112px}
+.side2.foe .wcard.w2,.side2.foe .wcard.w3{bottom:auto;top:66px}
+@media (max-width:400px){.wcard.w2,.wcard.w3{bottom:98px}}
+.slotbox .slotcard{display:block}
+
+/* move power badges: one per boost, and a red one when the other Púca is shielded */
+.mv .p small.bz{display:block;font-size:11px;line-height:1.15;white-space:nowrap}
+.mv .p small.bz.up{color:#ffe08a}
+.mv .p small.bz.dn{color:#ff8f80}
+.dmgpop{position:absolute;right:6px;top:-6px;font:700 15px 'Andika',sans-serif;color:#ffe08a;text-shadow:0 1px 0 #000,0 0 4px #000;pointer-events:none;z-index:5}
+.dmgpop.dn{color:#ff8f80}
 </style>
 </head>
 <body>
@@ -877,20 +925,70 @@ function noiseHit(a, t, len, vol, hp) {
   src.connect(f); f.connect(g); g.connect(a.destination); src.start(t);
 }
 function tone(a, f, t, len, type, vol, atk) { const o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol, t + (atk || .03)); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + len + .05); }
+/* A battle tune for every place (Mark, 3 Dec 2026). Each place has its own key, mode, dance rhythm
+   (reel, jig, slip jig, polka, hornpipe or march), speed and whistle sound. The tune itself is made
+   from a fixed seed, so a place always plays the same tune. */
+const PLACE_TUNE = {
+  donegal:   { root: 293.66, mode: "dorian",     feel: "reel",     step: .19, wave: "square",   seed: 11 },
+  roscommon: { root: 329.63, mode: "aeolian",    feel: "jig",      step: .20, wave: "square",   seed: 23 },
+  leitrim:   { root: 392.00, mode: "ionian",     feel: "slip",     step: .21, wave: "triangle", seed: 5 },
+  kildare:   { root: 440.00, mode: "mixolydian", feel: "polka",    step: .18, wave: "square",   seed: 42 },
+  monaghan:  { root: 246.94, mode: "aeolian",    feel: "march",    step: .24, wave: "triangle", seed: 8 },
+  offaly:    { root: 220.00, mode: "aeolian",    feel: "jig",      step: .25, wave: "sawtooth", seed: 31 },
+  antrim:    { root: 293.66, mode: "mixolydian", feel: "reel",     step: .17, wave: "square",   seed: 77 },
+  carlow:    { root: 329.63, mode: "dorian",     feel: "march",    step: .27, wave: "sine",     seed: 19 },
+  galway:    { root: 392.00, mode: "mixolydian", feel: "jig",      step: .19, wave: "square",   seed: 64 },
+  mayo:      { root: 440.00, mode: "dorian",     feel: "reel",     step: .18, wave: "triangle", seed: 90 },
+  sligo:     { root: 329.63, mode: "aeolian",    feel: "slip",     step: .20, wave: "square",   seed: 13 },
+  meath:     { root: 293.66, mode: "ionian",     feel: "hornpipe", step: .22, wave: "triangle", seed: 52 },
+  clare:     { root: 349.23, mode: "ionian",     feel: "hornpipe", step: .21, wave: "square",   seed: 27 },
+  kerry:     { root: 293.66, mode: "ionian",     feel: "jig",      step: .18, wave: "triangle", seed: 101 },
+  laois:     { root: 392.00, mode: "aeolian",    feel: "reel",     step: .20, wave: "sawtooth", seed: 58 }
+};
+const MODES = { ionian: [0, 2, 4, 5, 7, 9, 11], dorian: [0, 2, 3, 5, 7, 9, 10], mixolydian: [0, 2, 4, 5, 7, 9, 10], aeolian: [0, 2, 3, 5, 7, 8, 10] };
+const PROGS = { ionian: [0, 4, 5, 3], dorian: [0, 6, 0, 4], mixolydian: [0, 6, 3, 0], aeolian: [0, 5, 6, 4] };
+const FEELS = { reel: { bar: 8, strong: [0, 4] }, jig: { bar: 6, strong: [0, 3] }, slip: { bar: 9, strong: [0, 3, 6] }, polka: { bar: 4, strong: [0, 2] },
+  march: { bar: 8, strong: [0, 4], dotted: 1 }, hornpipe: { bar: 8, strong: [0, 4], swing: 1 } };
+const TUNE_CACHE = {};
+function placeTune(place) {
+  const P0 = PLACE_TUNE[place] || PLACE_TUNE.donegal; if (TUNE_CACHE[place]) return TUNE_CACHE[place];
+  let sd = P0.seed * 9301 + 49297; const rnd = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
+  const sc = MODES[P0.mode], prog = PROGS[P0.mode], F = FEELS[P0.feel];
+  const deg = d => { const o = Math.floor(d / 7), k = ((d % 7) + 7) % 7; return P0.root * Math.pow(2, (sc[k] + 12 * o) / 12); };
+  const phrase = (start, endOnRoot) => { const out = []; let d = start;
+    for (let b = 0; b < 4; b++) { const ch = prog[b];
+      for (let i = 0; i < F.bar; i++) {
+        if (F.strong.includes(i)) { const tones = [ch, ch + 2, ch + 4, ch + 7]; d = tones.reduce((x, y) => Math.abs(y - d) < Math.abs(x - d) ? y : x); }
+        else { const r = rnd(); d += r < .38 ? 1 : r < .76 ? -1 : r < .86 ? 2 : r < .96 ? -2 : 0; }
+        d = Math.max(-2, Math.min(9, d));
+        out.push(F.dotted && i % 4 === 3 && rnd() < .5 ? 0 : deg(d));
+      } }
+    if (endOnRoot) { out[out.length - 2] = deg(0); out[out.length - 1] = 0; }
+    return out; };
+  const A = phrase(0, false), A2 = phrase(2, true), B = phrase(4, false), A3 = A.slice(0, A.length - F.bar).concat(A2.slice(A2.length - F.bar));
+  const notes = A.concat(A2, B, A3), bass = [];
+  for (let b = 0; b < 16; b++) bass.push(deg(prog[b % 4] - 7));
+  return (TUNE_CACHE[place] = { notes, bass, F, P0 });
+}
 function musicTick() {
   const a = AC; if (!a || !MUS.timer) return;
   if (!musicOn()) return;
-  const mode = R === "match" ? "battle" : "calm";
+  const place = R === "match" && matchCfg ? matchCfg.stage : null, mode = R === "match" ? "battle:" + place : "calm";
   if (MUS.mode !== mode) { MUS.mode = mode; MUS.i = 0; MUS.next = 0; }
   if (MUS.next < a.currentTime) MUS.next = a.currentTime + .05;
-  const step = mode === "battle" ? (matchCfg && matchCfg.mode === "little" ? .26 : .21) : MUS.step;
+  const TU = R === "match" ? placeTune(place) : null;
+  const step = TU ? TU.P0.step * (matchCfg && matchCfg.mode === "little" ? 1.2 : 1) : MUS.step;
   while (MUS.next < a.currentTime + .6) {
-    const t = MUS.next, i = MUS.i;
-    if (mode === "battle") {
-      const f = BATTLE[i % BATTLE.length]; if (f) tone(a, f, t, step * 1.5, "square", .018, .01);
-      if (i % 2 === 0) tone(a, BASS[(i / 2) % BASS.length | 0], t, step * 1.8, "triangle", .05, .01);
-      if (i % 4 === 0) { const o = a.createOscillator(), g = a.createGain(); o.type = "sine"; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(45, t + .12); g.gain.setValueAtTime(.09, t); g.gain.exponentialRampToValueAtTime(.001, t + .16); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + .2); }
-      if (i % 4 === 2) noiseHit(a, t, .07, .03, 3000);
+    let t = MUS.next; const i = MUS.i;
+    if (TU) {
+      const F = TU.F, n = TU.notes.length, k = i % n, inBar = k % F.bar, w = TU.P0.wave;
+      if (F.swing && inBar % 2 === 1) t += step * .28;
+      const vol = w === "square" ? .018 : w === "sawtooth" ? .014 : w === "triangle" ? .04 : .05;
+      const f = TU.notes[k]; if (f) { tone(a, f, t, step * 1.5, w, vol, .01); if (F.strong.includes(inBar) && (i * 7) % 5 === 0) tone(a, f * 1.122, t - .03, .03, w, vol * .7, .003); }
+      if (F.strong.includes(inBar)) tone(a, TU.bass[Math.floor(k / F.bar) % TU.bass.length], t, step * (F.bar / F.strong.length) * .9, "triangle", .05, .01);
+      if (inBar === 0) { const o = a.createOscillator(), g = a.createGain(); o.type = "sine"; o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(48, t + .14); g.gain.setValueAtTime(.1, t); g.gain.exponentialRampToValueAtTime(.001, t + .18); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + .22); }
+      else if (F.strong.includes(inBar)) { const o = a.createOscillator(), g = a.createGain(); o.type = "sine"; o.frequency.setValueAtTime(170, t); o.frequency.exponentialRampToValueAtTime(70, t + .08); g.gain.setValueAtTime(.05, t); g.gain.exponentialRampToValueAtTime(.001, t + .1); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + .12); }
+      else if (inBar % 2 === 1) noiseHit(a, t, .05, .018, 3500);
     } else {
       const f = MUS.tune[i % MUS.tune.length];
       if (f) tone(a, f, t, step * 1.6, "sine", .035, .06);
@@ -964,6 +1062,18 @@ const SIL = '<svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true
 function img(id, pose) { return "img/" + id + "-" + (pose || "idle") + ".png"; }
 /* Stage sizes (signed off 21 Nov 2026): babies 70%, young 85%, grown 100%, Mythics 110% in battles. */
 function stageSize(id) { const c = C[id]; return c.mythic ? 1.1 : [0.7, 0.85, 1][c.stage - 1] || 1; }
+/* Where each home's floor is (0 = top of the picture, 1 = bottom), so a Púca stands on solid ground in battles. */
+const GROUND = { dabbit: .84, sparkit: .79, mossnub: .80, hopsy: .80, cairnie: .82, bogbop: .79, puffle: .77, mactire: .80, mor: .79, cubbit: .81, splishy: .64, scampit: .82 };
+function fitGround() {
+  document.querySelectorAll(".tc.live .art[data-ground]").forEach(el => {
+    const g = GROUND[el.dataset.ground]; if (!g) return;
+    const w = el.clientWidth, h = el.clientHeight, H = w * 860 / 480, fl = el.querySelector(".fl");
+    if (!w || H <= h) return;
+    const feet = fl ? fl.offsetTop + fl.offsetHeight : h - 15;
+    el.style.backgroundPosition = `50% ${Math.max(h - H, Math.min(0, feet - g * H))}px`;
+  });
+}
+addEventListener("resize", () => { if (R === "match") fitGround(); });
 function homeImg(id) { return "img/home-" + C[id].line + ".jpg"; }
 /* Hero art (v16): the Púca painted into its own home. Used on cards and the home screen
    where one exists; battles keep the cut-out sprites for their poses. pos = focus point (from heroes.json). */
@@ -1014,7 +1124,7 @@ function tcard(id, opts) {
   const mvs = c.moves.map(m => `<div class="mv"><div class="c">${"<i></i>".repeat(m.c)}</div><div><b>${m.n}</b><span>${m.d}</span></div><div class="p">${m.p}</div></div>`).join("");
   return `<div class="tcw"><div class="tc notch${c.rarity === 4 ? " leg" : ""}${c.mythic ? " myth" : ""}" style="--tcol:${t.col};--tdark:${t.dark}">
   ${opts.mine ? '<div class="mine">MY PÚCA</div>' : ""}
-  <div class="in"><div class="top"><div class="grow"><div class="nm">${c.name}</div><div class="ga">${c.ga} · ${["", "Baby", "Young", "Grown"][c.stage]}</div></div>
+  <div class="in"><div class="top"><div class="grow"><div class="nm">${c.name}</div><div class="ga">${c.ga} · ${(c.mythic ? "Mythic" : ["", "Baby", "Young", "Grown"][c.stage])}</div></div>
   <div class="pf"><small>PUFF</small><b>${P.puffFor(id, littleView())}</b></div><div class="tbadge">${TICON[c.type]}</div></div>
   ${cardArt(id, c)}
   <div class="wh">${c.kind} · ${c.home}</div>${mvs}
@@ -1189,7 +1299,7 @@ function filterBar() {
 }
 function collection() {
   const d = deck(), id = myId();
-  return [id].concat(Object.keys(d.own).filter(x => d.own[x] && C[x] && C[x].line !== K().puca));
+  return [id].concat(myForms().filter(x => x !== id).reverse(), Object.keys(d.own).filter(x => d.own[x] && C[x] && C[x].line !== K().puca));
 }
 function cardsHTML() {
   const d = deck(), help = d.help, id = myId(), list = shownCollection(), total = collection().length;
@@ -1235,14 +1345,19 @@ function packsHTML() {
 
 /* ---------- set up the board before a match ---------- */
 function setupHTML() {
-  const d = deck(), b = board(), quick = setupMode === "quick";
-  const slots = (quick ? [b[0]] : b).map((id, i) => `<div class="slotbox${i === 0 ? " front" : ""}"><button data-act="pickslot" data-i="${i}">${tcard(id, { mine: id === myId() })}</button>${i === 0 ? "Out front" : "Waiting"}</div>`).join("");
+  const quick = setupMode === "quick", d = deck(), mine = C[myId()].line, n = quick ? 1 : 3;
+  if (!SETUP_TEAM || SETUP_TEAM.length !== n || SETUP_TEAM.mode !== setupMode) { SETUP_TEAM = rollTeam(n); SETUP_TEAM.mode = setupMode; }
+  const b = SETUP_TEAM;
+  const slots = b.map((id, i) => `<div class="slotbox${i === 0 ? " front" : ""}"><div class="slotcard">${tcard(id, { mine: C[id].line === mine })}</div>${i === 0 ? "Out front" : "Waiting"}</div>`).join("");
+  const myth = quick ? [] : ownedIds(d).filter(x => C[x].mythic);
   const stg = Object.keys(STAGES).map(s => `<button class="stg${d.stage === s ? " on" : ""}" data-act="stage" data-s="${s}" style="background-image:url(${STAGES[s].img})"><span>${STAGES[s].name}</span></button>`).join("")
     + `<button class="stg lockd" data-act="places"><span style="background:none;position:static;font-size:14px;text-align:center">All 32<br>counties ›</span></button>`;
   return `<div class="row">${backBtn()}<h1 class="grow" style="text-align:right">${quick ? "Quick match" : "Set up"}</h1></div>
   <h2>Where shall we play?</h2><div class="stages">${stg}</div><p class="sub" style="margin:4px 0 0">${STAGES[d.stage].place}</p>
-  <h2 style="margin-top:14px">Your board</h2><p class="sub">${quick ? "Your Púca plays." : "Tap a spot to flick through your cards and choose who goes there."}</p>
+  <h2 style="margin-top:14px">Your team</h2><p class="sub">${quick ? "A random baby from your cards plays." : "Three random babies from your cards. Tap Shuffle for a different three."}</p>
   <div class="slots">${slots}</div>
+  <button class="btn alt small" data-act="shuffleteam" style="margin-top:10px">🔀 Shuffle</button>
+  <p class="sub" style="margin-top:8px">🌱 Every match starts with babies, so it's fair. Puff out 3 of the other team to win.${quick ? "" : setupMode === "little" ? " When one of your Púcas needs a rest, a new baby from your cards comes to help." : " Baby cards in your hand join your team (up to 5). Young and grown cards help them grow after 2 moves."}${myth.length ? `<br>✨ ${myth.map(x => C[x].name).join(" or ")} will come to help the first time one of your Púcas is puffed out.` : ""}</p>
   <button class="btn" data-act="play" data-m="${setupMode}" style="margin-top:14px">▶ Start the match</button>`;
 }
 function placesSheet() {
@@ -1274,11 +1389,11 @@ function holdCollection(start) {
   holdUp(list.map(x => ({ k: "puca", id: x, mine: x === id })), start, "My Púcas");
 }
 function holdForSlot(slot) {
-  const d = deck(), list = collection(), id = myId(), b = board();
+  const d = deck(), id = myId(), b = P.startTeam(board()), seen = {}, list = collection().filter(x => P.canStart(x)).map(x => P.babyOf(x)).filter(x => seen[x] ? false : (seen[x] = 1));
   const items = list.map(x => {
     const on = b.indexOf(x);
     let label = on === slot ? "It's here already" : on >= 0 ? "Swap places" : "Put it here";
-    return { k: "puca", id: x, mine: x === id, acts: [{ act: "putslot", data: `data-slot="${slot}" data-id="${x}"`, label, off: on === slot }] };
+    return { k: "puca", id: x, mine: C[x].line === C[id].line, acts: [{ act: "putslot", data: `data-slot="${slot}" data-id="${x}"`, label, off: on === slot }] };
   });
   holdUp(items, Math.max(0, list.indexOf(b[slot])), slot === 0 ? "Who goes out front?" : "Who waits behind?");
 }
@@ -1286,17 +1401,18 @@ function holdForSlot(slot) {
 /* ---------- matches ---------- */
 async function startMatch(mode) {
   const rng = Math.random, d = deck();
-  let kt = board(), rt;
-  if (mode === "quick") { kt = [myId()]; rt = [P.ruaTeam(kt, rng)[0]]; }
-  else rt = P.ruaTeam(kt, rng);
+  let kt = SETUP_TEAM && SETUP_TEAM.mode === mode ? SETUP_TEAM.slice() : rollTeam(mode === "quick" ? 1 : 3), rt;
+  SETUP_TEAM = null;
+  if (mode === "quick") rt = [P.ruaTeam(kt, rng)[0]]; else rt = P.ruaTeam(kt, rng);
   const stage = mode === "little" ? (d.stage || HOME_STAGE[K().puca]) : d.stage;
   matchCfg = { mode, kt, rt, stage };
-  const own = Object.keys(d.own).filter(x => d.own[x] && C[x]);
-  const kidGrow = own.filter(x => !kt.includes(x) && kt.some(b => C[b].line === C[x].line && C[b].stage < C[x].stage));
-  const ruaGrow = rt.filter(x => C[x].stage < 3).slice(0, kidGrow.length).map(x => P.LINES[C[x].line][C[x].stage]);
+  const kp = matchCards(kt), allBabies = P.ALL_LINES.map(l => P.LINES[l][0]);
+  const rx = others3(rt, allBabies, kp.extra.length), rr = others3(rt, allBabies, kp.reserve.length);
+  const kidGrow = kp.extra.concat(kp.grow), ruaGrow = rx.concat(P.ruaGrowFor(rt.concat(rx), kp.grow.length));
+  const kidMythic = myMythic(d), ruaMythic = kidMythic ? P.MYTHICS[Math.floor(rng() * P.MYTHICS.length)] : null;
   const ruaHelp = Object.assign({}, P.starterDeck(P.ALL_LINES[Math.floor(rng() * 3)]).help, Object.keys(d.help).some(x => H[x] && H[x].legend && d.help[x]) ? { setanta: 1 } : {});
   const first = await firstMoment(mode, kt, rt);
-  M = P.newMatch({ mode: mode === "little" ? "little" : "normal", kidTeam: kt, ruaTeam: rt, kidHelp: d.help, ruaHelp, kidGrow, ruaGrow, rng, auto: false, first });
+  M = P.newMatch({ mode: mode === "little" ? "little" : "normal", kidTeam: kt, ruaTeam: rt, kidHelp: d.help, ruaHelp, kidGrow, ruaGrow, kidReserve: kp.reserve, ruaReserve: rr, koWin: mode === "quick" ? 1 : 3, kidMythic: mode === "quick" ? null : kidMythic, ruaMythic: mode === "quick" ? null : ruaMythic, rng, auto: false, first });
   M.sides[0].manual = true; M.kind = mode; evIdx = first === 1 ? 0 : M.events.length; busy = first === 1; R = "match"; VIEW = 0; matchCfg.mine = [myId(), null];
   const rf = C[rt[0]];
   M.msg = first === 1 ? `Rua goes first. Rua's ${rf.name} is out front.` : mode === "little" ? `Rua brought ${rf.name}! Tap a move.` : `Rua's ${rf.name} is out front.`;
@@ -1304,7 +1420,25 @@ async function startMatch(mode) {
   maybeIntro(M.mode === "little" ? "little" : "normal");
   if (first === 1) (async () => { await wait(900); while (R === "match" && $("#ovl") && $("#ovl").innerHTML) await wait(300); if (R === "match") playEvents(); })();
 }
-function growDeck(d, kt) { const own = Object.keys(d.own).filter(x => d.own[x] && C[x]); return own.filter(x => !kt.includes(x) && kt.some(b => C[b].line === C[x].line && C[b].stage < C[x].stage)); }
+/* Every match starts with three random babies from the kid's families (Mark, 3 Dec 2026). Set-up shows them with a Shuffle. */
+let SETUP_TEAM = null;
+function myBabies() { const seen = {}; return ownedIds(deck()).filter(x => P.canStart(x)).map(x => P.babyOf(x)).filter(x => seen[x] ? false : (seen[x] = 1)); }
+function rollTeam(n) { return P.randomTeam(myBabies(), n, Math.random); }
+function others3(team, pool, n) { return P.shuffle(pool.filter(x => !team.includes(x)), Math.random).slice(0, n); }
+/* A Mythic the kid owns (one, picked at random each match). It isn't on the team: it comes to help mid-match. */
+function myMythic(d) { const m = ownedIds(d).filter(x => C[x].mythic); return m.length ? m[Math.floor(Math.random() * m.length)] : null; }
+/* The Púca cards for one match: up to 6 other babies (big kids get them in the deck; little kids get them as
+   call-ins when a Púca needs a rest) and up to 8 grow cards for the families in play. */
+function matchCards(kt) {
+  const extra = others3(kt, myBabies(), 6), fams = kt.concat(extra);
+  const grow = P.shuffle(ownedIds(deck()).filter(x => C[x].stage > 1 && !C[x].mythic && fams.some(b => C[b].line === C[x].line)), Math.random).slice(0, 8);
+  return { extra, reserve: extra, grow };
+}
+/* Grow cards: every young or grown card the kid owns in the families on the team (their own Púca's forms count). */
+function growDeck(d, kt) { const own = ownedIds(d); return own.filter(x => C[x].stage > 1 && kt.some(b => C[b].line === C[x].line)); }
+/* Everything the kid owns, plus their own Púca and the earlier forms it grew from. */
+function ownedIds(d) { const mine = myForms(); return mine.concat(Object.keys(d.own).filter(x => d.own[x] && C[x] && !mine.includes(x))); }
+function myForms() { const id = myId(), l = P.LINES[C[id].line]; return l.slice(0, l.indexOf(id) + 1); }
 function withKid(k, fn) { const keep = kid; kid = k; try { return fn(); } finally { kid = keep; } }
 /* ---------- play a friend: pass the phone ---------- */
 function hvhSheet() {
@@ -1338,13 +1472,16 @@ async function startHvh() {
   let a = kid, b = HVH.k; const rng = Math.random, little = HVH.m === "little";
   closeSheet();
   if ((await puntFlip(a, b)) === b) [a, b] = [b, a];
-  const teamOf = k => withKid(k, () => little ? [myId()] : board());
+  const teamOf = k => withKid(k, () => rollTeam(3));
   const helpOf = k => withKid(k, () => deck().help);
   const kt = teamOf(a), bt = teamOf(b);
   const stage = deck().stage;
   matchCfg = { mode: HVH.m, hvh: true, kids: [a, b], kt, rt: bt, stage, mine: [myId(), withKid(b, () => myId())] };
   M = P.newMatch({ mode: little ? "little" : "normal", kidTeam: kt, ruaTeam: bt, kidHelp: helpOf(a), ruaHelp: helpOf(b),
-    kidGrow: withKid(a, () => growDeck(deck(), kt)), ruaGrow: withKid(b, () => growDeck(deck(), bt)), rng });
+    ...(() => { const ca = withKid(a, () => matchCards(kt)), cb = withKid(b, () => matchCards(bt));
+      return { kidGrow: ca.extra.concat(ca.grow), ruaGrow: cb.extra.concat(cb.grow), kidReserve: ca.reserve, ruaReserve: cb.reserve }; })(),
+    ...(() => { let ma = withKid(a, () => myMythic(deck())), mb = withKid(b, () => myMythic(deck())); const any = () => P.MYTHICS[Math.floor(rng() * P.MYTHICS.length)];
+      if (ma && !mb) mb = any(); if (mb && !ma) ma = any(); return { kidMythic: ma, ruaMythic: mb }; })(), rng });
   M.kind = HVH.m; evIdx = M.events.length; busy = false; R = "match"; VIEW = 0;
   M.msg = `${a} won the Punt and goes first.`;
   render(); speak(M.msg); SFX.tap();
@@ -1371,8 +1508,8 @@ function typeWheel(hi) {
 }
 const INTRO = {
   normal: [
-    ["Your team", () => `<div class="row" style="justify-content:center">${board().map((x, i) => `<span style="zoom:${i ? .3 : .38}">${tcard(x)}</span>`).join("")}</div>`, "Your Púca leads your team. Two friends wait behind, ready to swap in."],
-    ["Gems", () => `<div class="row" style="justify-content:center;align-items:flex-end;gap:16px"><span style="position:relative;display:inline-block"><span style="zoom:.38">${tcard(board()[0])}</span><div class="pips" style="position:absolute"><i style="background:#2fbf71"></i><i style="background:#3a7bdc"></i></div></span><span style="zoom:.3">${hcard("emerald")}</span></div>`, "Each turn you get one gem. Put it on any of your Púcas, or just attack and it goes on your Púca out front. The gems stay on that Púca. A move needs that many gems on your Púca out front. A matching gem gives +10! Gem cards wait in your pouch: use one instead of this turn's gem to pick the colour."],
+    ["Your team", () => `<div class="row" style="justify-content:center">${P.startTeam(board()).map((x, i) => `<span style="zoom:${i ? .3 : .38}">${tcard(x)}</span>`).join("")}</div>`, "Your Púca leads your team. Two friends wait behind, ready to swap in."],
+    ["Gems", () => `<div class="row" style="justify-content:center;align-items:flex-end;gap:16px"><span style="position:relative;display:inline-block"><span style="zoom:.38">${tcard(P.startTeam(board())[0])}</span><div class="pips" style="position:absolute"><i style="background:#2fbf71"></i><i style="background:#3a7bdc"></i></div></span><span style="zoom:.3">${hcard("emerald")}</span></div>`, "Each turn you get one gem. Put it on any of your Púcas, or just attack and it goes on your Púca out front. The gems stay on that Púca. A move needs that many gems on your Púca out front. A matching gem gives +10! Gem cards wait in your pouch: use one instead of this turn's gem to pick the colour."],
     ["Strong and careful", () => typeWheel(), "Some Púcas are strong against others. Strong moves do 10 more. Look for 💪 and 😟 on the cards."],
     ["Cards in your hand", () => `<div class="row" style="justify-content:center"><span style="zoom:.35">${hcard("oatcake")}</span><span style="zoom:.35">${hcard("sapphire")}</span><span style="zoom:.35">${hcard("setanta")}</span></div>`, "Drag a card to where the gold light shows. One gem and one Help card a turn. Legends are once a match. Put a grown-up card on its baby to grow it!"],
     ["Win!", () => `<div class="row" style="justify-content:center"><img src="${img(myId(), "happy")}" style="height:120px" alt=""><img src="${img("mossnub", "asleep")}" style="height:90px" alt=""></div>`, "Puff out all of the other Púcas to win. Nobody gets hurt: they just go home for a rest."]
@@ -1424,6 +1561,7 @@ function vsTag(a, b, pos) { const v = vsOf(a, b); return v === "even" ? "" : `<s
 function miniVs(a, b) { const v = vsOf(a, b); return v === "even" ? "" : `<span class="mini-vs" aria-label="${v}">${v === "strong" ? "💪" : "😟"}</span>`; }
 function tagTo(i) {
   const s = M.sides[VIEW], k = s.hand[i];
+  if (P.isBaby(k)) return `<span class="tagto">＋</span>`;
   if (P.isGrow(k)) { const t = P.growTargets(M, i, VIEW); return `<b class="fl-grow"><span class="lt">GROW </span>↑</b>` + (t.length ? `<img src="${img(s.mons[t[0]].id)}" alt="">` : "✋"); }
   if (P.isGem(k) && M.mode === "normal") return `→ <span class="lt">any Púca</span><span class="st">any</span>`;
   const t = P.TARGET[k];
@@ -1493,11 +1631,12 @@ function needNudge(mi) {
   anim($("#sk" + VIEW), [{ translate: "0" }, { translate: "-6px" }, { translate: "6px" }, { translate: "-4px" }, { translate: "0" }], { duration: 380 }); buzz(30);
 }
 const fxChips = s => [s.guard ? "🛡 −10" : "", s.mist ? "🌫 −10" : "", s.power ? "💎 +10" : ""].filter(Boolean).map(x => `<span class="fxc">${x}</span>`).join("");
-const teamDots = s => `<span class="dots" role="img" aria-label="${s.mons.filter(x => !x.out).length} of ${s.mons.length} Púcas still in play">${s.mons.map(x => `<i class="${x.out ? "off" : ""}"></i>`).join("")}</span>`;
+/* Team dots are lives: puff out this many of a team's Púcas to win (3, or 1 in a quick match). */
+const teamDots = s => { const n = (M && M.koWin) || 3, k = s.kos || 0; return `<span class="dots" role="img" aria-label="${n - k} of ${n} still to go">${Array.from({ length: n }, (_, i) => `<i class="${i < k ? "off" : ""}"></i>`).join("")}</span>`; };
 function socketsHTML(side, mon) {
   const s = M.sides[side], little = M.mode === "little", n = little ? s.gems : mon.gems, mt = C[mon.id].type;
   let h = "";
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 4; i++) {
     if (i < n) { const t = little ? "moss" : (mon.gemTypes[i] || "moss"); h += `<span class="sk on${!little && t === mt ? " match" : ""}" style="--g:${GEMCOL[t]}"><i style="background:${GEMCOL[t]}"></i><img src="img/gem-${GEMIMG[t]}.png" alt=""></span>`; }
     else h += `<span class="sk"></span>`;
   }
@@ -1508,15 +1647,15 @@ function liveCard(side) {
   const foeMon = P.front(M.sides[1 - side]), have = little ? s.gems : mon.gems, mine = me && humanTurn();
   const mvs = P.movesOf(M, mon.id).map((m, i) => {
     const ok = have >= m.c, r = P.dmgFor(M, side, i);
-    const inner = `<span class="c">${Array.from({ length: m.c }, (_, k) => `<i class="${k < have ? "f" : ""}"></i>`).join("")}</span><span class="mt"><b>${m.n}</b><span>${m.d}</span></span><span class="p">${r.dmg}${r.strong ? "<small>💪 +10</small>" : ""}${r.gemPower || r.power ? "<small>💎 +10</small>" : ""}</span>`;
+    const inner = `<span class="c">${Array.from({ length: m.c }, (_, k) => `<i class="${k < have ? "f" : ""}"></i>`).join("")}</span><span class="mt"><b>${m.n}</b><span>${m.d}</span></span><span class="p" data-dmg="${side}-${mon.id}-${i}">${r.dmg}${r.strong ? '<small class="bz up">💪 +10</small>' : ""}${r.gemPower ? '<small class="bz up">💎 +10</small>' : ""}${r.plusPower ? `<small class="bz up">🍀 +${r.plusPower}</small>` : ""}${r.minus ? `<small class="bz dn">🛡️ −${r.minus}</small>` : ""}</span>`;
     return me ? `<button class="mv live ${ok ? "ok" : "no"}${mine && ok ? " go" : ""}" data-act="move" data-i="${i}" data-mi="${i}" aria-label="${m.n}, ${m.c} gems, ${r.dmg} damage${ok ? "" : ", needs more gems"}">${inner}</button>` : `<div class="mv ${ok ? "ok" : "no"}" data-mi="${i}">${inner}</div>`;
   }).join("");
   const v = me ? vsOf(mon.id, foeMon.id) : "even";
   return `<div class="pcw ${me ? "mine" : "foe"}${mon.out ? " outf" : ""}" id="${me ? "kA" : "rA"}" style="--tcol:${t.col};--tdark:${t.dark};--z:${me ? .82 : .5}" data-side="${side}" data-i="${s.front}" ${me ? `data-mon="${s.front}" data-drop="active"` : ""} data-act="holdboard" aria-label="${me ? "Your" : esc(ownerName(side)) + "'s"} ${c.name}, out front, ${mon.puff} puff">
    <span class="tcw"><div class="tc notch live${c.rarity === 4 ? " leg" : ""}${c.mythic ? " myth" : ""}"><div class="in">
-    <div class="top"><div class="grow"><div class="nm">${c.name}</div><div class="ga">${c.ga} · ${["", "Baby", "Young", "Grown"][c.stage]}</div></div>
+    <div class="top"><div class="grow"><div class="nm">${c.name}</div><div class="ga">${c.ga} · ${(c.mythic ? "Mythic" : ["", "Baby", "Young", "Grown"][c.stage])}</div></div>
      <div class="pf"><small>PUFF</small><b id="pn${side}">${mon.puff}</b><i>/${mon.max}</i></div><div class="tbadge">${TICON[c.type]}</div></div>
-    <div class="art" style="background-image:url(${homeImg(mon.id)})"><span class="fl${me ? " f" : ""}" style="--sz:${stageSize(mon.id)}"><img id="spr${side}" class="spr2" src="${img(mon.id)}" alt=""></span>
+    <div class="art" data-ground="${C[mon.id].line}" style="background-image:url(${homeImg(mon.id)})"><span class="fl${me ? " f" : ""}" style="--sz:${stageSize(mon.id)}"><img id="spr${side}" class="spr2" src="${img(mon.id)}" alt=""></span>
      ${socketsHTML(side, mon)}${v !== "even" ? `<span class="vsb ${v}">${v === "strong" ? "💪 Strong!" : "😟 Careful!"}</span>` : ""}<div class="fxr">${fxChips(s)}</div>
      <div class="pbar"><i id="bar${side}" class="${bc(mon.puff / mon.max)}" style="width:${100 * mon.puff / mon.max}%"></i></div></div>
     <div class="mvs">${mvs}</div>
@@ -1531,8 +1670,8 @@ function waitCard(side, o, j) {
 }
 function boardSide(side) {
   const s = M.sides[side], me = side === VIEW, act = M.turn === side && !M.over;
-  const bench = s.mons.map((x, i) => ({ x, i })).filter(o => o.i !== s.front);
-  const w = [0, 1].map(j => bench[j] ? waitCard(side, bench[j], j) : `<div class="wcard empty w${j}" aria-hidden="true"></div>`);
+  const all = s.mons.map((x, i) => ({ x, i })).filter(o => o.i !== s.front), bench = all.filter(o => !o.x.out).concat(all.filter(o => o.x.out)).slice(0, 4);
+  const w = [0, 1].map(j => bench[j] ? waitCard(side, bench[j], j) : `<div class="wcard empty w${j}" aria-hidden="true"></div>`).concat(bench.slice(2).map((o, j) => waitCard(side, o, j + 2)));
   return `<div class="side2 ${me ? "me" : "foe"}${act ? " act" : ""}" data-side="${side}"><div class="shead2"><span>${me ? "Your team" : esc(ownerName(side)) + "'s team"}</span>${teamDots(s)}</div><div class="arena">${w.join("")}${liveCard(side)}</div></div>`;
 }
 function renderMatch() {
@@ -1557,9 +1696,9 @@ function renderMatch() {
     h += `<div class="hfan"><span class="lbl">Your hand · ${ks.deck.length} in your deck${ks.helpUsed ? " · Help card played" : ""}${ks.grew ? " · grew a Púca" : ""}</span>` + (n ? items.map((it, j) => {
       const st = `transform:rotate(${(j - mid) * step}deg) translateY(${Math.abs(j - mid) * (n > 3 ? 6 : 9)}px);margin:0 ${ov}px`;
       if (it.hand) {
-        const k = it.k, g = P.isGrow(k), dim = !myTurn || (g ? ks.grew : ks.helpUsed);
+        const k = it.k, g = !!C[k], bb = P.isBaby(k), dim = !myTurn || (bb ? false : g ? ks.grew : ks.helpUsed);
         const can = !dim && !P.helpBlock(M, it.i);
-        return `<button class="${dim ? "dim" : ""}${can ? " can" : ""}" style="" data-act="holdhand" data-i="${it.i}" data-drag="help">${g ? tcard(k) : hcard(k)}${g ? '<span class="cico" aria-label="grows a Púca">↑</span>' : isNew[it.i] ? '<span class="cico" aria-label="new card">★</span>' : ""}</button>`;
+        return `<button class="${dim ? "dim" : ""}${can ? " can" : ""}" style="" data-act="holdhand" data-i="${it.i}" data-drag="help">${g ? tcard(k) : hcard(k)}${bb ? '<span class="cico" aria-label="joins your team">＋</span>' : g ? '<span class="cico" aria-label="grows a Púca">↑</span>' : isNew[it.i] ? '<span class="cico" aria-label="new card">★</span>' : ""}</button>`;
       }
       const o = it.o;
       return `<button style="${st}" data-act="holdboard" data-side="${VIEW}" data-i="${o.i}" ${o.x.out ? "" : `data-drag="bench" data-mon="${o.i}"`}>${tcard(o.x.id)}${pips(o.x, true)}${o.x.out ? "" : miniVs(o.x.id, rf.id)}</button>`;
@@ -1569,6 +1708,26 @@ function renderMatch() {
     ${M.auto ? "" : `<p class="sub" style="font-size:13px;text-align:center;margin:6px 0 0">Drag a card to where it goes. Gold lights show you where. 💪 means strong against Rua's Púca, 😟 means careful.</p>`}`;
   } else h += `<div style="text-align:center;margin-top:8px"><button class="btn alt small" style="width:auto;margin:0 auto" data-act="pass" ${myTurn ? "" : "disabled"}>${PX.save} Wait a turn</button></div>`;
   app.innerHTML = h;
+  fitGround();
+  popDamage();
+}
+/* When a card changes what a move will do, the number pops and shows the change, so kids see it worked. */
+let LAST_DMG = {};
+function popDamage() {
+  const now = {};
+  document.querySelectorAll("[data-dmg]").forEach(el => {
+    const k = el.dataset.dmg, v = parseInt(el.textContent, 10); now[k] = v;
+    const was = LAST_DMG[k];
+    if (was === undefined || was === v || !M || M.over) return;
+    const mv = el.closest(".mv"); if (!mv) return;
+    mv.style.position = mv.style.position || "relative";
+    const f = document.createElement("span"); f.className = "dmgpop" + (v < was ? " dn" : ""); f.textContent = (v > was ? "+" : "−") + Math.abs(v - was);
+    mv.appendChild(f);
+    anim(f, [{ transform: "translateY(6px) scale(.8)", opacity: 0 }, { transform: "translateY(-4px) scale(1.1)", opacity: 1, offset: .3 }, { transform: "translateY(-18px)", opacity: 0 }], { duration: 1300, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+    anim(el, [{ transform: "scale(1)" }, { transform: "scale(1.45)", color: v > was ? "#ffe08a" : "#ff8f80", offset: .35 }, { transform: "scale(1)" }], { duration: 700, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)" });
+    setTimeout(() => f.remove(), 1400);
+  });
+  LAST_DMG = M && !M.over ? now : {};
 }
 /* Auto gems: this turn's gem token, and the pouch of gem cards. */
 function gemDot(key, big) { const ty = H[key].gem; return `<span class="gw${big ? " big" : ""}"><img class="gimg${big ? " big" : ""}" src="img/${H[key].img}" alt=""><span class="gty" style="background:${T[ty].col}" aria-label="${T[ty].name} type">${TICON[ty]}</span></span>`; }
@@ -1600,6 +1759,7 @@ function holdGem(start) {
 }
 function whereText(j) {
   const s = M.sides[VIEW], k = s.hand[j];
+  if (P.isBaby(k)) return `A new baby for your team. Put it with your waiting Púcas (up to 5 on your team).`;
   if (P.isGrow(k)) { const t = P.growTargets(M, j, VIEW); return t.length ? `Put it on ${C[s.mons[t[0]].id].name} to grow it.` : `It grows from ${C[P.prevOf(k)].name}.`; }
   const t = P.TARGET[k], f = C[P.front(s).id];
   if (t === "bench") return "Goes on a waiting Púca that needs puff.";
@@ -1610,7 +1770,8 @@ function whereText(j) {
 function holdHand(i) {
   const ks = M.sides[VIEW], myTurn = humanTurn();
   holdUp(ks.hand.map((k, j) => {
-    const blk = P.helpBlock(M, j), it = { k: P.isGrow(k) ? "puca" : "help", id: k, acts: [] };
+    const blk = P.helpBlock(M, j), it = { k: C[k] ? "puca" : "help", id: k, acts: [] };
+    if (P.isBaby(k)) { it.acts.push({ act: "playhelp", data: `data-i="${j}"`, label: `＋ Add ${C[k].name} to your team`, off: !myTurn || !!blk, note: !myTurn ? "Wait for your turn" : blk || "" }); it.acts.push({ act: "close", label: whereText(j), alt: true, off: true }); return it; }
     if (P.isGem(k) && M.mode === "normal" && !blk && myTurn) P.gemTargets(M, VIEW).forEach(t => it.acts.push({ act: "playhelp", data: `data-i="${j}" data-to="${t}"`, label: `💎 Put on ${C[ks.mons[t].id].name}${t === ks.front ? " (out front)" : ""} · has ${ks.mons[t].gems}${H[k].gem === C[ks.mons[t].id].type ? " · +10!" : ""}` }));
     else if (P.isGrow(k) && !blk && myTurn) P.growTargets(M, j, VIEW).forEach(t => it.acts.push({ act: "playhelp", data: `data-i="${j}" data-to="${t}"`, label: `Grow ${C[ks.mons[t].id].name} ↑${t === ks.front ? " (out front)" : ""}`, note: "" }));
     else it.acts.push({ act: "playhelp", data: `data-i="${j}"`, label: "Play this card", off: !myTurn || !!blk, note: !myTurn ? "Wait for your turn" : blk });
@@ -1622,7 +1783,7 @@ function holdHand(i) {
 function holdBoard(side, i) {
   const s = M.sides[side], myTurn = humanTurn();
   const items = s.mons.map((x, j) => {
-    const it = { k: "puca", id: x.id, mine: x.id === mineId(side), acts: [] };
+    const it = { k: "puca", id: x.id, mine: !!mineId(side) && C[x.id].line === C[mineId(side)].line, acts: [] };
     if (side === VIEW && !x.out) { const v = vsOf(x.id, P.front(M.sides[1 - VIEW]).id); if (v !== "even") it.acts.push({ act: "close", label: v === "strong" ? `💪 Strong against ${ownerName(1 - VIEW)}'s ${C[P.front(M.sides[1 - VIEW]).id].name}` : `😟 Careful: ${ownerName(1 - VIEW)}'s ${C[P.front(M.sides[1 - VIEW]).id].name} is strong against it`, alt: true, off: true }); }
     if (side === VIEW && j === s.front) P.movesOf(M, x.id).forEach((m, mi) => it.acts.push({ act: "move", data: `data-i="${mi}"`, label: `${m.n} · ${m.c} gem${m.c > 1 ? "s" : ""} · ${P.dmgFor(M, VIEW, mi).dmg + 0}`, off: !myTurn || !P.canMove(M, mi) }));
     if (side === VIEW && j !== s.front) it.acts.push({ act: "swap", data: `data-i="${j}"`, label: x.out ? "Resting" : `Swap in (${s.freeSwap ? "free" : M.mode === "normal" ? "1 gem goes home" : "1 gem"})`, off: !myTurn || !P.canSwap(M, j) });
@@ -1639,6 +1800,7 @@ function floatAt(side, text, heal) {
   a.appendChild(f); setTimeout(() => f.remove(), 1200);
 }
 function paintPuff(side, mon) {
+  if (!mon) return; /* the Púca may have grown or been swapped for a new one since this event */
   const b = $("#bar" + side), n = $("#pn" + side);
   if (b) { b.style.width = (100 * mon.puff / mon.max) + "%"; b.className = bc(mon.puff / mon.max); }
   if (n) { const from = +n.textContent || 0, to = mon.puff;
@@ -1680,8 +1842,20 @@ async function showEvent(e) {
     if (aside) aside.classList.remove("atk");
     if (row) row.classList.remove("fired");
     await wait(250);
+  } else if (e.t === "bench") {
+    renderMatch(); SFX.card();
+    const wc = document.querySelector(`.wcard[data-side="${e.side}"][data-i="${e.at}"]`), host = $("#mat");
+    if (wc) { anim(wc, [{ transform: "translateY(60px) scale(.6)", opacity: 0 }, { transform: "translateY(-8px) scale(1.12)", opacity: 1, offset: .7 }, { transform: "none", opacity: 1 }], { duration: 520, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)" });
+      if (host) setTimeout(() => { const p = spot(wc, host); burst(host, p.x, p.y, T[C[e.who].type].col, 12, 60); ringAt(host, p.x, p.y, T[C[e.who].type].col); }, REDUCE() ? 0 : 300); }
+    setMsg(`${C[e.who].name} joins ${e.side === VIEW ? "your" : ownerName(e.side) + "'s"} team!`, true); speak(`${C[e.who].name} joins the team!`); await wait(1100);
+  } else if (e.t === "callin") {
+    await mythicMoment(e, true); renderMatch();
+    setMsg(`${C[e.who].name} comes to help!`, true); await wait(500);
+  } else if (e.t === "mythic") {
+    await mythicMoment(e); renderMatch(); enterCard(e.side);
+    setMsg(`${C[e.who].name} is out front!`, true); await wait(800);
   } else if (e.t === "puffed") {
-    const mine = e.side === VIEW, nm = nameOf(e.side, e.who), left = M.sides[e.side].mons.filter(x => !x.out).length;
+    const mine = e.side === VIEW, nm = nameOf(e.side, e.who), left = M.over ? 0 : (M.koWin || 3) - (M.sides[e.side].kos || 0);
     const d = $("#spr" + e.side), dc = $(mine ? "#kA" : "#rA"); if (d) d.src = img(e.who, "tired");
     setMsg(little ? `${nm} needs a rest.${mine ? " Well done!" : ""}` : `${nm} is puffed out and goes for a rest.${mine ? " Well done!" : ""}`, true);
     SFX.rest(); await wait(900);
@@ -1727,23 +1901,110 @@ async function showEvent(e) {
     setMsg(e.token ? `${e.side === VIEW ? "Your" : ownerName(e.side) + "'s"} gem went on ${C[e.who].name}!${e.match ? " 💎 +10!" : ""}` : `${who(e.side)} put ${H[e.card].name} on ${C[e.who].name}!${e.match ? " 💎 +10!" : ""}`, e.side === VIEW);
     await wait(e.auto ? 600 : e.side === VIEW ? 1200 : 1000);
   } else if (e.t === "grow") {
-    if (e.side !== VIEW) { holdUp([{ k: "puca", id: e.to }], 0, ownerName(e.side) + " plays…"); await wait(1500); closeSheet(); }
-    renderMatch(); SFX.grow(); narrate("Wow! It grew!"); confettiSmall();
-    setMsg(`${e.side === VIEW ? "Your" : ownerName(e.side) + "'s"} ${C[e.from].name} grew into ${C[e.to].name}!`, true); await wait(1700);
+    await growMoment(e);
+    renderMatch();
+    const gl = $("#spr" + e.side); if (gl && e.front) anim(gl, [{ transform: "scale(.9)", filter: "brightness(1.8)" }, { transform: "scale(1)", filter: "brightness(1)" }], { duration: 420, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+    setMsg(`${e.side === VIEW ? "Your" : ownerName(e.side) + "'s"} ${C[e.from].name} grew into ${C[e.to].name}!`, true); await wait(700);
   } else if (e.t === "pass") { setMsg(e.side !== VIEW ? ownerName(e.side) + " is saving gems." : (little ? "Saving emeralds!" : "You saved your gems."), true); await wait(900); }
   else if (e.t === "turn") {
     if (matchCfg.hvh && e.side !== VIEW) await handover(e.side);
     renderMatch();
     if (e.side === VIEW && !little && e.got && e.got.length) await drawPop(e.got);
-    if (e.side === VIEW) { const names = (e.got || []).map(k => P.isGrow(k) ? C[k].name : H[k].name); const pg = (e.pouchGot || []).length; setMsg(little ? "Your turn! Tap a move." : M.auto ? (pg ? "Your turn! A gem card went in your pouch. Pick a move or a card." : "Your turn! Your gem is ready. Pick a move or a card.") : "Your turn! Pick a move or a card.", true); banner("YOUR TURN!"); SFX.turn(); narrate("Your turn!"); if (little) gemPop(); }
+    if (e.side === VIEW) { const names = (e.got || []).map(k => C[k] ? C[k].name : H[k].name); const pg = (e.pouchGot || []).length; setMsg(little ? "Your turn! Tap a move." : M.auto ? (pg ? "Your turn! A gem card went in your pouch. Pick a move or a card." : "Your turn! Your gem is ready. Pick a move or a card.") : "Your turn! Pick a move or a card.", true); banner("YOUR TURN!"); SFX.turn(); narrate("Your turn!"); if (little) gemPop(); }
     else { setMsg(ownerName(e.side) + "'s turn…", false); banner(ownerName(e.side).toUpperCase() + "'S TURN", "r"); narrate(ownerName(e.side) + "'s turn!"); }
     await wait(e.side === VIEW ? 300 : 1700);
   }
 }
+/* The grow moment (Mark, 3 Dec 2026): the younger card comes up big, gathers light, spins,
+   and settles as the grown-up card. About 3 seconds; tap to skip. Reduced motion: a soft crossfade. */
+function growChime(phase) {
+  if (!kid || !K().sound) return; const a = ac(); if (!a) return; const t = a.currentTime;
+  if (phase === "charge") [392, 440, 494, 587, 659, 784, 880, 988].forEach((f, i) => tone(a, f, t + i * .085, .22, "triangle", .045, .01));
+  else if (phase === "bloom") { [523.25, 659.25, 783.99, 1046.5].forEach(f => tone(a, f, t, 1.4, "sine", .05, .02)); [1318.5, 1567.98, 2093].forEach((f, i) => tone(a, f, t + .08 + i * .07, .5, "triangle", .025, .01)); }
+}
+async function growMoment(e) {
+  const ov = $("#ovl"); if (!ov) return;
+  const from = C[e.from], to = C[e.to], col = T[to.type].col, whose = e.side === VIEW ? "Your" : esc(ownerName(e.side)) + "'s";
+  ov.innerHTML = `<div class="growm" style="--gc:${col}" role="dialog" aria-label="${esc(from.name)} grew into ${esc(to.name)}">
+    <div class="gm-rays"></div><div class="gm-glow"></div>
+    <div class="gm-stage"><div class="gm-card">${tcard(e.from)}</div><div class="gm-flash"></div></div>
+    <p class="gm-say" role="status">${whose} ${esc(from.name)} grew into ${esc(to.name)}!<small>${["", "Baby", "Young", "Grown"][to.stage] || "Mythic"} · Puff ${P.puffFor(e.to, M.mode === "little")}</small></p>
+    <div class="gm-skip">Tap to carry on</div></div>`;
+  const root = ov.querySelector(".growm"), card = root.querySelector(".gm-card"), rays = root.querySelector(".gm-rays"), glow = root.querySelector(".gm-glow"),
+    flash = root.querySelector(".gm-flash"), say = root.querySelector(".gm-say");
+  let skip = false, wake = null;
+  root.onclick = () => { skip = true; if (wake) wake(); };
+  const pause = ms => skip ? Promise.resolve() : new Promise(r => { wake = r; setTimeout(r, ms); });
+  const run = (el, kf, o) => { if (skip || !el.animate) return Promise.resolve(); const an = el.animate(kf, Object.assign({ fill: "forwards" }, o)); return an.finished.catch(() => {}); };
+  speak(`${from.name} is growing!`);
+  if (REDUCE()) {
+    await pause(700);
+    card.innerHTML = tcard(e.to); say.style.opacity = 1; growChime("bloom"); narrate("Wow! It grew!");
+    await pause(1800); ov.innerHTML = ""; return;
+  }
+  const EO = "cubic-bezier(0.23, 1, 0.32, 1)", EIO = "cubic-bezier(0.77, 0, 0.175, 1)", POP = "cubic-bezier(0.34, 1.56, 0.64, 1)";
+  root.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
+  await run(card, [{ opacity: 0, transform: "translateY(28px) scale(.92)" }, { opacity: 1, transform: "translateY(0) scale(1)" }], { duration: 380, easing: EO });
+  /* gathering light: the glow swells, sparks rise, the card trembles a little more each beat */
+  growChime("charge"); buzz(20);
+  run(glow, [{ opacity: 0, transform: "scale(.6)" }, { opacity: .75, transform: "scale(1.15)" }], { duration: 760, easing: "ease-out" });
+  const stage = root.querySelector(".gm-stage"), r = stage.getBoundingClientRect();
+  for (let i = 0; i < 16; i++) {
+    const sp = document.createElement("i"); sp.className = "gm-spark"; root.appendChild(sp);
+    const x = r.left + r.width * (.1 + Math.random() * .8), y = r.top + r.height * (.55 + Math.random() * .45);
+    sp.style.left = x + "px"; sp.style.top = y + "px";
+    sp.animate([{ opacity: 0, transform: "translateY(0) scale(.4)" }, { opacity: 1, offset: .25 }, { opacity: 0, transform: `translateY(${-120 - Math.random() * 120}px) scale(1)` }],
+      { duration: 700 + Math.random() * 400, delay: i * 40 + Math.random() * 60, easing: "ease-out", fill: "both" });
+    setTimeout(() => sp.remove(), 1600);
+  }
+  await run(card, [0, 1.5, -1.5, 2.5, -2.5, 3.5, -3.5, 0].map((x, k, a) => ({ transform: `translateX(${x}px) scale(${1 + k / a.length * .04})`, filter: `brightness(${1 + k / a.length * .5}) drop-shadow(0 0 ${k * 3}px ${col})` })), { duration: 760, easing: "linear" });
+  /* the spin: turn edge-on, swap the card, and land with a little overshoot */
+  await run(card, [{ transform: "scale(1.04) rotateY(0deg)", filter: `brightness(1.5) drop-shadow(0 0 21px ${col})` }, { transform: "scale(1.1) rotateY(90deg)", filter: `brightness(2.6) drop-shadow(0 0 30px ${col})` }], { duration: 300, easing: EIO });
+  card.innerHTML = tcard(e.to);
+  growChime("bloom"); buzz([30, 40, 60]); narrate("Wow! It grew!");
+  run(flash, [{ opacity: .95, transform: "scale(.4)" }, { opacity: 0, transform: "scale(9)" }], { duration: 520, easing: EO });
+  run(rays, [{ opacity: 0, rotate: "0deg" }, { opacity: .55, rotate: "40deg" }], { duration: 900, easing: EO }).then(() => { if (!skip) rays.style.animation = "gmspin 24s linear infinite"; });
+  const host = root; const p = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  burst(host, p.x, p.y, col, 22, 170); burst(host, p.x, p.y, "#fff4d6", 10, 110);
+  await run(card, [{ transform: "scale(1.1) rotateY(-90deg)", filter: `brightness(2.6) drop-shadow(0 0 30px ${col})` }, { transform: "scale(1) rotateY(0deg)", filter: `brightness(1) drop-shadow(0 0 14px ${col})` }], { duration: 620, easing: POP });
+  run(say, [{ opacity: 0, transform: "translateY(10px) scale(.95)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: EO });
+  await pause(1500);
+  if (!skip) await run(root, [{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: "ease-out" });
+  ov.innerHTML = "";
+}
+/* A Mythic comes to help: its card drops in from above in a burst of light. Tap to skip. */
+async function mythicMoment(e, callin) {
+  const ov = $("#ovl"); if (!ov) return;
+  const c = C[e.who], col = T[c.type].col, mine = e.side === VIEW;
+  ov.innerHTML = `<div class="growm" style="--gc:${col}" role="dialog" aria-label="${esc(c.name)} comes to help">
+    <div class="gm-rays"></div><div class="gm-glow"></div>
+    <div class="gm-stage"><div class="gm-card">${tcard(e.who)}</div><div class="gm-flash"></div></div>
+    <p class="gm-say" role="status">${callin ? `${esc(c.name)} comes to help!<small>A new friend joins ${mine ? "your" : esc(ownerName(e.side)) + "'s"} team while ${esc(C[e.was].name)} has a rest.</small>` : `${esc(c.name)} hears the call!<small>The Mythic comes to help ${mine ? "you" : esc(ownerName(e.side))} in place of ${esc(C[e.was].name)}.</small>`}</p>
+    <div class="gm-skip">Tap to carry on</div></div>`;
+  const root = ov.querySelector(".growm"), card = root.querySelector(".gm-card"), rays = root.querySelector(".gm-rays"), glow = root.querySelector(".gm-glow"), flash = root.querySelector(".gm-flash"), say = root.querySelector(".gm-say");
+  let skip = false, wake = null; root.onclick = () => { skip = true; if (wake) wake(); };
+  const pause = ms => skip ? Promise.resolve() : new Promise(r => { wake = r; setTimeout(r, ms); });
+  const run = (el, kf, o) => { if (skip || !el.animate) return Promise.resolve(); return el.animate(kf, Object.assign({ fill: "forwards" }, o)).finished.catch(() => {}); };
+  speak(callin ? `${c.name} comes to help!` : `${c.name} hears the call and comes to help!`); narrate(`${c.name}!`);
+  if (REDUCE()) { say.style.opacity = 1; growChime("bloom"); await pause(2200); ov.innerHTML = ""; return; }
+  root.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
+  growChime("charge");
+  run(glow, [{ opacity: 0, transform: "scale(.5)" }, { opacity: .8, transform: "scale(1.2)" }], { duration: 700, easing: "ease-out" });
+  await run(card, [{ opacity: 0, transform: "translateY(-70vh) scale(.8)", filter: "brightness(2.5)" }, { opacity: 1, transform: "translateY(0) scale(1.06)", filter: "brightness(1.8)", offset: .8 }, { opacity: 1, transform: "translateY(0) scale(1)", filter: `brightness(1) drop-shadow(0 0 16px ${col})` }], { duration: 760, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+  growChime("bloom"); buzz([40, 40, 80]);
+  const r = root.querySelector(".gm-stage").getBoundingClientRect();
+  burst(root, r.left + r.width / 2, r.top + r.height / 2, col, 24, 190); burst(root, r.left + r.width / 2, r.top + r.height / 2, "#fff4d6", 12, 120);
+  run(flash, [{ opacity: .9, transform: "scale(.4)" }, { opacity: 0, transform: "scale(10)" }], { duration: 560, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+  run(rays, [{ opacity: 0, rotate: "0deg" }, { opacity: .6, rotate: "40deg" }], { duration: 900, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }).then(() => { if (!skip) rays.style.animation = "gmspin 24s linear infinite"; });
+  run(say, [{ opacity: 0, transform: "translateY(10px) scale(.95)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+  await pause(1900);
+  if (!skip) await run(root, [{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: "ease-out" });
+  ov.innerHTML = "";
+}
 async function drawPop(got) {
   const ov = $("#ovl"); if (!ov) return;
-  ov.innerHTML = `<div class="drawpop" data-act="skipdraw"><h2>New card${got.length > 1 ? "s" : ""}!</h2><div class="dcards">${got.map((k, i) => `<div class="dc" style="animation-delay:${i * 220}ms">${P.isGrow(k) ? tcard(k) : hcard(k)}${P.isGrow(k) ? '<span class="growrib">GROW ↑</span>' : ""}</div>`).join("")}</div><p class="sub">They go into your hand.</p></div>`;
-  SFX.card(); speak("New card" + (got.length > 1 ? "s" : "") + "! " + got.map(k => P.isGrow(k) ? C[k].name : H[k].name).join(" and "));
+  ov.innerHTML = `<div class="drawpop" data-act="skipdraw"><h2>New card${got.length > 1 ? "s" : ""}!</h2><div class="dcards">${got.map((k, i) => `<div class="dc" style="animation-delay:${i * 220}ms">${C[k] ? tcard(k) : hcard(k)}${P.isBaby(k) ? '<span class="growrib">NEW FRIEND ＋</span>' : C[k] ? '<span class="growrib">GROW ↑</span>' : ""}</div>`).join("")}</div><p class="sub">They go into your hand.</p></div>`;
+  SFX.card(); speak("New card" + (got.length > 1 ? "s" : "") + "! " + got.map(k => C[k] ? C[k].name : H[k].name).join(" and "));
   await new Promise(r => { const t = setTimeout(r, 2280); ov.querySelector(".drawpop").onclick = () => { clearTimeout(t); r(); }; });
   ov.innerHTML = "";
 }
@@ -1807,14 +2068,78 @@ function markLeft(e) {
   const host = $("#mat"), s = M.sides[e.side]; if (!host) return;
   const old = host.querySelector(`.side2[data-side="${e.side}"] .dots`); if (!old) return;
   old.outerHTML = teamDots(s);
-  const now = host.querySelector(`.side2[data-side="${e.side}"] .dots`), mi = s.mons.findIndex(x => x.id === e.who);
+  const now = host.querySelector(`.side2[data-side="${e.side}"] .dots`), mi = (s.kos || 1) - 1;
   if (now && now.children[mi]) now.children[mi].classList.add("pop");
+}
+/* The win moment (Mark, 3 Dec 2026: "winning should be much better"). About 4 seconds; tap to skip.
+   The winning Púca's card rises in its type colour, the title drops in letter by letter, Punt coins rain,
+   and the whole team hops for joy. A kid who didn't win still gets a kind cheer, never a sad screen. */
+function fanfare(big) {
+  if (!kid || !K().sound) return; const a = ac(); if (!a) return; const t = a.currentTime;
+  const notes = big ? [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5] : [392, 523.25, 659.25, 783.99];
+  notes.forEach((f, i) => tone(a, f, t + i * .12, i === notes.length - 1 ? 1.2 : .2, "square", .03, .01));
+  const end = t + notes.length * .12;
+  (big ? [261.63, 329.63, 392, 523.25] : [261.63, 329.63, 392]).forEach(f => tone(a, f, end, 1.5, "triangle", .045, .02));
+  tone(a, 65.41, end, 1.2, "sine", .12, .01);
+  if (big) [1568, 2093, 2637].forEach((f, i) => tone(a, f, end + .1 + i * .09, .35, "triangle", .02, .005));
+}
+async function winMoment() {
+  const ov = $("#ovl"); if (!ov || !M || !M.over) return;
+  const w = M.over.winner, little = M.mode === "little", side = M.sides[w];
+  const kidWon = matchCfg.hvh || w === 0, title = matchCfg.hvh ? `${ownerName(w)} wins!` : w === 0 ? "You win!" : little ? "Great playing!" : "Good match!";
+  const sub = matchCfg.hvh ? "What a match!" : w === 0 ? (little ? "Hooray! Your Púcas did it!" : "Your Púcas did it! Rua says well played.") : "Rua's team won this time. Your Púcas want a rematch!";
+  const star = P.front(side), col = kidWon ? "#e3b23c" : T[C[star.id].type].col;
+  const cheer = (kidWon ? side : M.sides[0]).mons.map(x => x.id);
+  ov.innerHTML = `<div class="winm" style="--wc:${col}" role="dialog" aria-label="${esc(title)}">
+    <div class="wm-rays"></div>
+    <div class="wm-title" aria-hidden="true">${[...title].map(ch => `<span>${ch === " " ? "&nbsp;" : esc(ch)}</span>`).join("")}</div>
+    ${kidWon ? `<div class="wm-card">${tcard(star.id)}</div>` : ""}
+    <div class="wm-team">${cheer.map(id => `<img src="${img(id, "happy")}" alt="">`).join("")}</div>
+    <p class="wm-sub" role="status"><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${esc(title)} </span>${esc(sub)}</p>
+    <div class="wm-skip">Tap to carry on</div></div>`;
+  const root = ov.querySelector(".winm"), rays = root.querySelector(".wm-rays"), letters = [...root.querySelectorAll(".wm-title span")],
+    card = root.querySelector(".wm-card"), team = [...root.querySelectorAll(".wm-team img")], subEl = root.querySelector(".wm-sub");
+  let skip = false, wake = null; root.onclick = () => { skip = true; if (wake) wake(); };
+  const pause = ms => skip ? Promise.resolve() : new Promise(r => { wake = r; setTimeout(r, ms); });
+  const run = (el, kf, o) => { if (!el || skip || !el.animate) return Promise.resolve(); return el.animate(kf, Object.assign({ fill: "both" }, o)).finished.catch(() => {}); };
+  speak(title + " " + sub); narrate(kidWon ? title : "Good match!");
+  if (REDUCE()) { [...letters, card, ...team, subEl].forEach(el => el && (el.style.opacity = 1)); fanfare(kidWon); await pause(2600); ov.innerHTML = ""; return; }
+  const EO = "cubic-bezier(0.23, 1, 0.32, 1)", POP = "cubic-bezier(0.34, 1.56, 0.64, 1)";
+  root.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: "ease-out" });
+  fanfare(kidWon); buzz(kidWon ? [60, 60, 120] : 40);
+  run(rays, [{ opacity: 0, rotate: "0deg" }, { opacity: kidWon ? .5 : .25, rotate: "30deg" }], { duration: 900, easing: EO }).then(() => { if (!skip) rays.style.animation = "wmspin 26s linear infinite"; });
+  letters.forEach((el, i) => run(el, [{ opacity: 0, transform: "translateY(-70px) scale(.6) rotate(-12deg)" }, { opacity: 1, transform: "translateY(6px) scale(1.12) rotate(4deg)", offset: .7 }, { opacity: 1, transform: "none" }],
+    { duration: 520, delay: 60 + i * 55 + (i % 3) * 8, easing: POP }));
+  if (card) run(card, [{ opacity: 0, transform: "translateY(60px) scale(.92) rotateY(-25deg)" }, { opacity: 1, transform: "none" }], { duration: 620, delay: 260, easing: POP });
+  team.forEach((el, i) => {
+    run(el, [{ opacity: 0, transform: "translateY(30px) scale(.9)" }, { opacity: 1, transform: "none" }], { duration: 380, delay: 520 + i * 90, easing: EO }).then(() => {
+      if (!skip && el.animate) el.animate([{ transform: "translateY(0) scale(1,1)" }, { transform: "translateY(0) scale(1.08,.9)", offset: .15 }, { transform: "translateY(-22px) scale(.95,1.06)", offset: .5 }, { transform: "translateY(0) scale(1.06,.94)", offset: .85 }, { transform: "translateY(0) scale(1,1)" }],
+        { duration: 620, delay: i * 120, iterations: 4, easing: "ease-in-out" });
+    });
+  });
+  if (kidWon) {
+    const W = root.clientWidth;
+    for (let i = 0; i < 26; i++) {
+      const c = document.createElement("div"); c.className = "wm-coin";
+      c.innerHTML = `<img src="img/${i % 3 ? "punt-harp" : "punt-hare"}.png" alt="">`;
+      const sz = 30 + Math.random() * 26; c.style.width = c.style.height = sz + "px"; c.style.left = (Math.random() * (W - sz)) + "px";
+      root.appendChild(c);
+      const fall = root.clientHeight + 120, drift = (Math.random() - .5) * 120, spins = 2 + Math.floor(Math.random() * 3);
+      c.animate([{ transform: `translate(0,0) rotateY(0deg) rotate(${Math.random() * 40 - 20}deg)` }, { transform: `translate(${drift}px,${fall}px) rotateY(${spins * 360}deg) rotate(${Math.random() * 60 - 30}deg)` }],
+        { duration: 1500 + Math.random() * 1200, delay: 300 + Math.random() * 1600, easing: "cubic-bezier(.35,.05,.6,1)", fill: "both" });
+      setTimeout(() => c.remove(), 4400);
+    }
+    setTimeout(() => { if (!skip) { const r = (card || root).getBoundingClientRect(); burst(root, r.left + r.width / 2, r.top + r.height / 2, "#e3b23c", 26, 200); burst(root, r.left + r.width / 2, r.top + r.height / 2, "#fff4d6", 12, 130); } }, 700);
+  }
+  run(subEl, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 360, delay: 900, easing: EO });
+  await pause(kidWon ? 3800 : 3000);
+  if (!skip) await run(root, [{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: "ease-out" });
+  ov.innerHTML = "";
 }
 async function endBeat() {
   if (!M || !M.over || !$("#mat")) return;
-  const w = M.over.winner, little = M.mode === "little";
-  popText(matchCfg.hvh ? `🏆 ${ownerName(w)} wins!` : little ? "🎉 Hooray!" : w === 0 ? "🏆 You win!" : "👏 Good match!", w === 0 || little ? "" : "r");
-  await wait(REDUCE() ? 900 : 1500);
+  if (matchCfg && matchCfg.tour) { const w = M.over.winner; popText(w === 0 ? "🏆 You win!" : "👏 Good match!", w === 0 ? "" : "r"); await wait(1200); return; }
+  await wait(500); await winMoment();
 }
 async function playEvents() {
   busy = true;
@@ -1959,6 +2284,11 @@ document.addEventListener("pointerup", e => {
     const to = on ? +on.dataset.mon : over.closest("#mat") ? M.sides[VIEW].front : undefined;
     if (to === undefined) return;
     return kidAct(() => P.attach(M, d.i, to));
+  }
+  if (P.isBaby(k)) {
+    if (!over.closest("#mat")) return;
+    const blk = P.helpBlock(M, d.i); if (blk) { setMsg(blk, true); return; }
+    return kidAct(() => P.playHelp(M, d.i));
   }
   if (P.isGrow(k)) {
     const t = P.growTargets(M, d.i, VIEW), on = over.closest("[data-mon]");
@@ -2213,9 +2543,10 @@ document.addEventListener("click", e => {
     case "stage": deck().stage = el.dataset.s; save(); if ($(".sheet")) placesSheet(); render(); SFX.tap(); break;
     case "places": placesSheet(); break;
     case "pickslot": holdForSlot(+el.dataset.i); break;
+    case "shuffleteam": SETUP_TEAM = null; render(); SFX.card(); break;
     case "putslot": {
-      const d = deck(), slot = +el.dataset.slot, id = el.dataset.id, tok = id === myId() ? "MY" : id, b = d.board.slice();
-      const from = b.indexOf(tok); const cur = b[slot];
+      const d = deck(), slot = +el.dataset.slot, id = el.dataset.id, tok = C[id].line === C[myId()].line ? "MY" : id, b = d.board.slice();
+      const from = b.findIndex(x => C[realId(x)].line === C[id].line); const cur = b[slot];
       if (from >= 0) { b[from] = cur; b[slot] = tok; } else { if (cur === "MY") { SFX.soft(); toastKid("Your own Púca always plays. Swap it with another spot instead."); break; } b[slot] = tok; }
       d.board = b; wrote("cards/" + kid, "Board: " + board().map(x => C[x].name).join(", ")); save(); closeSheet(); render(); SFX.card(); break;
     }
@@ -2458,7 +2789,7 @@ function tourOffer(mode) {
 function startTour(key) {
   if (!kid || TOUR) return;
   closeSheet();
-  const little = key === "little", d = deck(), rng = Math.random, kt = board(), rt = P.ruaTeam(kt, rng);
+  const little = key === "little", d = deck(), rng = Math.random, kt = P.startTeam(board()), rt = P.ruaTeam(kt, rng);
   matchCfg = { mode: key, kt, rt, stage: d.stage, tour: true };
   const ruaHelp = P.starterDeck(P.ALL_LINES[0]).help;
   M = P.newMatch({ mode: little ? "little" : "normal", kidTeam: kt, ruaTeam: rt, kidHelp: d.help, ruaHelp, kidGrow: [], ruaGrow: [], rng, auto: false, first: 0 });

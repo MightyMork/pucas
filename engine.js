@@ -190,8 +190,8 @@
      and stays there. Moves need that many gems on the Púca out front; gems are not used
      up. Swapping sends 1 gem home. A free Emerald arrives whenever you have no gem
      card, so you never run dry. Little mode keeps the shared emeralds (1 a turn). */
-  var MON_GEMS = 5, NORMAL_HAND = 7, POUCH_MAX = 5;
-  var MAX_GEMS = 5, HAND_MAX = 3, PACK_PRICE = 10, WIN_POINTS = 3;
+  var MON_GEMS = 4, NORMAL_HAND = 7, POUCH_MAX = 5; // no move costs more than 4 gems (Mark, 3 Dec 2026)
+  var MAX_GEMS = 4, HAND_MAX = 3, PACK_PRICE = 10, WIN_POINTS = 3;
 
   function stageFor(level) { return level >= 25 ? 3 : level >= 10 ? 2 : 1; }
   function myCard(puca, level) { return LINES[puca][stageFor(level) - 1]; }
@@ -319,10 +319,35 @@
     return out;
   }
 
-  /* Rua's team mirrors the kid's stages, one Púca of each line. */
+  /* Every match starts with babies (Mark, 3 Dec 2026), so it's always fair.
+     A Púca grows during the match only with a grow card the kid owns.
+     Mythics that are still on their own (no baby yet) wait until their family arrives. */
+  function babyOf(id) { return LINES[CARDS[id].line][0]; }
+  function canStart(id) { return !!CARDS[id] && LINES[CARDS[id].line].length > 1; }
+  function startTeam(board) {
+    var out = [], used = {};
+    (board || []).forEach(function (id) { if (!canStart(id)) return; var b = babyOf(id); if (used[CARDS[b].line]) return; used[CARDS[b].line] = 1; out.push(b); });
+    LINE_ORDER.forEach(function (l) { if (out.length < 3 && !used[l]) { used[l] = 1; out.push(LINES[l][0]); } });
+    return out.slice(0, 3);
+  }
+  /* Every match starts with three random babies from the families you have (Mark, 3 Dec 2026). */
+  function randomTeam(ids, n, rng) {
+    var seen = {}, babies = [];
+    (ids || []).forEach(function (id) { if (!canStart(id)) return; var b = babyOf(id); if (!seen[b]) { seen[b] = 1; babies.push(b); } });
+    babies = shuffle(babies, rng || Math.random);
+    LINE_ORDER.forEach(function (l) { if (babies.length < n && !seen[LINES[l][0]]) babies.push(LINES[l][0]); });
+    return babies.slice(0, n);
+  }
+  /* Rua's grow cards: as many as the kid has, young forms first, then grown. */
+  function ruaGrowFor(team, n) {
+    var g = [];
+    [1, 2].forEach(function (st) { team.forEach(function (id) { var x = LINES[CARDS[id].line][st]; if (x) g.push(x); }); });
+    return g.slice(0, n);
+  }
+  /* Rua's team: babies, one Púca of each line. */
   function ruaTeam(kidTeam, rng) {
     var lines = shuffle(ALL_LINES.slice(), rng);
-    return kidTeam.map(function (id, i) { return LINES[lines[i % lines.length]][Math.min(3, CARDS[id].stage) - 1]; });
+    return kidTeam.map(function (id, i) { return LINES[lines[i % lines.length]][0]; });
   }
   function ruaLittle(kidId, rng) {
     var o = ALL_LINES.filter(function (l) { return l !== CARDS[kidId].line; });
@@ -356,6 +381,12 @@
     var m = { mode: o.mode, auto: !!o.auto && o.mode === "normal", littleOld: o.littleOld !== false, rng: rng, first: first, turn: first, round: 1, over: null, events: [],
               sides: [mkSide(o.kidTeam, o.mode === "normal" ? o.kidHelp : null, rng, o.mode === "normal" ? o.kidGrow : null, o.mode === "little"),
                       mkSide(o.ruaTeam, o.mode === "normal" ? o.ruaHelp : null, rng, o.mode === "normal" ? o.ruaGrow : null, o.mode === "little")] };
+    /* Mythics (Mark, 3 Dec 2026) are cards by themselves: never in the starting team. If a kid owns one,
+       it comes to help the first time one of their Púcas is puffed out, once a match. Rua gets one too. */
+    m.koWin = o.koWin || KO_WIN;
+    m.sides[0].reserve = (o.kidReserve || []).slice(); m.sides[1].reserve = (o.ruaReserve || []).slice();
+    m.sides[0].mythic = o.kidMythic && CARDS[o.kidMythic] ? o.kidMythic : null;
+    m.sides[1].mythic = o.ruaMythic && CARDS[o.ruaMythic] ? o.ruaMythic : null;
     if (m.mode === "normal") {
       m.sides.forEach(function (s) { s.handMax = NORMAL_HAND; s.gems = 0; s.auto = m.auto; draw(s, 3); });
       var secSide = m.sides[1 - first], sec = secSide.mons[0];
@@ -368,7 +399,7 @@
   /* A grow card only comes to your hand when one of your Púcas can grow into it now;
      otherwise it goes back under the deck for later. */
   function growOk(s, k) {
-    var c = CARDS[k]; if (!c) return true;
+    var c = CARDS[k]; if (!c || isBaby(k)) return true;
     return s.mons.some(function (x) { var xc = CARDS[x.id]; return !x.out && xc.line === c.line && xc.stage + 1 === c.stage; });
   }
   function draw(s, n) {
@@ -453,7 +484,8 @@
     if (matched) dmg += 10;
     var mist = s.mist, guard = o.guard;
     dmg = Math.max(Math.min(10, mvv.p), dmg - mist - guard); // a move always does at least 10
-    return { dmg: dmg, strong: strong, mist: mist > 0, guard: guard > 0, power: (s.power || 0) > 0, gemPower: matched };
+    return { dmg: dmg, strong: strong, mist: mist > 0, guard: guard > 0, power: (s.power || 0) > 0, gemPower: matched,
+      base: mvv.p, plusPower: s.power || 0, minus: Math.min(mist + guard, Math.max(0, mvv.p + (strong ? 10 : 0) + (s.power || 0) + (matched ? 10 : 0) - Math.min(10, mvv.p))) };
   }
   /* Gems on the front Púca, counting a token that would go there on its own. */
   function effGems(s) { var f = s.mons[s.front]; return f.gems + (s.token && f.gems < MON_GEMS ? 1 : 0); }
@@ -465,6 +497,7 @@
     if (!canMove(m, mi)) return null;
     autoPlace(m);
     var si = m.turn, s = m.sides[si], o = m.sides[1 - si];
+    s.moves = (s.moves || 0) + 1;
     var me = front(s), mvv = movesOf(m, me.id)[mi], target = front(o);
     var r = dmgFor(m, si, mi);
     if (!tcg(m)) s.gems -= mvv.c;
@@ -497,8 +530,26 @@
     if (target.puff > 0 || target.out) return;
     target.out = true;
     m.events.push({ t: "puffed", side: 1 - si, who: target.id });
+    /* Puff out 3 of the other team's Púcas to win (1 in a quick match). */
+    o.kos = (o.kos || 0) + 1;
+    if (o.kos >= (m.koWin || KO_WIN)) { m.over = { winner: si }; m.events.push({ t: "win", side: si }); return; }
+    if (o.mythic && !o.mythicCame) {
+      o.mythicCame = true;
+      o.mons[o.front] = mkMon(o.mythic, m.mode === "little");
+      o.guard = 0; o.shield = false;
+      m.events.push({ t: "mythic", side: 1 - si, who: o.mythic, was: target.id });
+      return;
+    }
+    /* Little mode: a new baby from your cards comes to join the team in the tired one's place. */
+    var ti = o.front;
+    if (m.mode === "little" && o.reserve && o.reserve.length) {
+      var nb = o.reserve.shift();
+      o.mons[ti] = mkMon(nb, true);
+      m.events.push({ t: "callin", side: 1 - si, who: nb, was: target.id, at: ti });
+    }
     var next = -1;
-    for (var i = 0; i < o.mons.length; i++) if (!o.mons[i].out) { next = i; break; }
+    for (var i = 0; i < o.mons.length; i++) if (!o.mons[i].out && i !== ti) { next = i; break; }
+    if (next < 0 && !o.mons[ti].out) next = ti;
     var alive = o.mons.filter(function (x) { return !x.out; }).length;
     if (next >= 0 && alive >= 2 && o.manual) { m.pick = 1 - si; m.events.push({ t: "choose", side: 1 - si }); return; }
     if (next < 0) { m.over = { winner: si }; m.events.push({ t: "win", side: si }); }
@@ -529,7 +580,23 @@
     return ev;
   }
   /* Why a Help card can't be played right now (null = it can). */
-  function isGrow(k) { return !!CARDS[k]; }
+  /* Púca cards in the hand (Mark, 3 Dec 2026): babies go onto your bench (big kids, up to 5 Púcas);
+     young and grown cards grow a Púca of the same family. */
+  var BENCH_MAX = 5, KO_WIN = 3, GROW_AFTER = 2;
+  function isBaby(k) { var c = CARDS[k]; return !!c && c.stage === 1 && !c.mythic && LINES[c.line].length > 1; }
+  function isGrow(k) { return !!CARDS[k] && !isBaby(k); }
+  function aliveCount(s) { return s.mons.filter(function (x) { return !x.out; }).length; }
+  function playBaby(m, i) {
+    var s = m.sides[m.turn], k = s.hand[i];
+    if (!isBaby(k) || helpBlock(m, i)) return null;
+    s.hand.splice(i, 1);
+    var mon = mkMon(k, m.mode === "little"), at = -1;
+    for (var j = 0; j < s.mons.length; j++) if (s.mons[j].out && j !== s.front) { at = j; break; }
+    if (at >= 0) s.mons[at] = mon; else { s.mons.push(mon); at = s.mons.length - 1; }
+    var ev = { t: "bench", side: m.turn, who: k, at: at };
+    m.events.push(ev);
+    return ev;
+  }
   /* Which of your Púcas a grown-up card can go on (same family, one stage younger). */
   function growTargets(m, i, si) {
     var s = m.sides[si === undefined ? m.turn : si], k = s.hand[i], c = CARDS[k], r = [];
@@ -541,7 +608,12 @@
     var s = m.sides[m.turn];
     if (m.mode !== "normal" || m.over) return "Not in this game.";
     var k = s.hand[i];
+    if (isBaby(k)) {
+      if (aliveCount(s) >= BENCH_MAX) return "Your team is full: 5 Púcas is the most.";
+      return null;
+    }
     if (isGrow(k)) {
+      if ((s.moves || 0) < GROW_AFTER) return "Make " + GROW_AFTER + " moves first, then your Púcas can grow.";
       if (s.grew) return "One Púca can grow each turn.";
       if (!growTargets(m, i).length) return CARDS[k].name + " grows from " + CARDS[P_LINE_PREV(k)].name + ". You need " + CARDS[P_LINE_PREV(k)].name + " on the board.";
       return null;
@@ -602,6 +674,7 @@
     return ev;
   }
   function playHelp(m, i, to) {
+    if (isBaby(m.sides[m.turn].hand[i])) return playBaby(m, i);
     if (isGrow(m.sides[m.turn].hand[i])) return grow(m, i, to);
     if (tcg(m) && isGem(m.sides[m.turn].hand[i])) return attach(m, i, to);
     if (helpBlock(m, i)) return null;
@@ -660,7 +733,9 @@
     better.sort(function (a, b) {
       return (beats(card(s.mons[b]).type, oc.type) ? 1 : 0) - (beats(card(s.mons[a]).type, oc.type) ? 1 : 0);
     });
-    var wantSwap = beaten && better.length && !s.swapped && f.puff > 0;
+    /* Only swap in a Púca that can make a move soon, so Rua never swaps back and forth for nothing. */
+    better = better.filter(function (i) { return s.freeSwap || s.mons[i].gems + 1 >= movesOf(m, s.mons[i].id)[0].c; });
+    var wantSwap = beaten && better.length && !s.swapped && f.puff > 0 && s.aiSwapRound !== m.round - 1;
     if (m.auto && s.token) {
       var tg = s.front;
       if (f.gems >= fc.moves[1].c || f.gems >= MON_GEMS) {
@@ -685,6 +760,7 @@
         if (s.mons[tgt].gems < MON_GEMS) return { a: "help", i: gi2, to: tgt };
       }
     }
+    for (var bi = 0; bi < s.hand.length; bi++) if (isBaby(s.hand[bi]) && aliveCount(s) < 4 && !helpBlock(m, bi)) return { a: "help", i: bi };
     for (var gi = 0; gi < s.hand.length; gi++) if (isGrow(s.hand[gi]) && !helpBlock(m, gi)) return { a: "help", i: gi };
     for (var li = 0; li < s.hand.length; li++) {
       var lk = s.hand[li], lh = HELP[lk];
@@ -696,7 +772,7 @@
     }
     if (!s.helpUsed) {
       for (var i = 0; i < s.hand.length; i++) {
-        if (isGrow(s.hand[i]) || (HELP[s.hand[i]] && HELP[s.hand[i]].legend)) continue;
+        if (CARDS[s.hand[i]] || (HELP[s.hand[i]] && HELP[s.hand[i]].legend)) continue;
         if (helpBlock(m, i)) continue;
         var k = s.hand[i], h = HELP[k];
         if (h.heal && !h.draw && (f.max - f.puff >= h.heal || f.puff <= 30)) return { a: "help", i: i };
@@ -713,7 +789,7 @@
         if (k === "wisp" && s.hand.length <= 2) return { a: "help", i: i };
       }
     }
-    if (wantSwap && (s.freeSwap || (tcg(m) ? f.gems >= 1 && s.mons[better[0]].gems >= 1 : s.gems >= 2))) return { a: "swap", to: better[0] };
+    if (wantSwap && (s.freeSwap || (tcg(m) ? f.gems >= 1 && s.mons[better[0]].gems >= 1 : s.gems >= 2))) { s.aiSwapRound = m.round; return { a: "swap", to: better[0] }; }
     var aff = [0, 1].filter(function (j) { return canMove(m, j); });
     var kills = aff.filter(function (j) { return dmgFor(m, si, j).dmg >= of.puff; });
     if (kills.length) return { a: "move", mi: kills[0] };
@@ -740,7 +816,7 @@
     MAX_GEMS: MAX_GEMS, TARGET: TARGET, GEM_OF: GEM_OF, isGrow: isGrow, growTargets: growTargets, grow: grow, prevOf: P_LINE_PREV, HAND_MAX: HAND_MAX, PACK_PRICE: PACK_PRICE, WIN_POINTS: WIN_POINTS,
     stageFor: stageFor, myCard: myCard, others: others, starterDeck: starterDeck, packPath: packPath, packContents: packContents,
     packsToLegendary: packsToLegendary, packsToPuca: packsToPuca, packsAhead: packsAhead, waitingFor: waitingFor, madeIds: madeIds, STORY_CARDS: STORY_CARDS, storyCardsReady: storyCardsReady, FAMILIES: FAMILIES, TOTAL_PUCAS: TOTAL_PUCAS, PACK_SIZE: PACK_SIZE, helpList: helpList, shuffle: shuffle, helpTurn: helpTurn, BATCH_HELP: BATCH_HELP,
-    ruaTeam: ruaTeam, ruaLittle: ruaLittle, newMatch: newMatch, front: front, card: card, dmgFor: dmgFor,
+    ruaTeam: ruaTeam, ruaLittle: ruaLittle, babyOf: babyOf, canStart: canStart, isBaby: isBaby, aliveCount: aliveCount, BENCH_MAX: BENCH_MAX, GROW_AFTER: GROW_AFTER, randomTeam: randomTeam, MYTHICS: Object.keys(CARDS).filter(function (k) { return CARDS[k].mythic; }), startTeam: startTeam, ruaGrowFor: ruaGrowFor, newMatch: newMatch, front: front, card: card, dmgFor: dmgFor,
     canMove: canMove, placeToken: placeToken, usePouch: usePouch, pouchBlock: pouchBlock, effGems: effGems, POUCH_MAX: POUCH_MAX, useMove: useMove, canSwap: canSwap, pickNext: pickNext, swap: swap, helpBlock: helpBlock, playHelp: playHelp,
     pass: pass, benchAlive: benchAlive, aiNext: aiNext, aiStep: aiStep };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else root.PUCAS = API;

@@ -1320,8 +1320,8 @@ async function puntFlip(a, b) {
   const first = Math.random() < .5 ? a : b, spins = 6 + (first === a ? 0 : 1);
   busy = true;
   $("#ovl").innerHTML = `<div class="hand-over punt"><h1>Flip the Punt!</h1><p class="sub">${a} is the harp side, ${b} is the hare side.</p>
-    <div class="coinwrap"><div class="coin" id="coin"><div class="cf"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 50V16c0-4 4-6 8-4l16 10v28" fill="none" stroke="#6b4a0e" stroke-width="4"/><path d="M24 22v24M29 25v21M34 28v18M39 31v15" stroke="#6b4a0e" stroke-width="2"/></svg>${avatarHTML(a, false, 42)}</div>
-    <div class="cb"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 46c4-12 14-16 24-14l6-16 4 2-4 15c6 3 8 8 6 13z" fill="#6b4a0e"/><circle cx="44" cy="36" r="2" fill="#f2c94c"/></svg>${avatarHTML(b, false, 42)}</div></div></div>
+    <div class="coinwrap"><div class="coin" id="coin"><div class="cf">${pxCoin(HARP_PX)}${avatarHTML(a, false, 42)}</div>
+    <div class="cb">${pxCoin(HARE_PX)}${avatarHTML(b, false, 42)}</div></div></div>
     <button class="btn" id="flipBtn" style="max-width:300px">Flip it!</button><p class="sub" id="puntRes" style="font-size:22px;min-height:30px"></p></div>`;
   speak(`Flip the Punt! ${a} is the harp. ${b} is the hare.`);
   await new Promise(res => { $("#flipBtn").onclick = () => res(); });

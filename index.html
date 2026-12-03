@@ -70,7 +70,7 @@ h1{font-size:30px}h2{font-size:22px}
 
 /* cards (base 240x336, scaled with zoom) */
 .tcw{display:inline-block;vertical-align:top}
-.tc{width:240px;height:336px;padding:6px;background:var(--tcol);position:relative}
+.tc{width:240px;height:336px;padding:6px;background:var(--tcol);position:relative;text-align:left}
 .tc.leg{background:linear-gradient(135deg,#F2B544,#FFF1C2 45%,#F2B544)}
 .tc .in{height:100%;background:linear-gradient(#232040,#1c1a2e);border:2px solid var(--tdark);padding:7px 8px 5px;display:flex;flex-direction:column;gap:4px}
 .tc .top{display:flex;align-items:center;gap:6px}
@@ -81,18 +81,19 @@ h1{font-size:30px}h2{font-size:22px}
 .tc .pf b{font-size:17px;color:var(--cream)}
 .tbadge{width:22px;height:22px;border-radius:50%;background:var(--tcol);border:2px solid var(--ink);display:inline-flex;align-items:center;justify-content:center;flex:none;vertical-align:middle}
 .tbadge svg{width:13px;height:13px}
-.tc .art{height:118px;border:3px solid var(--tdark);outline:1px solid var(--tcol);background-size:cover;background-position:50% 62%;position:relative;overflow:hidden;flex:none}
-.tc .art img{position:absolute;left:50%;bottom:4px;height:92%;width:auto;max-width:94%;object-fit:contain;object-position:50% 100%;transform:translateX(-50%)}
+.tc .art{height:128px;border:3px solid var(--tdark);outline:1px solid var(--tcol);background-size:cover;background-position:50% 62%;position:relative;overflow:hidden;flex:none}
+.tc .art img{position:absolute;left:50%;bottom:13%;height:80%;width:auto;max-width:94%;object-fit:contain;object-position:50% 100%;transform:translateX(-50%)}
 .tc .wh{font-size:10px;color:#d9cdb3;text-align:center}
-.tc .mv{display:flex;align-items:center;gap:6px;background:rgba(243,230,204,.07);border-radius:4px;padding:3px 5px}
+.tc .mv{display:flex;align-items:center;gap:6px;background:rgba(243,230,204,.07);border-radius:4px;padding:4px 6px}
 .tc .mv .c{width:30px;display:flex;gap:3px;justify-content:center;flex:none}
 .tc .mv .c i{display:inline-block;width:7px;height:7px;background:var(--tcol);border:1px solid var(--ink);transform:rotate(45deg)}
-.tc .mv b{font-size:12px;display:block;line-height:1.1}
+.tc .mv b{font-size:13px;display:block;line-height:1.1}
 .tc .mv span{font-size:9px;color:#d9cdb3;display:block;line-height:1.2}
 .tc .mv .p{font-family:"PxDigits",'Pixelify Sans',monospace;font-weight:700;font-size:17px;color:var(--tcol);margin-left:auto}
 .tc .sc{display:flex;justify-content:space-between;font-size:10px;color:#d9cdb3;align-items:center}
-.tc .sc .tbadge{width:14px;height:14px;border-width:1px}
-.tc .sc .tbadge svg{width:8px;height:8px}
+.tc .sc .sc1{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.tc .sc .tbadge{width:16px;height:16px;border-width:1px}
+.tc .sc .tbadge svg{width:10px;height:10px}
 .tc .ft{margin-top:auto;display:flex;justify-content:space-between;font-family:"PxDigits",'Pixelify Sans',monospace;font-size:7.5px;letter-spacing:.5px;color:var(--soft)}
 .tc .mine{position:absolute;top:-2px;left:50%;transform:translateX(-50%);background:var(--gold);color:#241a05;font-family:"PxDigits",'Pixelify Sans',monospace;font-size:10px;padding:1px 8px;white-space:nowrap;z-index:2}
 .hc{width:240px;height:336px;padding:6px;background:#d9c9a0}
@@ -126,7 +127,7 @@ h1{font-size:30px}h2{font-size:22px}
 .grid .tcw{zoom:.62}
 .hero{position:relative;height:250px;background-size:cover;background-position:50% 65%;border:3px solid #3b3766;overflow:hidden}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#1c1a2ecc)}
-.hero img{position:absolute;left:50%;bottom:16px;height:145px;transform:translateX(-50%);z-index:1;animation:bob 2.4s ease-in-out infinite}
+.hero img{position:absolute;left:50%;bottom:68px;height:132px;transform:translateX(-50%);z-index:1;animation:bob 2.4s ease-in-out infinite}
 .hero .lbl{position:absolute;left:12px;bottom:10px;z-index:2}
 @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-6px)}}
 .who{display:flex;align-items:center;gap:14px;width:100%;padding:12px;margin:10px 0;background:#2c2852;border:2px solid #3b3766;min-height:104px;text-align:left}
@@ -951,20 +952,51 @@ const ACORN = '<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="
 const SIL = '<svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><circle cx="12" cy="9" r="5" fill="#4a4370"/><path d="M3 23c1-6 5-8 9-8s8 2 9 8z" fill="#4a4370"/><text x="12" y="12" text-anchor="middle" font-size="7" fill="#b9afd0" font-family="monospace">?</text></svg>';
 function img(id, pose) { return "img/" + id + "-" + (pose || "idle") + ".png"; }
 function homeImg(id) { return "img/home-" + C[id].line + ".jpg"; }
+/* Hero art (v16): the Púca painted into its own home. Used on cards and the home screen
+   where one exists; battles keep the cut-out sprites for their poses. pos = focus point (from heroes.json). */
+const HERO = {
+  dabbit: { img: "img/hero-dabbit.jpg", pos: "52% 55%" },
+  sparkit: { img: "img/hero-sparkit.jpg", pos: "45% 62%" },
+  mossnub: { img: "img/hero-mossnub.jpg", pos: "67% 70%" },
+  splashtail: { img: "img/hero-splashtail.jpg", pos: "45% 52%" },
+  dobharchu: { img: "img/hero-dobharchu.jpg", pos: "40% 52%" },
+  emberbrush: { img: "img/hero-emberbrush.jpg", pos: "45% 50%" },
+  cruachan: { img: "img/hero-cruachan.jpg", pos: "42% 58%" },
+  thornback: { img: "img/hero-thornback.jpg", pos: "45% 63%" },
+  whitethorn: { img: "img/hero-whitethorn.jpg", pos: "45% 60%" },
+  hopsy: { img: "img/hero-hopsy.jpg", pos: "50% 55%" },
+  moonhopper: { img: "img/hero-moonhopper.jpg", pos: "50% 50%" },
+  gealach: { img: "img/hero-gealach.jpg", pos: "52% 55%" },
+  cairnie: { img: "img/hero-cairnie.jpg", pos: "55% 60%" },
+  cairnback: { img: "img/hero-cairnback.jpg", pos: "50% 60%" },
+  brocmor: { img: "img/hero-brocmor.jpg", pos: "48% 54%" },
+  bogbop: { img: "img/hero-bogbop.jpg", pos: "50% 55%" },
+  bogbellow: { img: "img/hero-bogbellow.jpg", pos: "50% 55%" },
+  monog: { img: "img/hero-monog.jpg", pos: "52% 50%" },
+  puffle: { img: "img/hero-puffle.jpg", pos: "50% 42%" },
+  gustbeak: { img: "img/hero-gustbeak.jpg", pos: "52% 45%" },
+  toirni: { img: "img/hero-toirni.jpg", pos: "48% 50%" },
+  mactire: { img: "img/hero-mactire.jpg", pos: "45% 50%" },
+  mor: { img: "img/hero-mor.jpg", pos: "42% 36%" }
+};
+function heroOf(id) { return HERO[id] || null; }
+function cardArt(id, c) { const h = heroOf(id);
+  return h ? `<div class="art hero-art" style="background-image:url(${h.img});background-position:${h.pos}"></div>`
+           : `<div class="art" style="background-image:url(${homeImg(id)})"><img src="${img(id)}" alt="">${c.standin ? '<span class="standin">STAND-IN ART</span>' : ""}</div>`; }
 function mineId(side) { return matchCfg && matchCfg.hvh ? matchCfg.mine[side] : (kid ? myId() : null); }
 
 function tcard(id, opts) {
   opts = opts || {};
   const c = C[id], t = T[c.type], strongs = t.beats.filter(k => T[k]), weaks = Object.keys(T).filter(k => T[k].beats.includes(c.type));
-  const tb = k => `<span class="tbadge" style="background:${T[k].col}">${TICON[k]}</span>`;
+  const tb = k => `<span class="tbadge" role="img" aria-label="${T[k].name}" title="${T[k].name}" style="background:${T[k].col}">${TICON[k]}</span>`;
   const mvs = c.moves.map(m => `<div class="mv"><div class="c">${"<i></i>".repeat(m.c)}</div><div><b>${m.n}</b><span>${m.d}</span></div><div class="p">${m.p}</div></div>`).join("");
   return `<div class="tcw"><div class="tc notch${c.rarity === 4 ? " leg" : ""}${c.mythic ? " myth" : ""}" style="--tcol:${t.col};--tdark:${t.dark}">
   ${opts.mine ? '<div class="mine">MY PÚCA</div>' : ""}
   <div class="in"><div class="top"><div class="grow"><div class="nm">${c.name}</div><div class="ga">${c.ga} · ${["", "Baby", "Young", "Grown"][c.stage]}</div></div>
   <div class="pf"><small>PUFF</small><b>${P.puffFor(id, littleView())}</b></div><div class="tbadge">${TICON[c.type]}</div></div>
-  <div class="art" style="background-image:url(${homeImg(id)})"><img src="${img(id)}" alt="">${c.standin ? '<span class="standin">STAND-IN ART</span>' : ""}</div>
+  ${cardArt(id, c)}
   <div class="wh">${c.kind} · ${c.home}</div>${mvs}
-  <div class="sc"><span>Strong vs ${strongs.length ? strongs.map(k => tb(k) + " " + T[k].name).join(" ") : "—"}</span><span>Careful of ${weaks.length ? weaks.map(k => tb(k) + " " + T[k].name).join(" ") : "—"}</span></div>
+  <div class="sc"><span class="sc1">Strong vs ${strongs.length ? strongs.map(k => tb(k)).join("") : "—"}</span><span class="sc1">Careful of ${weaks.length ? weaks.map(k => tb(k)).join("") : "—"}</span></div>
   <div class="ft"><span>${c.no}/150 · WILD ÉIRE</span><span>${P.RARITY[c.rarity].split(" · ")[0]}</span></div></div></div></div>`;
 }
 function littleView() { return (R === "match" || R === "result") && M ? M.mode === "little" : !!(kid && S.kids[kid] && S.kids[kid].mode === "little"); }
@@ -1073,7 +1105,7 @@ function homeHTML() {
   items.push([`data-act="hvh"`, "Play a friend", pics.friend], [`data-act="howto"`, "How to play", pics.help]);
   const main = k.mode === "little" ? `<button class="btn" data-act="play" data-m="little">▶ Play with Rua</button>` : `<button class="btn" data-act="setup" data-m="normal">▶ Match: 3 Púcas each</button>`;
   const grid = opts().icons === 3 ? `<div class="tiles">${items.map(x => tile(...x)).join("")}</div>` : `<div class="g2" style="margin-top:10px">${items.map(x => bt(...x)).join("")}</div>`;
-  return top + `<div class="hero" style="background-image:url(${STAGES[d.stage].img})"><img src="${img(id)}" alt="${C[id].name}"><div class="lbl"><div class="px" style="font-size:26px;color:var(--cream)">${C[id].name}</div><div class="sub" style="color:#e8def5">Level ${level(kid)} in Púcas Cara · leads your deck</div></div></div>
+  return top + `${heroOf(id) ? `<div class="hero" role="img" aria-label="${C[id].name}" style="background-image:url(${heroOf(id).img});background-position:${heroOf(id).pos}">` : `<div class="hero" style="background-image:url(${STAGES[d.stage].img})"><img src="${img(id)}" alt="${C[id].name}">`}<div class="lbl"><div class="px" style="font-size:26px;color:var(--cream)">${C[id].name}</div><div class="sub" style="color:#e8def5">Level ${level(kid)} in Púcas Cara · leads your deck</div></div></div>
   <div class="row wrap" style="margin:10px 0"><span class="chip"><span class="gem"></span> ${k.gems} gems</span><button class="chip tchip" data-act="timer" aria-label="Playtime: ${k.minsLeft} minutes left today. Grown-ups can add time.">⏱ ${k.minsLeft} min left today${k.extra ? ` <small>(+${k.extra})</small>` : ""} <span class="tlk">${PX.lock}</span></button></div>
   ${main}${grid}`;
 }

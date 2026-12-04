@@ -86,7 +86,27 @@
                   moves: [mv("Branch Leap", 2, 30, "Leaps from branch to branch."), mv("Glow Dash", 3, 50, "A dash with its bib glowing bright.")] },
     catcrainn:  { no: "032", name: "Cat Crainn",  ga: "Cat Crainn",  say: "kot KRAN",      type: "hearth", stage: 3, puff: 120, rarity: 3, line: "scampit", kind: "Tree cat",          home: "The Slieve Bloom woods, Laois",
                   moves: [mv("Fire Tail Flash", 3, 40, "Its ember tail flashes. The other Púca's next move does 10 less.", "mist"), mv("Ember Glow Rush", 4, 95, "A rush of warm, glowing embers.")] },
-    mactire:    { no: "022", name: "Mac Tíre",   ga: "mac tíre",    say: "mok TEER-eh",   type: "glimmer", stage: 3, puff: 140, rarity: 5, line: "mactire", kind: "Grey wolf (Mythic)", home: "Brownshill, Carlow", mythic: 1,
+    /* Batch 2 (Mark, 3 Dec 2026): robin, wren and wolf. Data: Donri › Docs › PUCAS_BATCH2_DATA.md. Irish still to proofread.
+       The wolf line grows on into Mac Tíre (stage 4, Mythic). */
+    cheepit:    { no: "033", name: "Cheepit",     ga: "spideog",     say: "SPID-ohg",      type: "hearth", stage: 1, puff: 50,  rarity: 1, line: "cheepit", kind: "Robin chick",       home: "The holly woods on Howth Head, Dublin",
+                  moves: [mv("Peep Peep", 1, 10, "A tiny peep with its beak wide open."), mv("Holly Hop", 2, 30, "Hops along the holly and finds something. Pick up a card.", "draw")] },
+    hollybreast:{ no: "034", name: "Hollybreast", ga: "spideog",     say: "SPID-ohg",      type: "hearth", stage: 2, puff: 80,  rarity: 2, line: "cheepit", kind: "Young robin",       home: "The holly woods on Howth Head, Dublin",
+                  moves: [mv("Holly Flutter", 2, 30, "A quick flutter through the holly leaves."), mv("Red Breast Puff", 3, 50, "Puffs out its new red breast, proud as can be.")] },
+    spideog:    { no: "035", name: "Spideog",     ga: "Spideog",     say: "SPID-ohg",      type: "hearth", stage: 3, puff: 120, rarity: 3, line: "cheepit", kind: "Robin",             home: "The holly woods on Howth Head, Dublin",
+                  moves: [mv("Hearth Song", 3, 40, "A warm winter song. Gets 10 Puff back.", "heal"), mv("Robin's Glow", 4, 95, "Its red breast glows like a hearth fire.")] },
+    tiptail:    { no: "036", name: "Tiptail",     ga: "dreoilín",    say: "DROH-leen",     type: "stone",  stage: 1, puff: 50,  rarity: 1, line: "tiptail", kind: "Wren chick",        home: "The dry-stone walls of Dingle, Kerry",
+                  moves: [mv("Tail Flick", 1, 10, "Flicks its stubby tail up, ready to go."), mv("Wall Hide", 2, 30, "Tucks into a gap in the stone wall. Takes 10 less next turn.", "guard")] },
+    wallsinger: { no: "037", name: "Wallsinger",  ga: "dreoilín",    say: "DROH-leen",     type: "stone",  stage: 2, puff: 80,  rarity: 2, line: "tiptail", kind: "Young wren",        home: "The dry-stone walls of Dingle, Kerry",
+                  moves: [mv("Loud Trill", 2, 30, "So loud, for such a small bird!"), mv("Stone Hop", 3, 50, "Hops from stone to stone along the wall.")] },
+    dreoilin:   { no: "038", name: "Dreoilín",    ga: "Dreoilín",    say: "DROH-leen",     type: "stone",  stage: 3, puff: 120, rarity: 3, line: "tiptail", kind: "Wren",              home: "The dry-stone walls of Dingle, Kerry",
+                  moves: [mv("Wall Song", 3, 40, "A song so loud that the other Púca's next move does 10 less.", "mist"), mv("Highest Flight", 4, 95, "Rides up past the eagle to fly highest of all.")] },
+    howlit:     { no: "039", name: "Howlit",      ga: "mac tíre",    say: "mok TEER-eh",   type: "glimmer", stage: 1, puff: 50, rarity: 1, line: "howlit",  kind: "Wolf pup",          home: "The hills round Brownshill, Carlow",
+                  moves: [mv("Paw Pounce", 1, 10, "A floppy pounce on too-big paws."), mv("Little Howl", 2, 30, "A tiny howl at the moon. The other Púca's next move does 10 less.", "mist")] },
+    silverhowl: { no: "040", name: "Silverhowl",  ga: "mac tíre",    say: "mok TEER-eh",   type: "glimmer", stage: 2, puff: 80, rarity: 2, line: "howlit",  kind: "Young wolf",        home: "The hills round Brownshill, Carlow",
+                  moves: [mv("Hill Run", 2, 30, "Races over the Carlow hills."), mv("Silver Ruff", 3, 50, "Shakes out its silver ruff and charges in.")] },
+    faolchu:    { no: "041", name: "Faolchú",     ga: "Faolchú",     say: "FAYL-khoo",     type: "glimmer", stage: 3, puff: 120, rarity: 3, line: "howlit", kind: "Grey wolf",         home: "The hills round Brownshill, Carlow",
+                  moves: [mv("Pack Call", 3, 40, "Calls the pack close. Gets 10 Puff back.", "heal"), mv("Starlight Chase", 4, 95, "Runs under the stars, its forehead mark shining.")] },
+    mactire:    { no: "022", name: "Mac Tíre",   ga: "mac tíre",    say: "mok TEER-eh",   type: "glimmer", stage: 4, puff: 140, rarity: 5, line: "howlit", kind: "Grey wolf (Mythic)", home: "Brownshill, Carlow", mythic: 1,
                   moves: [mv("Moon Howl", 3, 45, "The other Púca's next move does 10 less.", "mist"), mv("Silver Run", 4, 95, "Runs like moonlight on the hills.")] },
     mor:        { no: "023", name: "Mór",        ga: "an fia mór",  say: "un FEE-uh MORE", type: "bog",    stage: 3, puff: 140, rarity: 5, line: "mor",     kind: "Giant elk (Mythic)", home: "The Bog Heart, Offaly", mythic: 1,
                   moves: [mv("Antler Shield", 3, 45, "Takes 10 less next turn.", "guard"), mv("Ancient Stomp", 4, 95, "10,000 years of sleep, one big stomp.")] }
@@ -126,12 +146,21 @@
     cubbit: st("024", "A snug corner of Aillwee Cave, in the Burren", "Rolling down grassy slopes", "Falls asleep in the middle of playing", "Brown bears lived in Ireland long ago. Their bones have been found in caves in the Burren."),
     cavegrumble: st("025", "The caves under the Burren", "Sniffing out wild honey", "Grumbles when it's happy, too", "Bear cubs are born in the middle of winter, while their mother sleeps in her den."),
     mathuin: st("026", "The deepest cave in the Burren", "Blue gentians in the spring", "Moss grows on its stones while it naps", "A bear bone found in a cave in Clare shows that people were in Ireland about 12,500 years ago."),
-    splishy: st("027", "The calm water of Dingle harbour", "Racing the waves into the harbour", "Clicks a hello to every seal it meets", "A friendly bottlenose dolphin called Fungie lived in Dingle harbour from 1983 to 2020, and swam beside the boats every day."),
+    splishy: st("027", "The calm water of Dingle harbour", "Racing the waves into the harbour", "Clicks a hello to every seal it meets", "A friendly bottlenose dolphin called Fungie lived in Dingle harbour for 37 years, and swam beside people every day."),
     surfspin: st("028", "The waves at the mouth of Dingle Bay", "Spinning out of the surf", "Spins three times before it dives", "Dolphins rest one half of their brain at a time, so they can keep swimming while they sleep."),
     deilf: st("029", "The deep water off Dingle", "Sea-foam and moonlit waves", "Leaves a trail of foam wherever it goes", "Each bottlenose dolphin has its own whistle, a bit like a name."),
     scampit: st("030", "A hollow tree in the Slieve Bloom woods", "Wild raspberries", "Hides snacks and forgets where", "Pine marten kits are born blind and stay snug in the den for about two months."),
     branchdash: st("031", "The treetops of the Slieve Bloom woods", "Jumping the gaps between trees", "Never touches the ground if it can help it", "Pine martens chase grey squirrels, and that helps our red squirrels come back."),
     catcrainn: st("032", "The oldest pine in the Slieve Bloom woods", "Warm sunny branches", "Its tail glows brighter at bedtime", "Cat crainn means \"tree cat\" in Irish, but it is really a cousin of the otter and the badger."),
+    cheepit: st("033", "A nest in the holly woods on Howth Head", "Worms after the rain", "Opens its beak wide whenever anyone walks past", "Robin chicks hatch with no feathers and their eyes shut. Mum and Dad bring them food all day long."),
+    hollybreast: st("034", "The holly trees above the sea at Howth", "Red holly berries in winter", "Checks every day to see if its breast is redder yet", "Young robins have speckled brown chests at first. The red breast grows in by the autumn."),
+    spideog: st("035", "The oldest holly tree on Howth Head", "Singing on frosty mornings", "Follows anyone who is digging, just in case a worm turns up", "Robins keep singing all through the winter, when most other birds have gone quiet."),
+    tiptail: st("036", "A gap in a dry-stone wall near Dingle", "Tiny spiders and beetles", "Its tail pops straight up when it is excited", "The wren is one of Ireland's smallest birds, but it has one of the loudest songs."),
+    wallsinger: st("037", "The top of the dry-stone walls of Dingle", "Singing louder than everyone else", "Sings with its tail pointing straight at the sky", "On cold winter nights, lots of wrens squeeze into one snug hole to keep each other warm."),
+    dreoilin: st("038", "The tallest dry-stone wall in Dingle", "A crown of golden straw", "Puffs up its little chest whenever an eagle flies over", "The father wren builds a few nests, and the mother wren picks the one she likes best."),
+    howlit: st("039", "A den in the hills round Brownshill, Carlow", "Chasing its own white tail tip", "Trips over its own big paws", "Wolf pups are born deaf and blind, and they stay snug in the den for their first few weeks."),
+    silverhowl: st("040", "The hills round Brownshill, Carlow", "Running with the pack at dusk", "Howls along whenever anyone sings", "Wolves howl to call their pack together, and a howl can be heard for miles."),
+    faolchu: st("041", "The top of the hill at Brownshill", "Moonlit nights on the hills", "Its star mark glows brighter when the moon is full", "Wolves lived in Ireland for thousands of years. The last one is said to have lived in Carlow, about 240 years ago."),
     whitethorn: st("009", "In the roots of the lone hawthorn tree, in an old fairy fort", "Quiet mornings and the first blossom of May", "Hums so softly the hawthorn flowers sway", "People in Ireland have long left lone hawthorn trees uncut, believing they belong to the fairies.", "Nobody cuts a lone hawthorn, because Whitethorn sleeps in its roots and keeps the doorway open.")
   };
   var LINES = {
@@ -145,11 +174,13 @@
     cubbit:  ["cubbit", "cavegrumble", "mathuin"],
     splishy: ["splishy", "surfspin", "deilf"],
     scampit: ["scampit", "branchdash", "catcrainn"],
-    mactire: ["mactire"],
+    cheepit: ["cheepit", "hollybreast", "spideog"],
+    tiptail: ["tiptail", "wallsinger", "dreoilin"],
+    howlit:  ["howlit", "silverhowl", "faolchu", "mactire"], // stage 4: Faolchú grows into Mac Tíre (Mythic)
     mor:     ["mor"]
   };
   var LINE_ORDER = ["dabbit", "sparkit", "mossnub"];
-  var ALL_LINES = ["dabbit", "sparkit", "mossnub", "hopsy", "cairnie", "bogbop", "puffle", "cubbit", "splishy", "scampit"];
+  var ALL_LINES = ["dabbit", "sparkit", "mossnub", "hopsy", "cairnie", "bogbop", "puffle", "cubbit", "splishy", "scampit", "cheepit", "tiptail", "howlit"];
   var RARITY = { 1: "◆ Common · Gnáth", 2: "◆◆ Uncommon · Annamh", 3: "◆◆◆ Rare · Fíorannamh", 4: "✦ Legendary · Finscéal", 5: "✸ Mythic · Miotas" };
 
   var HELP = {
@@ -178,13 +209,14 @@
     setanta:  { name: "Setanta", legend: 1, art: "legend-setanta.jpg", d: "Setanta's sliotar flies! 50 Puff off the other Púca out front.", hit: 50 },
     hound:    { name: "Culann's Hound", legend: 1, art: "legend-hound.jpg", d: "The great hound guards your Púca. The next move against it does nothing." },
     conchobar:{ name: "King Conchobar", legend: 1, art: "legend-conchobar.jpg", d: "The king cheers you on: a gem for every one of your Púcas!", gemPlus: 3, gemAll: 1 },
+    sodabread:{ name: "Gigi's Soda Bread", img: "help-sodabread.png", d: "Gigi's soda bread, warm from the hearth. +20 Puff for every Púca on your team.", healAll: 20 },
     gigi:     { name: "Gigi's Rest Well", legend: 1, art: "legend-gigi.jpg", d: "A Púca that is resting comes back with 40 Puff. If none are resting, your Púca out front gets +40." }
   };
 
   /* Where each card goes on the table: on your Púca out front, on the other Púca, or anywhere. */
   var TARGET = { oatcake: "mine", honey: "mine", berries: "mine", emerald: "mine", sapphire: "mine", ruby: "mine", pearl: "mine", quartz: "mine", amber: "mine", opal: "mine", diamond: "mine",
     mist: "theirs", wisp: "any", den: "any", water: "bench", pebble: "mine", tune: "theirs", fish: "mine", apple: "mine", pinecone: "theirs", carrot: "mine", feather: "theirs",
-    setanta: "theirs", hound: "mine", conchobar: "any", gigi: "any" };
+    setanta: "theirs", hound: "mine", conchobar: "any", gigi: "any", sodabread: "any" };
   var GEM_OF = { wave: "sapphire", hearth: "ruby", moss: "emerald", storm: "pearl", stone: "quartz", bog: "amber", glimmer: "opal", star: "diamond" };
   /* Normal (big-kid) mode uses trading-card gems: one gem card a turn goes ON a Púca
      and stays there. Moves need that many gems on the Púca out front; gems are not used
@@ -225,7 +257,11 @@
     /* Batch 1 (3 Dec 2026) */
     { name: "The bears", ids: ["cubbit", "cavegrumble", "mathuin"], batch: 1 },
     { name: "The dolphins", ids: ["splishy", "surfspin", "deilf"], batch: 1 },
-    { name: "The pine martens", ids: ["scampit", "branchdash", "catcrainn"], batch: 1 }
+    { name: "The pine martens", ids: ["scampit", "branchdash", "catcrainn"], batch: 1 },
+    /* Batch 2 (3 Dec 2026). Mac Tíre stays in The Mythics, so kids who own it keep it. */
+    { name: "The robins", ids: ["cheepit", "hollybreast", "spideog"], batch: 2 },
+    { name: "The wrens", ids: ["tiptail", "wallsinger", "dreoilin"], batch: 2 },
+    { name: "The wolves", ids: ["howlit", "silverhowl", "faolchu"], batch: 2 }
   ];
   var TOTAL_PUCAS = 150;
   /* The order packs hand Púcas out: young forms of the other starters first, babies
@@ -233,7 +269,9 @@
   var PACK_ORDER = ["#a1", "hopsy", "#b1", "cairnie", "#a2", "bogbop", "puffle", "#b2", "moonhopper", "cairnback",
     "bogbellow", "gustbeak", "mactire", "gealach", "brocmor", "monog", "toirni", "mor",
     /* Batch 1: babies first, then young, then grown, never three of one family in a row (roster pack order). */
-    "cubbit", "splishy", "scampit", "cavegrumble", "surfspin", "branchdash", "mathuin", "deilf", "catcrainn"];
+    "cubbit", "splishy", "scampit", "cavegrumble", "surfspin", "branchdash", "mathuin", "deilf", "catcrainn",
+    /* Batch 2 (roster pack order) */
+    "cheepit", "howlit", "tiptail", "hollybreast", "silverhowl", "wallsinger", "spideog", "faolchu", "dreoilin"];
   var LEGEND_AT = { 6: "setanta", 9: "gigi", 12: "hound", 15: "conchobar" };
   /* Story Púcas (signed off 1 Dec 2026): never in a pack. A kid gets the card when they
      read its book, like Blue with The Hawthorn Door. Boireann's card art is cut out later. */
@@ -245,8 +283,8 @@
   }
   var HELP_TURN = ["apple", "water", "pebble", "tune", "honey", "berries", "mist", "fish", "pinecone", "oatcake", "wisp", "den"];
   /* Each batch's support cards start turning up in packs once that batch's families are out. */
-  var BATCH_HELP = { 1: ["carrot", "feather"] };
-  var HELP_WITH = { cubbit: "carrot", splishy: "feather" };
+  var BATCH_HELP = { 1: ["carrot", "feather"], 2: ["sodabread"] };
+  var HELP_WITH = { cubbit: "carrot", splishy: "feather", cheepit: "sodabread" };
   function helpTurn(families) {
     var out = HELP_TURN.slice();
     FAMILIES.slice(0, families == null ? FAMILIES.length : families).forEach(function (f) {
@@ -323,7 +361,8 @@
      A Púca grows during the match only with a grow card the kid owns.
      Mythics that are still on their own (no baby yet) wait until their family arrives. */
   function babyOf(id) { return LINES[CARDS[id].line][0]; }
-  function canStart(id) { return !!CARDS[id] && LINES[CARDS[id].line].length > 1; }
+  /* Only real babies the kid owns count: a Mythic (stage 4 of a line) never puts its baby into the team. */
+  function canStart(id) { return !!CARDS[id] && !CARDS[id].mythic && LINES[CARDS[id].line].length > 1; }
   function startTeam(board) {
     var out = [], used = {};
     (board || []).forEach(function (id) { if (!canStart(id)) return; var b = babyOf(id); if (used[CARDS[b].line]) return; used[CARDS[b].line] = 1; out.push(b); });
@@ -351,7 +390,7 @@
   }
   function ruaLittle(kidId, rng) {
     var o = ALL_LINES.filter(function (l) { return l !== CARDS[kidId].line; });
-    return LINES[o[Math.floor(rng() * o.length)]][CARDS[kidId].stage - 1];
+    return LINES[o[Math.floor(rng() * o.length)]][Math.min(3, CARDS[kidId].stage) - 1];
   }
 
   function mkMon(id, little) { var p = puffFor(id, little); return { id: id, puff: p, max: p, out: false, gems: 0, gemTypes: [] }; }
@@ -381,8 +420,9 @@
     var m = { mode: o.mode, auto: !!o.auto && o.mode === "normal", littleOld: o.littleOld !== false, rng: rng, first: first, turn: first, round: 1, over: null, events: [],
               sides: [mkSide(o.kidTeam, o.mode === "normal" ? o.kidHelp : null, rng, o.mode === "normal" ? o.kidGrow : null, o.mode === "little"),
                       mkSide(o.ruaTeam, o.mode === "normal" ? o.ruaHelp : null, rng, o.mode === "normal" ? o.ruaGrow : null, o.mode === "little")] };
-    /* Mythics (Mark, 3 Dec 2026) are cards by themselves: never in the starting team. If a kid owns one,
-       it comes to help the first time one of their Púcas is puffed out, once a match. Rua gets one too. */
+    /* Mythics (Mark, 3 Dec 2026, late): never in the starting team. A Mythic can come only when its side is
+       down to its last Púca, by chance (1 in 4), once a match at most, never in a quick match, and only if
+       that side owns one (Rua only when the kid owns one). */
     m.koWin = o.koWin || KO_WIN;
     m.sides[0].reserve = (o.kidReserve || []).slice(); m.sides[1].reserve = (o.ruaReserve || []).slice();
     m.sides[0].mythic = o.kidMythic && CARDS[o.kidMythic] ? o.kidMythic : null;
@@ -522,6 +562,7 @@
     o.front = to; o.guard = 0; o.shield = false; m.pick = null;
     var ev = { t: "out", side: si, who: x.id };
     m.events.push(ev);
+    mythicRoll(m, si);
     if (m.pickEnd) { m.pickEnd = false; endTurn(m); }
     return ev;
   }
@@ -533,13 +574,6 @@
     /* Puff out 3 of the other team's Púcas to win (1 in a quick match). */
     o.kos = (o.kos || 0) + 1;
     if (o.kos >= (m.koWin || KO_WIN)) { m.over = { winner: si }; m.events.push({ t: "win", side: si }); return; }
-    if (o.mythic && !o.mythicCame) {
-      o.mythicCame = true;
-      o.mons[o.front] = mkMon(o.mythic, m.mode === "little");
-      o.guard = 0; o.shield = false;
-      m.events.push({ t: "mythic", side: 1 - si, who: o.mythic, was: target.id });
-      return;
-    }
     /* Little mode: a new baby from your cards comes to join the team in the tired one's place. */
     var ti = o.front;
     if (m.mode === "little" && o.reserve && o.reserve.length) {
@@ -553,7 +587,22 @@
     var alive = o.mons.filter(function (x) { return !x.out; }).length;
     if (next >= 0 && alive >= 2 && o.manual) { m.pick = 1 - si; m.events.push({ t: "choose", side: 1 - si }); return; }
     if (next < 0) { m.over = { winner: si }; m.events.push({ t: "win", side: si }); }
-    else { o.front = next; o.guard = 0; o.shield = false; m.events.push({ t: "out", side: 1 - si, who: o.mons[next].id }); }
+    else { o.front = next; o.guard = 0; o.shield = false; m.events.push({ t: "out", side: 1 - si, who: o.mons[next].id }); mythicRoll(m, 1 - si); }
+  }
+  /* The rare Mythic (Mark, 3 Dec 2026, late): when a side is down to its last Púca, roll once (1 in 4).
+     If it lands, the Mythic comes in beside that Púca. Never twice, never in a quick match. */
+  var MYTHIC_CHANCE = 0.25;
+  function mythicRoll(m, side) {
+    var o = m.sides[side];
+    if (!o.mythic || o.mythicCame || (m.koWin || KO_WIN) <= 1 || aliveCount(o) !== 1) return null;
+    o.mythicCame = true;
+    if (m.rng() >= MYTHIC_CHANCE) return null;
+    var mon = mkMon(o.mythic, m.mode === "little"), at = -1;
+    for (var j = 0; j < o.mons.length; j++) if (o.mons[j].out && j !== o.front) { at = j; break; }
+    if (at >= 0) o.mons[at] = mon; else { o.mons.push(mon); at = o.mons.length - 1; }
+    var ev = { t: "mythic", side: side, who: o.mythic, at: at, beside: o.mons[o.front].id };
+    m.events.push(ev);
+    return ev;
   }
   function damagedBench(s) {
     var best = -1;
@@ -632,6 +681,7 @@
     if (s.helpUsed) return "One Help card a turn.";
     if (!h) return "No card there.";
     if (h.heal && !h.draw && !h.gemPlus && f.puff >= f.max) return "Already full of puff!";
+    if (h.healAll && !s.mons.some(function (x) { return !x.out && x.puff < x.max; })) return "Everyone is full of puff!";
     if (h.gem && s.gems >= MAX_GEMS && h.gem !== card(f).type) return "Your gems are full (5).";
     if (k === "wisp" && !s.deck.length) return "No cards left to pick up.";
     if (k === "den" && (s.swapped || !benchAlive(s).length)) return "No one to swap with.";
@@ -681,6 +731,7 @@
     var s = m.sides[m.turn], o = m.sides[1 - m.turn], k = s.hand.splice(i, 1)[0], h = HELP[k], f = front(s);
     if (h.legend) s.legendUsed = true; else s.helpUsed = true;
     var ev = { t: "help", side: m.turn, card: k, who: f.id, legend: !!h.legend };
+    if (h.healAll) { var tot = 0; s.mons.forEach(function (x) { if (!x.out) { var a2 = Math.min(h.healAll, x.max - x.puff); x.puff += a2; tot += a2; } }); ev.heal = tot; ev.healAll = h.healAll; }
     if (h.heal) { var amt = h.fav && card(f).type === h.fav ? h.heal * 2 : h.heal; var g = Math.min(amt, f.max - f.puff); f.puff += g; ev.heal = g; }
     if (h.gemPlus) {
       if (!tcg(m)) { s.gems = Math.min(MAX_GEMS, s.gems + h.gemPlus); ev.gem = h.gemPlus; }
@@ -781,6 +832,7 @@
         if (k === "mist" && (tcg(m) ? of.gems : o.gems) >= 1) return { a: "help", i: i };
         if (h.gem && !tcg(m) && (h.gem === fc.type || movesOf(m, f.id)[1].c === s.gems + 1)) return { a: "help", i: i };
         if (h.gem) continue;
+        if (h.healAll) { if (s.mons.reduce(function (t, x) { return t + (x.out ? 0 : Math.min(h.healAll, x.max - x.puff)); }, 0) >= 40) return { a: "help", i: i }; continue; }
         if (k === "pebble" || k === "pinecone" || k === "water" || k === "apple") return { a: "help", i: i };
         if (k === "fish" && f.max - f.puff >= 20) return { a: "help", i: i };
         if (k === "carrot" && f.max - f.puff >= 20) return { a: "help", i: i };
@@ -818,6 +870,7 @@
     packsToLegendary: packsToLegendary, packsToPuca: packsToPuca, packsAhead: packsAhead, waitingFor: waitingFor, madeIds: madeIds, STORY_CARDS: STORY_CARDS, storyCardsReady: storyCardsReady, FAMILIES: FAMILIES, TOTAL_PUCAS: TOTAL_PUCAS, PACK_SIZE: PACK_SIZE, helpList: helpList, shuffle: shuffle, helpTurn: helpTurn, BATCH_HELP: BATCH_HELP,
     ruaTeam: ruaTeam, ruaLittle: ruaLittle, babyOf: babyOf, canStart: canStart, isBaby: isBaby, aliveCount: aliveCount, BENCH_MAX: BENCH_MAX, GROW_AFTER: GROW_AFTER, randomTeam: randomTeam, MYTHICS: Object.keys(CARDS).filter(function (k) { return CARDS[k].mythic; }), startTeam: startTeam, ruaGrowFor: ruaGrowFor, newMatch: newMatch, front: front, card: card, dmgFor: dmgFor,
     canMove: canMove, placeToken: placeToken, usePouch: usePouch, pouchBlock: pouchBlock, effGems: effGems, POUCH_MAX: POUCH_MAX, useMove: useMove, canSwap: canSwap, pickNext: pickNext, swap: swap, helpBlock: helpBlock, playHelp: playHelp,
+    MYTHIC_CHANCE: MYTHIC_CHANCE, mythicRoll: mythicRoll,
     pass: pass, benchAlive: benchAlive, aiNext: aiNext, aiStep: aiStep };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else root.PUCAS = API;
 })(this);

@@ -6,7 +6,7 @@
   "use strict";
   const RG = window.__REGIONS__ || {}, KEYS = Object.keys(RG);
   const PART = { donegal: "spray", roscommon: "ember", leitrim: "leaf", kildare: "pollen", monaghan: "pollen", offaly: "firefly", antrim: "spray", carlow: "star",
-    galway: "firefly", mayo: "spray", sligo: "leaf", meath: "pollen", clare: "pollen", kerry: "spray", laois: "leaf" };
+    galway: "firefly", mayo: "spray", sligo: "leaf", meath: "pollen", clare: "pollen", kerry: "spray", laois: "leaf", dublin: "leaf" };
   const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   try { ["sky", "land", "ground", "acc", "ink", "acct", "acctx"].forEach(n => CSS.registerProperty({ name: "--rg-" + n, syntax: "<color>", inherits: true, initialValue: "#000" })); } catch (e) {}
   const lum = h => { const n = parseInt(h.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255].map(v => { v /= 255; return v < .04 ? v / 12.9 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
@@ -66,8 +66,11 @@
   /* which region now: a match shows its stage; the menus start at your Púca's home and rotate */
   function sync() {
     const inMatch = (R === "match" || R === "result") && typeof matchCfg !== "undefined" && matchCfg && matchCfg.stage;
-    lock = !!inMatch;
+    /* set-up shows the place you picked (Mark, 3 Dec 2026): the background changes as soon as you tap a place */
+    let setupStage = null; try { if (R === "setup" && kid) setupStage = deck().stage; } catch (e) {}
+    lock = !!inMatch || !!setupStage;
     if (inMatch) return set(matchCfg.stage);
+    if (setupStage && RG[setupStage]) return set(setupStage);
     if (!cur) { let k = "donegal"; try { if (kid) k = HOME_STAGE[K().puca] || k; } catch (e) {} set(k, true); }
     else set(cur);
     document.querySelectorAll(".rg-ga").forEach(e => e.textContent = RG[cur].ga);

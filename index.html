@@ -63,6 +63,15 @@ h1{font-size:30px}h2{font-size:22px}
 .gems{display:inline-flex;gap:9px;align-items:center;padding:3px 5px}
 .av{width:44px;height:44px;border:3px solid var(--gold);background:#2c2852 center/cover;flex:none;image-rendering:auto}
 .av.big{width:76px;height:76px}
+.gkids{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.gkid{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 10px;border-radius:12px;background:#1e1a3a;border:2px solid transparent;color:inherit;font:inherit;min-width:84px}.gkid.on{border-color:var(--gold,#e8b93a);background:#2c2852}.gkid b{font-size:16px}.gleft{font-size:18px;margin:0}
+.plrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #ffffff14}.plrow.locked{opacity:.75}
+.plgo{display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-align:left;color:inherit;font:inherit;background:none;border:0;padding:0}
+.plgo i,.pcrow i{flex:none;width:52px;height:66px;border-radius:8px;background:50% 22%/cover;border:2px solid #fffaf0;image-rendering:pixelated}
+.plgo span{display:flex;flex-direction:column;min-width:0}.plgo b{font-size:17px}.plgo small{font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.plgo em{font-style:normal;color:var(--gold,#e8b93a);font-size:20px}
+.pinb{width:auto!important;min-width:92px;flex:none}.plk{font-size:13px;flex:none;max-width:120px;text-align:right}
+.pcrow{display:flex;gap:10px;align-items:center}.pcpick{display:flex;flex-wrap:wrap;gap:8px}
+.pcmini{width:76px;display:flex;flex-direction:column;align-items:center;gap:3px;color:inherit;font:inherit;font-size:12px;background:none;border:0;padding:0}.pcmini i{width:70px;height:88px;border-radius:8px;border:2px solid #fffaf0;background:50% 22%/cover;image-rendering:pixelated}
+.avcmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px 8px}.avcmp div{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.avcmp small{flex:1 0 100%;font-size:13px}
 .av.lock{border-color:#4a4370;display:inline-flex;align-items:center;justify-content:center}
 
 /* cards (base 240x336, scaled with zoom) */
@@ -772,9 +781,49 @@ const STAGES = {
   meath:     { name: "An Mhí", en: "Meath", place: "The white-walled passage tomb", img: "img/stage-meath.jpg" },
   clare:     { name: "An Clár", en: "Clare", place: "The Burren's stone pavement", img: "img/stage-clare.jpg" },
   kerry:     { name: "Ciarraí", en: "Kerry", place: "Dingle harbour, open to the sea", img: "img/home-splishy.jpg" },
-  laois:     { name: "Laois", en: "Laois", place: "The Slieve Bloom woods", img: "img/home-scampit.jpg" }
+  laois:     { name: "Laois", en: "Laois", place: "The Slieve Bloom woods", img: "img/home-scampit.jpg" },
+  /* New places come with their batches (Mark, 3 Dec 2026): Dublin with Batch 2. */
+  dublin:    { name: "Baile Átha Cliath", en: "Dublin", place: "The holly woods on Howth Head", img: "img/home-cheepit.jpg" }
 };
-const HOME_STAGE = { dabbit: "donegal", sparkit: "roscommon", mossnub: "leitrim", hopsy: "kildare", cairnie: "monaghan", bogbop: "offaly", puffle: "antrim", mactire: "carlow", mor: "offaly", cubbit: "clare", splishy: "kerry", scampit: "laois" };
+/* The places strip (Mark, 3 Dec 2026): every place stays playable. Home shows up to 10 pinned postcards per kid,
+   then "More places". A new place unlocks when the kid gets that family's baby. */
+const PIN_MAX = 10;
+const PLACE_NEED = { dublin: { baby: "cheepit", say: "Get a robin baby" } };
+function placeOpen(key) { const n = PLACE_NEED[key]; return !n || ownedIds(deck()).includes(n.baby); }
+function placeOrder() { const k = Object.keys(STAGES); return ["donegal", "roscommon"].concat(k.filter(x => x !== "donegal" && x !== "roscommon")); }
+function pins() {
+  const d = deck();
+  if (!Array.isArray(d.pins)) { d.pins = placeOrder().filter(placeOpen).slice(0, PIN_MAX); d.placesKnown = Object.keys(PLACE_NEED).filter(placeOpen); }
+  d.pins = d.pins.filter((x, i, a) => STAGES[x] && placeOpen(x) && a.indexOf(x) === i).slice(0, PIN_MAX);
+  if (!d.pins.length) d.pins = ["donegal"];
+  return d.pins;
+}
+/* A place that has just unlocked: pin it straight away if there's room, otherwise offer a swap. */
+function newPlaces() {
+  const d = deck(); pins(); d.placesKnown = d.placesKnown || [];
+  const fresh = Object.keys(PLACE_NEED).filter(x => placeOpen(x) && !d.placesKnown.includes(x));
+  if (!fresh.length) return;
+  fresh.forEach(x => d.placesKnown.push(x));
+  const swap = [];
+  fresh.forEach(x => { if (d.pins.length < PIN_MAX) { d.pins.push(x); toast("New place!", `${STAGES[x].en}: ${STAGES[x].place}. You got ${C[PLACE_NEED[x].baby].name}!`); } else swap.push(x); });
+  save();
+  if (swap.length) setTimeout(() => swapSheet(swap[0]), 300);
+}
+function swapSheet(key) {
+  const d = deck(), st = STAGES[key], baby = C[PLACE_NEED[key].baby].name;
+  sheet(`<h2>New place: ${esc(st.en)}</h2><div class="pcrow"><i style="background-image:url(${st.img})"></i><p class="sub">${esc(st.place)}. You got ${esc(baby)}! Swap it in?</p></div>
+  <p class="sub" style="margin:8px 0 4px">Pick a postcard to swap out:</p>
+  <div class="pcpick">${pins().map(x => `<button class="pcmini" data-act="pinswap" data-out="${x}" data-in="${key}"><i style="background-image:url(${STAGES[x].img})"></i><span>${esc(STAGES[x].name)}</span></button>`).join("")}</div>
+  <button class="btn alt small" data-act="close" style="margin-top:12px">Not now</button>`);
+}
+function pinToggle(key) {
+  const d = deck(), p = pins(), i = p.indexOf(key);
+  if (!placeOpen(key)) return;
+  if (i >= 0) { if (p.length <= 1) { toast("Places", "Keep at least one place pinned."); return; } p.splice(i, 1); }
+  else { if (p.length >= PIN_MAX) { toast("Places", `${PIN_MAX} pinned is the most. Unpin one first.`); return; } p.push(key); }
+  save(); SFX.tap();
+}
+const HOME_STAGE = { dabbit: "donegal", sparkit: "roscommon", mossnub: "leitrim", hopsy: "kildare", cairnie: "monaghan", bogbop: "offaly", puffle: "antrim", mactire: "carlow", mor: "offaly", cubbit: "clare", splishy: "kerry", scampit: "laois", cheepit: "dublin", tiptail: "kerry", howlit: "carlow" };
 
 /* ---------- avatars: faces you meet ---------- */
 const PEOPLE = [
@@ -942,7 +991,8 @@ const PLACE_TUNE = {
   meath:     { root: 293.66, mode: "ionian",     feel: "hornpipe", step: .22, wave: "triangle", seed: 52 },
   clare:     { root: 349.23, mode: "ionian",     feel: "hornpipe", step: .21, wave: "square",   seed: 27 },
   kerry:     { root: 293.66, mode: "ionian",     feel: "jig",      step: .18, wave: "triangle", seed: 101 },
-  laois:     { root: 392.00, mode: "aeolian",    feel: "reel",     step: .20, wave: "sawtooth", seed: 58 }
+  laois:     { root: 392.00, mode: "aeolian",    feel: "reel",     step: .20, wave: "sawtooth", seed: 58 },
+  dublin:    { root: 349.23, mode: "mixolydian", feel: "jig",      step: .19, wave: "triangle", seed: 133 }
 };
 const MODES = { ionian: [0, 2, 4, 5, 7, 9, 11], dorian: [0, 2, 3, 5, 7, 9, 10], mixolydian: [0, 2, 4, 5, 7, 9, 10], aeolian: [0, 2, 3, 5, 7, 8, 10] };
 const PROGS = { ionian: [0, 4, 5, 3], dorian: [0, 6, 0, 4], mixolydian: [0, 6, 3, 0], aeolian: [0, 5, 6, 4] };
@@ -1062,7 +1112,7 @@ function img(id, pose) { return "img/" + id + "-" + (pose || "idle") + ".png"; }
 /* Stage sizes (signed off 21 Nov 2026): babies 70%, young 85%, grown 100%, Mythics 110% in battles. */
 function stageSize(id) { const c = C[id]; return c.mythic ? 1.1 : [0.7, 0.85, 1][c.stage - 1] || 1; }
 /* Where each home's floor is (0 = top of the picture, 1 = bottom), so a Púca stands on solid ground in battles. */
-const GROUND = { dabbit: .84, sparkit: .79, mossnub: .80, hopsy: .80, cairnie: .82, bogbop: .79, puffle: .77, mactire: .80, mor: .79, cubbit: .81, splishy: .64, scampit: .82 };
+const GROUND = { dabbit: .84, sparkit: .79, mossnub: .80, hopsy: .80, cairnie: .82, bogbop: .79, puffle: .77, mactire: .80, mor: .79, cubbit: .81, splishy: .64, scampit: .82, cheepit: .80, tiptail: .80, howlit: .80 };
 function fitGround() {
   document.querySelectorAll(".tc.live .art[data-ground]").forEach(el => {
     const g = GROUND[el.dataset.ground]; if (!g) return;
@@ -1073,7 +1123,8 @@ function fitGround() {
   });
 }
 addEventListener("resize", () => { if (R === "match") fitGround(); });
-function homeImg(id) { return "img/home-" + C[id].line + ".jpg"; }
+const HOME_OVERRIDE = { mactire: "img/home-mactire.jpg" }; // Mac Tíre keeps its own card background for now (Mark to decide)
+function homeImg(id) { return HOME_OVERRIDE[id] || "img/home-" + C[id].line + ".jpg"; }
 /* Hero art (v16): the Púca painted into its own home. Used on cards and the home screen
    where one exists; battles keep the cut-out sprites for their poses. pos = focus point (from heroes.json). */
 const HERO = {
@@ -1108,7 +1159,17 @@ const HERO = {
   deilf: { img: "img/hero-deilf.jpg", pos: "42% 55%" },
   scampit: { img: "img/hero-scampit.jpg", pos: "45% 50%" },
   branchdash: { img: "img/hero-branchdash.jpg", pos: "45% 50%" },
-  catcrainn: { img: "img/hero-catcrainn.jpg", pos: "50% 52%" }
+  catcrainn: { img: "img/hero-catcrainn.jpg", pos: "50% 52%" },
+  /* Batch 2 (heroes-batch2.json) */
+  cheepit: { img: "img/hero-cheepit.jpg", pos: "50% 57%" },
+  hollybreast: { img: "img/hero-hollybreast.jpg", pos: "55% 50%" },
+  spideog: { img: "img/hero-spideog.jpg", pos: "45% 58%" },
+  tiptail: { img: "img/hero-tiptail.jpg", pos: "45% 57%" },
+  wallsinger: { img: "img/hero-wallsinger.jpg", pos: "50% 52%" },
+  dreoilin: { img: "img/hero-dreoilin.jpg", pos: "52% 55%" },
+  howlit: { img: "img/hero-howlit.jpg", pos: "37% 62%" },
+  silverhowl: { img: "img/hero-silverhowl.jpg", pos: "47% 62%" },
+  faolchu: { img: "img/hero-faolchu.jpg", pos: "42% 52%" }
 };
 function heroOf(id) { return HERO[id] || null; }
 function cardArt(id, c) { const h = heroOf(id);
@@ -1123,7 +1184,7 @@ function tcard(id, opts) {
   const mvs = c.moves.map(m => `<div class="mv"><div class="c">${"<i></i>".repeat(m.c)}</div><div><b>${m.n}</b><span>${m.d}</span></div><div class="p">${m.p}</div></div>`).join("");
   return `<div class="tcw"><div class="tc notch${c.rarity === 4 ? " leg" : ""}${c.mythic ? " myth" : ""}" style="--tcol:${t.col};--tdark:${t.dark}">
   ${opts.mine ? '<div class="mine">MY PÚCA</div>' : ""}
-  <div class="in"><div class="top"><div class="grow"><div class="nm">${c.name}</div><div class="ga">${c.ga} · ${(c.mythic ? "Mythic" : ["", "Baby", "Young", "Grown"][c.stage])}</div></div>
+  <div class="in"><div class="top"><div class="grow"><div class="nm${c.name.length > 10 ? " long" : ""}">${c.name}</div><div class="ga">${c.ga} · ${(c.mythic ? "Mythic" : ["", "Baby", "Young", "Grown"][c.stage])}</div></div>
   <div class="pf"><small>PUFF</small><b>${P.puffFor(id, littleView())}</b></div><div class="tbadge">${TICON[c.type]}</div></div>
   ${cardArt(id, c)}
   <div class="wh">${c.kind} · ${c.home}</div>${mvs}
@@ -1159,7 +1220,7 @@ function packArt(mini) {
 }
 function avatarHTML(k, big, px) {
   const a = (S.cards[k] && S.cards[k].avatar) || S.kids[k].puca;
-  return `<span class="av${big ? " big" : ""}" style="background-image:url(img/av/${a}.jpg)${px ? `;width:${px}px;height:${px}px;border-width:${px < 40 ? 2 : 3}px` : ""}" role="img" aria-label="${k}'s avatar"></span>`;
+  return `<span class="av${big ? " big" : ""}${C[a] && C[a].mythic ? " myth" : ""}" style="background-image:url(img/av/${a}.jpg)${px ? `;width:${px}px;height:${px}px;border-width:${px < 40 ? 2 : 3}px` : ""}" role="img" aria-label="${k}'s avatar"></span>`;
 }
 function avatarsFor(k) {
   const d = S.cards[k] || { own: {} };
@@ -1280,7 +1341,7 @@ function homePics() {
 let CF = { type: "all", rar: 0, stage: 0, sort: "no", open: false };
 function shownCollection() {
   const id = myId();
-  let l = collection().filter(x => (CF.type === "all" || C[x].type === CF.type) && (!CF.rar || C[x].rarity === CF.rar) && (!CF.stage || C[x].stage === CF.stage));
+  let l = collection().filter(x => (CF.type === "all" || C[x].type === CF.type) && (!CF.rar || C[x].rarity === CF.rar) && (!CF.stage || (CF.stage === 4 ? !!C[x].mythic : !C[x].mythic && C[x].stage === CF.stage)));
   const by = { no: x => +C[x].no, puff: x => -P.puffFor(x, littleView()), rar: x => -C[x].rarity * 1000 + +C[x].no, type: x => Object.keys(T).indexOf(C[x].type) * 1000 + +C[x].no }[CF.sort];
   return l.sort((a, b) => (a === id ? -1 : b === id ? 1 : 0) || by(a) - by(b));
 }
@@ -1293,7 +1354,7 @@ function filterBar() {
   const toggle = `<button class="ftog${n ? " on" : ""}" data-act="cftog" aria-expanded="${CF.open}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z" fill="currentColor"/></svg><span>Filter and sort${n ? ` · ${n} on` : ""}</span><small>${sortName}</small><b>${CF.open ? "▲" : "▼"}</b></button>`;
   if (!CF.open) return toggle;
   return toggle + `<div class="fbar"><div class="frow">${ch(CF.type === "all", "cft", "all", "All", "All types")}${types.map(k => ch(CF.type === k, "cft", k, `<span class="tbadge" style="background:${T[k].col}">${TICON[k]}</span>${T[k].name}`, T[k].name)).join("")}</div>
-  <div class="frow">${[1, 2, 3].map(st => ch(CF.stage === st, "cfs", st, ["", "🥚 Baby", "🌱 Young", "🌳 Grown"][st], ["", "Baby", "Young", "Grown"][st])).join("")}${rars.map(r => ch(CF.rar === r, "cfr", r, P.RARITY[r].split(" · ")[0], P.RARITY[r])).join("")}</div>
+  <div class="frow">${[1, 2, 3, 4].filter(st => st < 4 || all.some(x => C[x].mythic)).map(st => ch(CF.stage === st, "cfs", st, ["", "🥚 Baby", "🌱 Young", "🌳 Grown", "✸ Mythic"][st], ["", "Baby", "Young", "Grown", "Mythic"][st])).join("")}${rars.map(r => ch(CF.rar === r, "cfr", r, P.RARITY[r].split(" · ")[0], P.RARITY[r])).join("")}</div>
   <div class="frow"><span class="flab">Sort:</span>${[["no", "№ Number"], ["type", "Type"], ["rar", "✦ Rarest"], ["puff", "Most Puff"]].map(([k, n]) => ch(CF.sort === k, "cfo", k, n, "Sort by " + n)).join("")}</div></div>`;
 }
 function collection() {
@@ -1349,26 +1410,30 @@ function setupHTML() {
   const b = SETUP_TEAM;
   const slots = b.map((id, i) => `<div class="slotbox${i === 0 ? " front" : ""}"><div class="slotcard">${tcard(id, { mine: C[id].line === mine })}</div>${i === 0 ? "Out front" : "Waiting"}</div>`).join("");
   const myth = quick ? [] : ownedIds(d).filter(x => C[x].mythic);
-  const stg = Object.keys(STAGES).map(s => `<button class="stg${d.stage === s ? " on" : ""}" data-act="stage" data-s="${s}" style="background-image:url(${STAGES[s].img})"><span>${STAGES[s].name}</span></button>`).join("")
-    + `<button class="stg lockd" data-act="places"><span style="background:none;position:static;font-size:14px;text-align:center">All 32<br>counties ›</span></button>`;
+  const shown = pins().includes(d.stage) ? pins() : [d.stage].concat(pins());
+  const stg = shown.map(s => `<button class="stg${d.stage === s ? " on" : ""}" data-act="stage" data-s="${s}" style="background-image:url(${STAGES[s].img})"><span>${STAGES[s].name}</span></button>`).join("")
+    + `<button class="stg lockd" data-act="places"><span style="background:none;position:static;font-size:14px;text-align:center">More<br>places ›</span></button>`;
   return `<div class="row">${backBtn()}<h1 class="grow" style="text-align:right">${quick ? "Quick match" : "Set up"}</h1></div>
   <h2>Where shall we play?</h2><div class="stages">${stg}</div><p class="sub" style="margin:4px 0 0">${STAGES[d.stage].place}</p>
   <h2 style="margin-top:14px">Your team</h2><p class="sub">${quick ? "A random baby from your cards plays." : "Three random babies from your cards. Tap Shuffle for a different three."}</p>
   <div class="slots">${slots}</div>
   <button class="btn alt small" data-act="shuffleteam" style="margin-top:10px">🔀 Shuffle</button>
-  <p class="sub" style="margin-top:8px">🌱 Every match starts with babies, so it's fair. Puff out 3 of the other team to win.${quick ? "" : setupMode === "little" ? " When one of your Púcas needs a rest, a new baby from your cards comes to help." : " Baby cards in your hand join your team (up to 5). Young and grown cards help them grow after 2 moves."}${myth.length ? `<br>✨ ${myth.map(x => C[x].name).join(" or ")} will come to help the first time one of your Púcas is puffed out.` : ""}</p>
+  <p class="sub" style="margin-top:8px">🌱 Every match starts with babies, so it's fair. Puff out 3 of the other team to win.${quick ? "" : setupMode === "little" ? " When one of your Púcas needs a rest, a new baby from your cards comes to help." : " Baby cards in your hand join your team (up to 5). Young and grown cards help them grow after 2 moves."}${myth.length ? `<br>✨ If you're down to your last Púca, ${myth.map(x => C[x].name).join(" or ")} might come to help.` : ""}</p>
   <button class="btn" data-act="play" data-m="${setupMode}" style="margin-top:14px">▶ Start the match</button>`;
 }
 function placesSheet() {
-  const d = deck();
-  const has = { Donegal: "donegal", Roscommon: "roscommon", Leitrim: "leitrim", Kildare: "kildare", Monaghan: "monaghan", Offaly: "offaly", Antrim: "antrim", Carlow: "carlow" };
-  let h = `<h2>The places of Éire</h2><p class="sub">Every county becomes a place to play. New places open as their pictures arrive.</p>`;
+  const d = deck(), p = pins(), byEn = {}; Object.keys(STAGES).forEach(k => byEn[STAGES[k].en] = k);
+  let h = `<h2>More places</h2><p class="sub">Every place is yours to play. Pin up to ${PIN_MAX} to your home screen (${p.length} pinned).</p>`;
   PROVINCES.forEach(([en, ga, cs]) => {
-    h += `<h2 style="font-size:18px;margin-top:14px">${ga} <span class="sub">· ${en}</span></h2><div class="stages" style="flex-wrap:wrap">` +
-      cs.map(([ce, cg]) => has[ce] ? `<button class="stg${d.stage === has[ce] ? " on" : ""}" data-act="stage" data-s="${has[ce]}" style="background-image:url(${STAGES[has[ce]].img})"><span>${cg}<br><small>${ce}</small></span></button>`
-        : `<button class="stg lockd" disabled><span style="background:#0005">${cg}<br><small>${ce}</small></span>?</button>`).join("") + `</div>`;
+    const here = cs.map(([ce]) => byEn[ce]).filter(Boolean);
+    if (!here.length) return;
+    h += `<h2 style="font-size:18px;margin-top:14px">${ga} <span class="sub">· ${en}</span></h2>` + here.map(k => {
+      const st = STAGES[k], open = placeOpen(k), on = p.includes(k);
+      const right = !open ? `<span class="plk">🔒 ${esc(PLACE_NEED[k].say)}</span>` : `<button class="btn ${on ? "" : "alt"} small pinb" data-act="pin" data-s="${k}" aria-pressed="${on}">${on ? "📌 Pinned" : "Pin"}</button>`;
+      return `<div class="plrow${open ? "" : " locked"}"><button class="plgo" ${open ? `data-act="stage" data-s="${k}"` : "disabled"} aria-label="Play in ${esc(st.en)}"><i style="background-image:url(${st.img})"></i><span><b>${esc(st.name)}</b><small>${esc(st.en)} · ${esc(st.place)}</small></span>${d.stage === k ? '<em aria-label="Playing here"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></em>' : ""}</button>${right}</div>`;
+    }).join("");
   });
-  sheet(h + `<button class="btn alt small" data-act="close" style="margin-top:14px">Done</button>`);
+  sheet(h + `<p class="sub" style="margin-top:12px">More counties are coming with new Púcas.</p><button class="btn alt small" data-act="close" style="margin-top:8px">Done</button>`);
 }
 
 /* ---------- hold cards up: flick through, tap to turn over ---------- */
@@ -1652,9 +1717,9 @@ function liveCard(side) {
   const v = me ? vsOf(mon.id, foeMon.id) : "even";
   return `<div class="pcw ${me ? "mine" : "foe"}${mon.out ? " outf" : ""}" id="${me ? "kA" : "rA"}" style="--tcol:${t.col};--tdark:${t.dark};--z:${me ? .82 : .5}" data-side="${side}" data-i="${s.front}" ${me ? `data-mon="${s.front}" data-drop="active"` : ""} data-act="holdboard" aria-label="${me ? "Your" : esc(ownerName(side)) + "'s"} ${c.name}, out front, ${mon.puff} puff">
    <span class="tcw"><div class="tc notch live${c.rarity === 4 ? " leg" : ""}${c.mythic ? " myth" : ""}"><div class="in">
-    <div class="top"><div class="grow"><div class="nm">${c.name}</div><div class="ga">${c.ga} · ${(c.mythic ? "Mythic" : ["", "Baby", "Young", "Grown"][c.stage])}</div></div>
+    <div class="top"><div class="grow"><div class="nm${c.name.length > 10 ? " long" : ""}">${c.name}</div><div class="ga">${c.ga} · ${(c.mythic ? "Mythic" : ["", "Baby", "Young", "Grown"][c.stage])}</div></div>
      <div class="pf"><small>PUFF</small><b id="pn${side}">${mon.puff}</b><i>/${mon.max}</i></div><div class="tbadge">${TICON[c.type]}</div></div>
-    <div class="art" data-ground="${C[mon.id].line}" style="background-image:url(${homeImg(mon.id)})"><span class="fl${me ? " f" : ""}" style="--sz:${stageSize(mon.id)}"><img id="spr${side}" class="spr2" src="${img(mon.id)}" alt=""></span>
+    <div class="art" data-ground="${HOME_OVERRIDE[mon.id] ? mon.id : C[mon.id].line}" style="background-image:url(${homeImg(mon.id)})"><span class="fl${me ? " f" : ""}" style="--sz:${stageSize(mon.id)}"><img id="spr${side}" class="spr2" src="${img(mon.id)}" alt=""></span>
      ${socketsHTML(side, mon)}${v !== "even" ? `<span class="vsb ${v}">${v === "strong" ? "💪 Strong!" : "😟 Careful!"}</span>` : ""}<div class="fxr">${fxChips(s)}</div>
      <div class="pbar"><i id="bar${side}" class="${bc(mon.puff / mon.max)}" style="width:${100 * mon.puff / mon.max}%"></i></div></div>
     <div class="mvs">${mvs}</div>
@@ -1665,7 +1730,7 @@ function waitCard(side, o, j) {
   const sk = M.mode === "normal" && !x.out ? `<span class="wsk">${x.gemTypes.map(g => `<i style="background:${GEMCOL[g]}"></i>`).join("")}</span>` : "";
   const pk = me && M.pick === side && !x.out;
   return `<button class="wcard w${j}${x.out ? " out" : ""}${pk ? " pick" : ""}" style="--tcol:${t.col};--tdark:${t.dark}" ${me ? `data-mon="${o.i}"` : ""} ${me && !x.out && !pk ? `data-drag="bench"` : ""} data-act="${pk ? "pickmon" : "holdboard"}" data-side="${side}" data-i="${o.i}" aria-label="${pk ? "Send out " + c.name + "? " : ""}Waiting: ${c.name}, ${x.out ? "puffed out, resting" : x.puff + " puff"}">
-   <span class="wz">${tcard(x.id)}<b class="wn">${x.out ? "💤" : x.puff}</b><span class="wbar"><i class="${bc(pct)}" style="width:${100 * pct}%"></i></span>${sk}</span>${me && !x.out ? miniVs(x.id, rf.id) : ""}</button>`;
+   <span class="wz">${tcard(x.id)}<b class="wn">${x.out ? "💤" : x.puff}</b><span class="wbar"><i class="${bc(pct)}" style="width:${100 * pct}%"></i></span>${sk}</span><b class="wtag${c.name.length > 9 ? " long" : ""}">${esc(c.name)}</b>${me && !x.out ? miniVs(x.id, rf.id) : ""}</button>`;
 }
 function boardSide(side) {
   const s = M.sides[side], me = side === VIEW, act = M.turn === side && !M.over;
@@ -1851,8 +1916,9 @@ async function showEvent(e) {
     await mythicMoment(e, true); renderMatch();
     setMsg(`${C[e.who].name} comes to help!`, true); await wait(500);
   } else if (e.t === "mythic") {
-    await mythicMoment(e); renderMatch(); enterCard(e.side);
-    setMsg(`${C[e.who].name} is out front!`, true); await wait(800);
+    await mythicMoment(e); renderMatch();
+    const mw = document.querySelector(`.wcard[data-side="${e.side}"][data-i="${e.at}"]`); if (mw) anim(mw, [{ transform: "translateY(60px) scale(.6)", opacity: 0 }, { transform: "translateY(-8px) scale(1.12)", opacity: 1, offset: .7 }, { transform: "none", opacity: 1 }], { duration: 520, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)" });
+    setMsg(`${C[e.who].name} joins ${e.side === VIEW ? "your" : ownerName(e.side) + "'s"} team!`, true); await wait(900);
   } else if (e.t === "puffed") {
     const mine = e.side === VIEW, nm = nameOf(e.side, e.who), left = M.over ? 0 : (M.koWin || 3) - (M.sides[e.side].kos || 0);
     const d = $("#spr" + e.side), dc = $(mine ? "#kA" : "#rA"); if (d) d.src = img(e.who, "tired");
@@ -1978,7 +2044,7 @@ async function mythicMoment(e, callin) {
   ov.innerHTML = `<div class="growm" style="--gc:${col}" role="dialog" aria-label="${esc(c.name)} comes to help">
     <div class="gm-rays"></div><div class="gm-glow"></div>
     <div class="gm-stage"><div class="gm-card">${tcard(e.who)}</div><div class="gm-flash"></div></div>
-    <p class="gm-say" role="status">${callin ? `${esc(c.name)} comes to help!<small>A new friend joins ${mine ? "your" : esc(ownerName(e.side)) + "'s"} team while ${esc(C[e.was].name)} has a rest.</small>` : `${esc(c.name)} hears the call!<small>The Mythic comes to help ${mine ? "you" : esc(ownerName(e.side))} in place of ${esc(C[e.was].name)}.</small>`}</p>
+    <p class="gm-say" role="status">${callin ? `${esc(c.name)} comes to help!<small>A new friend joins ${mine ? "your" : esc(ownerName(e.side)) + "'s"} team while ${esc(C[e.was].name)} has a rest.</small>` : `${esc(c.name)} hears the call!<small>The Mythic comes to help ${mine ? "you" : esc(ownerName(e.side))}, right beside ${esc(C[e.beside].name)}.</small>`}</p>
     <div class="gm-skip">Tap to carry on</div></div>`;
   const root = ov.querySelector(".growm"), card = root.querySelector(".gm-card"), rays = root.querySelector(".gm-rays"), glow = root.querySelector(".gm-glow"), flash = root.querySelector(".gm-flash"), say = root.querySelector(".gm-say");
   let skip = false, wake = null; root.onclick = () => { skip = true; if (wake) wake(); };
@@ -2350,8 +2416,18 @@ function looksSheet() {
   sheet(`<h2>Pick a look</h2><p class="sub">Try each one in a match and tell me which you like.</p>
   <h2 style="font-size:18px">Button pictures</h2><div class="opt">${b("icons", 1, "1 · Real cards and pack")}${b("icons", 2, "2 · Pixel icons")}${b("icons", 3, "3 · Big picture tiles")}</div>
   <h2 style="font-size:18px;margin-top:14px">Testing</h2><button class="btn alt small" data-act="testcards">Give both kids every card</button><p class="sub">All the Púcas (with Mythics), gem cards, Help cards and Legends, so you can try everything.</p>
+  <h2 style="font-size:18px;margin-top:14px">New avatars (testing)</h2><button class="btn alt small" data-act="avcompare">Old and new avatars side by side</button><p class="sub">The new avatars aren't live yet. Mark picks.</p>
   <h2 style="font-size:18px;margin-top:14px">Help tour (testing)</h2><button class="btn alt small" data-tour="resetoffer">Show the first-time tour offer again</button><p class="sub">Next time ${kid || "a kid"} taps Play, the "First time?" question comes back.</p>
   <button class="btn small" data-act="close" style="margin-top:10px">Done</button>`);
+}
+/* Avatars redone by one rule (brief F part 2): old beside new, for Mark to pick. Not live until he does. */
+const AV_NEW = Object.assign(Object.fromEntries(["bogbellow", "bogbop", "branchdash", "brocmor", "cairnback", "cairnie", "catcrainn", "cavegrumble", "cheepit", "conchobar", "cruachan", "cubbit", "dabbit", "deilf", "dobharchu", "dreoilin", "emberbrush", "faolchu", "gealach", "gigi", "gustbeak", "hollybreast", "hopsy", "hound", "howlit", "mathuin", "monog", "moonhopper", "mor", "mossnub", "puffle", "scampit", "silverhowl", "sparkit", "spideog", "splashtail", "splishy", "surfspin", "thornback", "tiptail", "toirni", "wallsinger", "whitethorn"].map(x => [x, x + "-v2"])), { mactire: "mactire-v3" });
+function avCompare() {
+  const cell = (id, f, myth) => `<span class="av${myth ? " myth" : ""}" style="background-image:url(img/av/${f}.jpg);width:56px;height:56px"></span>`;
+  sheet(`<h2>Avatars: old and new</h2><p class="sub">Left is live now, right is the new one. Babies use the front pose, Young the happy pose, Grown the idle pose; Mythics get the gold ring.</p>
+  <div class="avcmp">${Object.keys(AV_NEW).map(id => { const m = C[id] && C[id].mythic, n = C[id] ? C[id].name : (PEOPLE.find(p => p[0] === id) || [0, id])[1];
+    return `<div>${cell(id, id, m)}${cell(id, AV_NEW[id], m)}<small>${esc(n)}</small></div>`; }).join("")}</div>
+  <button class="btn small" data-act="glooks" style="margin-top:10px">Back</button>`);
 }
 function testCards() {
   const keep = kid;
@@ -2368,7 +2444,7 @@ function testCards() {
 /* ---------- avatars ---------- */
 function avatarSheet() {
   const { pucas, people } = avatarsFor(kid), cur = deck().avatar;
-  const btn = (id, name, open, note) => `<button ${open ? `data-act="setav" data-a="${id}"` : "disabled"} class="${cur === id ? "on" : ""}"><span class="av${open ? "" : " lock"}" ${open ? `style="background-image:url(img/av/${id}.jpg)"` : ""}>${open ? "" : SIL}</span>${name}${note ? `<br><small>${note}</small>` : ""}</button>`;
+  const btn = (id, name, open, note) => `<button ${open ? `data-act="setav" data-a="${id}"` : "disabled"} class="${cur === id ? "on" : ""}"><span class="av${open ? "" : " lock"}${C[id] && C[id].mythic ? " myth" : ""}" ${open ? `style="background-image:url(img/av/${id}.jpg)"` : ""}>${open ? "" : SIL}</span>${name}${note ? `<br><small>${note}</small>` : ""}</button>`;
   sheet(`<h2>My avatar</h2><p class="sub">Faces you've met. Meet more Púcas and people in stories and adventures to unlock them.</p>
   <h2 style="font-size:18px">Púcas</h2><div class="avgrid">${pucas.map(id => btn(id, C[id].name, true)).join("")}</div>
   <h2 style="font-size:18px;margin-top:14px">People</h2><div class="avgrid">${people.map(p => btn(p.id, p.name, p.open, p.open ? "" : "Meet in a story")).join("")}</div>
@@ -2404,47 +2480,33 @@ let TK = null;
 function timerOpen(k) {
   TK = k || kid || KIDS[0]; if (!TK) return;
   if (!LINK.hasPin()) { toast("Grown-ups", "Set a grown-up PIN in Donrí first (Settings → Kid mode)."); return; }
-  pinNext = () => timerSheet(TK); pinPad();
+  pinNext = () => grownSheet(TK); pinPad();
 }
-function timerSheet(k) {
-  TK = k || TK; const x = S.kids[TK]; if (!x) return closeSheet();
-  const kk = kid; kid = TK; const g = gate(); kid = kk;
-  const lateOn = (x.lateUntil && Date.now() < x.lateUntil) || x.lateMins;
-  const status = g === "sleep" ? "The Púcas are asleep (9pm–7am)." : g === "locked" ? "Playtime isn't unlocked yet today." : `${x.minsLeft} min left today.`;
-  const pick = KIDS.length > 1 && S.device === "family" ? `<div class="opt">${KIDS.map(k2 => `<button class="${k2 === TK ? "on" : ""}" data-act="tkid" data-k="${k2}">${k2}</button>`).join("")}</div>` : "";
-  const sofar = [x.gUnlock && !LINK.jobToday(TK) ? "unlocked by a grown-up" : "", x.extra ? `+${x.extra} min extra` : "",
-    lateOn ? (x.lateUntil && Date.now() < x.lateUntil ? `up until ${new Date(x.lateUntil).toLocaleTimeString("en-IE", { hour: "numeric", minute: "2-digit" })}` : `${x.lateMins} min past 9 tonight`) : ""].filter(Boolean);
-  sheet(`<h2>Playtime for ${TK}</h2>${pick}<p class="sub">${status} Shared with Púcas Cara.</p>
-  ${!x.unlocked ? `<button class="btn" data-act="tunlock">Unlock playtime today</button><p class="sub">Same as doing a job.</p>` : ""}
-  <h2 style="font-size:18px;margin-top:12px">Extra time, just for today</h2>
-  <div class="tgrid">${[10, 15, 30].map(m => `<button class="btn alt" data-act="tadd" data-m="${m}">+${m} min</button>`).join("")}</div>
-  <h2 style="font-size:18px;margin-top:12px">A bit later tonight</h2>
-  <div class="tgrid">${[15, 30].map(m => `<button class="btn alt" data-act="tlate" data-m="${m}">+${m} min</button>`).join("")}${lateOn ? `<button class="btn alt" data-act="tlate" data-m="0">Cancel</button>` : ""}</div>
-  <div class="tnote">${sofar.length ? `<b>Today so far:</b> ${sofar.join(", ")}.<br>` : ""}One-off: tomorrow goes back to the usual playtime. The usual daily minutes are set in Donrí.</div>
-  <button class="btn small" data-act="close">Done</button>`);
+/* Grown-ups by kid (Mark, 3 Dec 2026): one row, "Give more time today": +10, +15 or +30 minutes.
+   One tap unlocks play if the kid is locked out (no job yet, daily limit or past 9pm), adds that time to
+   today's allowance, and works past 9pm. It lives in today's play record, so it is gone at midnight. */
+function timerSheet(k) { grownSheet(k || TK); }
+function minsLeftNow(k) {
+  const x = S.kids[k]; if (!x) return 0;
+  if (!x.unlocked) return 0;
+  const h = clockNow().h, bed = h >= 21 || h < 7;
+  if (bed) return x.lateUntil && Date.now() < x.lateUntil ? Math.max(0, Math.min(x.minsLeft, Math.ceil((x.lateUntil - Date.now()) / 60000))) : 0;
+  return Math.max(0, x.minsLeft);
 }
-function timerApply(kind, m) {
-  const k = TK, x = S.kids[k]; if (!x) return;
-  const d = LINK.playDoc(k), extra = Number(d.extraMins) || 0, limit = Number(LINK.kidSettings().playMins) || 10;
-  let line;
-  if (kind === "unlock") { playPut(k, { unlocked: true, extraMins: LINK.secsLeft(k) <= 0 ? extra + limit : extra }); line = `Playtime unlocked today for ${k}`; }
-  if (kind === "add") { playPut(k, { extraMins: extra + m }); line = `+${m} min playtime today for ${k}`; }
-  if (kind === "late") {
-    const h = clockNow().h, bed = h >= 21 || h < 7;
-    if (!m) { playPut(k, { lateUntil: 0, lateMins: 0 }); line = `Late night cancelled for ${k}`; }
-    else {
-      const top = Math.max(0, m - Math.floor(LINK.secsLeft(k) / 60));
-      playPut(k, bed ? { lateUntil: Date.now() + m * 60000, lateMins: 0, extraMins: extra + top } : { lateMins: m, lateUntil: 0, extraMins: extra + top });
-      line = bed ? `${k} can play ${m} more minutes tonight` : `${k} can play until ${m} minutes past 9 tonight`;
-    }
-  }
+function giveTime(k, m) {
+  const x = S.kids[k]; if (!x || !m) return;
+  const d = LINK.playDoc(k), extra = Number(d.extraMins) || 0, h = clockNow().h, bed = h >= 21 || h < 7;
+  const data = { extraMins: extra + m };
+  if (!x.unlocked) data.unlocked = true;
+  if (bed) { const from = Math.max(Date.now(), Number(d.lateUntil) || 0); data.lateUntil = from + m * 60000; data.lateMins = 0; }
+  playPut(k, data);
   timeUpPending = false;
+  const line = `+${m} min playtime today for ${k}`;
   LINK.log("Extra playtime from a grown-up: " + line + " (Púcas Cards, just today)", "A grown-up");
   project(); SFX.tap();
-  toast("Done", line + ". Just for today.");
-  timerSheet(k); if (R !== "match") render();
+  toast("Done", `${line}. Just for today.`);
+  grownSheet(k); if (R !== "match") render();
 }
-
 /* ---------- Donrí link panel (grown-ups' side, pretend) ---------- */
 function tg(on, a, k) { return `<button class="tg${on ? " on" : ""}" data-act="${a}" data-k="${k}" aria-pressed="${on}"></button>`; }
 function openDonri() {
@@ -2500,9 +2562,10 @@ document.addEventListener("click", e => {
   const inMatch = R === "match" && M;
   switch (a) {
     case "donri": case "grown": grownGate(); break;
-    case "gmode": { const k = el.dataset.k; if (S.kids[k]) { S.kids[k].mode = el.dataset.m; save(); grownSheet(); if (R !== "match") render(); } break; }
+    case "gmode": { const k = el.dataset.k; if (S.kids[k]) { S.kids[k].mode = el.dataset.m; save(); grownSheet(k); if (R !== "match") render(); } break; }
     case "gtest": testCards(); save(); toast("Test cards", "Every card added to both kids' collections, for grown-up testing.", true); grownSheet(); break;
     case "glooks": looksSheet(); break;
+    case "avcompare": avCompare(); break;
     case "ginstall": doInstall(); break;
     case "playhere": PLAY_HERE = true; render(); break;
     case "gsync": LINK.sync(true).then(() => { project(); grownSheet(); }); break;
@@ -2529,17 +2592,16 @@ document.addEventListener("click", e => {
     case "who": kid = null; R = "who"; render(); break;
     case "lock": pinPad(); break;
     case "timer": timerOpen(kid); break;
-    case "tkid": timerSheet(el.dataset.k); break;
-    case "tunlock": timerApply("unlock"); break;
-    case "tadd": timerApply("add", +el.dataset.m); break;
-    case "tlate": timerApply("late", +el.dataset.m); break;
-    case "gtime": TK = el.dataset.k; timerSheet(el.dataset.k); break;
+    case "gkid": grownSheet(el.dataset.k); break;
+    case "gmore": giveTime(el.dataset.k, +el.dataset.m); break;
     case "pin": pinKey(el.dataset.n); break;
     case "go": closeSheet(); R = el.dataset.r; SFX.tap(); render(); break;
     case "avatars": avatarSheet(); break;
     case "setav": deck().avatar = el.dataset.a; wrote("cards/" + kid, "Avatar changed"); save(); avatarSheet(); render(); break;
     case "setup": if (gate()) { R = "home"; render(); break; } setupMode = el.dataset.m; R = "setup"; render(); break;
-    case "stage": deck().stage = el.dataset.s; save(); if ($(".sheet")) placesSheet(); render(); SFX.tap(); break;
+    case "stage": { const k = el.dataset.s; if (!STAGES[k] || !placeOpen(k)) break; deck().stage = k; save(); if (R === "setup" || R === "home") { try { WILD.pause(true); WILD.set(k); } catch (x) {} } if ($(".sheet")) placesSheet(); render(); SFX.tap(); break; }
+    case "pin": pinToggle(el.dataset.s); placesSheet(); if (R === "home" || R === "setup") render(); break;
+    case "pinswap": { const p = pins(), i = p.indexOf(el.dataset.out); if (i >= 0 && placeOpen(el.dataset.in)) { p[i] = el.dataset.in; save(); } closeSheet(); render(); toast("New place!", `${STAGES[el.dataset.in].en} is pinned.`); break; }
     case "places": placesSheet(); break;
     case "pickslot": holdForSlot(+el.dataset.i); break;
     case "shuffleteam": SETUP_TEAM = null; render(); SFX.card(); break;
@@ -2621,13 +2683,24 @@ render = function () {
   renderGame();
 };
 function grownGate() { if (!LINK.hasPin() || Date.now() < unlockedUntil) return grownSheet(); pinNext = grownSheet; pinPad(); }
-function grownSheet() {
-  const kidsRows = KIDS.map(k => { const x = S.kids[k]; return `<div class="card"><b style="font-size:18px">${k}</b>
-    <div class="muted" style="margin:4px 0 8px">${C[P.myCard(x.puca, level(k))].name} · level ${level(k)} · ${x.gems} gems · ${x.unlocked ? (x.minsLeft > 0 ? x.minsLeft + " min playtime left" : "no playtime left") : "playtime locked until a job is done"}</div>
-    <div class="row" style="gap:8px">${[["little", "Little (younger kids)"], ["normal", "Normal (bigger kids)"]].map(([m, n]) => `<button class="btn ${x.mode === m ? "" : "alt"} small" data-act="gmode" data-k="${k}" data-m="${m}" aria-pressed="${x.mode === m}">${n}</button>`).join("")}</div>
-    <button class="btn alt small" data-act="gtime" data-k="${k}" style="margin-top:8px">⏱ Extra time today…</button></div>`; }).join("");
-  sheet(`<h2>Grown-ups</h2><p class="sub">Gems, packs, the usual daily playtime and the PIN are set in Donrí. Extra time just for today can be given here. Card pack requests appear in Donrí under Waiting for your OK.</p>
-  ${kidsRows}
+let GK = null; // which kid the Grown-ups page is showing
+function grownSheet(k) {
+  if (k && S.kids[k]) GK = k;
+  if (!GK || !S.kids[GK]) GK = KIDS.length === 1 ? KIDS[0] : null;
+  const who = `<h2 style="font-size:18px;margin:6px 0">Who's this for?</h2><div class="gkids">${KIDS.map(k2 => `<button class="gkid${k2 === GK ? " on" : ""}" data-act="gkid" data-k="${esc(k2)}" aria-pressed="${k2 === GK}">${avatarHTML(k2, false, 56)}<b>${esc(k2)}</b></button>`).join("")}</div>`;
+  let body = "";
+  if (GK) {
+    const x = S.kids[GK], left = minsLeftNow(GK), h = clockNow().h, bed = h >= 21 || h < 7;
+    const why = !x.unlocked ? `${esc(GK)}'s playtime is locked until a job is done.` : left > 0 ? `${esc(GK)} has ${left} minute${left === 1 ? "" : "s"} left today.` : bed ? `The Púcas are asleep (9pm to 7am).` : `${esc(GK)} has no playtime left today.`;
+    body = `<div class="card gkcard"><p class="gleft" role="status">${why}</p>
+    <h2 style="font-size:18px;margin:10px 0 6px">Give more time today</h2>
+    <div class="tgrid">${[10, 15, 30].map(m => `<button class="btn" data-act="gmore" data-k="${esc(GK)}" data-m="${m}">+${m}</button>`).join("")}</div>
+    <p class="muted" style="margin:6px 0 0">Minutes. One tap unlocks play if it's locked, even after 9pm. Just for today: tomorrow is back to normal.</p>
+    <h2 style="font-size:18px;margin:14px 0 6px">Game mode</h2>
+    <div class="row" style="gap:8px">${[["little", "Little (younger kids)"], ["normal", "Big (bigger kids)"]].map(([m, n]) => `<button class="btn ${x.mode === m ? "" : "alt"} small" data-act="gmode" data-k="${esc(GK)}" data-m="${m}" aria-pressed="${x.mode === m}">${n}</button>`).join("")}</div></div>`;
+  } else body = `<p class="sub">Tap a kid to give more time or change their game.</p>`;
+  sheet(`<h2>Grown-ups</h2>${who}${body}
+  <p class="sub">Gems, packs, the usual daily playtime and the PIN are set in Donrí. Card pack requests appear in Donrí under Waiting for your OK.</p>
   <div class="card"><div class="row wrap" style="gap:8px"><button class="btn alt small" data-act="glooks">Looks</button><button class="btn alt small" data-act="gsync">Sync now</button><button class="btn alt small" data-act="gtest">Add test cards</button></div>
   <p class="muted" style="margin:8px 0 0">Sync: ${LINK.state}${LINK.error ? " (" + String(LINK.error.message || LINK.error).slice(0, 80) + ")" : ""}. "Add test cards" gives both kids every card, for trying things out.</p></div>
   ${installCard()}

@@ -57,7 +57,9 @@ h1,h2{color:#fffaf0;text-shadow:0 3px 0 #0008;letter-spacing:.5px}h1{font-size:4
 #pbar .lookname img{height:20px;image-rendering:pixelated}
 #pbar button{background:var(--slate);border:2px solid var(--edge);border-radius:10px;color:#fffaf0}
 :focus-visible{outline:3px solid #fffaf0;outline-offset:3px}
-.av{border-color:var(--rg-acc);border-radius:12px}
+.av{border-color:var(--rg-acc);border-radius:50%}
+/* Mythic avatars: gold ring, as on the Mythic card (brief F part 2) */
+.av.myth{border-color:#e8b93a!important;box-shadow:0 0 0 2px #7a5410,0 0 10px 2px #e8b93a88}
 /* home */
 .w1-top{display:flex;align-items:center;gap:8px}
 .w1-top h1{margin:0;font-size:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -92,6 +94,7 @@ h1,h2{color:#fffaf0;text-shadow:0 3px 0 #0008;letter-spacing:.5px}h1{font-size:4
 .w1-pc span{position:absolute;left:0;right:0;bottom:0;padding:16px 3px 5px;background:linear-gradient(transparent,#000d 55%);color:#fffaf0;font:400 18px/1 "PxDigits","Jersey 15",monospace;text-align:center;white-space:nowrap}
 .w1-pc.on{border-color:var(--rg-acc);box-shadow:0 0 0 2px #15110c,0 10px 20px #000a}
 .w1-pc:focus-visible{outline-offset:2px}
+.w1-more{background:var(--slate);border-style:dashed}.w1-more b{position:absolute;left:0;right:0;top:30px;text-align:center;font-size:40px;color:#fffaf0;line-height:1}
 .w1-place{text-align:center;margin:0;background:none!important;padding:0!important}
 .w1-place span{display:inline-block;max-width:100%;background:var(--slate);color:#fffaf0;padding:3px 12px;border-radius:999px;font-size:14px}
 /* match */
@@ -176,3 +179,40 @@ h1,h2{color:#fffaf0;text-shadow:0 3px 0 #0008;letter-spacing:.5px}h1{font-size:4
 .gate .sub{background:#0004!important}
 .link{color:var(--rg-acctx)}
 .opt button{background:#0004!important;border:2px solid var(--edge)!important;color:#fffaf0!important;border-radius:12px;box-shadow:0 3px 0 #0007!important}.opt button.on{background:var(--rg-acc)!important;color:var(--rg-acct)!important;border-color:#15110c!important}
+/* ===== Readable names (Mark, 3 Dec 2026; kept open until he sees it): same card look, only the small areas grow.
+   The Púca name uses Pixelify Sans at its normal width (no squeezing); long names drop a size or wrap.
+   Sizes are set so each small area is 12px or more on screen at 360px wide (the live cards are zoomed). ===== */
+.tc .nm{font-family:'Pixelify Sans',monospace!important;font-weight:700;letter-spacing:.02em!important;white-space:normal!important;line-height:1.05;overflow-wrap:break-word}
+.tc .nm.long{font-size:18px!important}
+.tc.live .ga{font-size:15px;white-space:normal;line-height:1.1}
+.tc.live .pf small{font-size:15px;letter-spacing:.5px}
+.tc.live .pf i{font-size:15px}
+.tc.live .pf b{font-size:24px}
+.tc.live .mv b{font-size:16px}
+.tc.live .mv .mt span{font-size:15px;line-height:1.15}
+.tc.live .top .tbadge{width:26px;height:26px}
+/* Rua's card is drawn at about half size, so its text is drawn bigger inside it (on screen: 12-16px).
+   To keep the card the same height, Rua's card drops the small Irish line and the PUFF word (the number stays). */
+.side2.foe .pcw{--z:.56!important}
+.side2.foe .tc.live,.side2.foe .tc.live .in{min-height:0!important}
+.side2.foe .tc.live .top{align-items:center;flex-wrap:wrap;row-gap:0}
+.side2.foe .tc.live .top .grow{flex:1 0 100%;order:0}
+.side2.foe .tc.live .top .pf{order:1;margin-left:auto}
+.side2.foe .tc.live .top .tbadge{order:2}
+.side2.foe .tc.live .nm{font-size:23px!important;white-space:nowrap!important;color:#fffaf0}
+.side2.foe .tc.live .nm.long{font-size:21px!important;letter-spacing:0!important}
+.side2.foe .tc.live .ga,.side2.foe .tc.live .pf small,.side2.foe .tc.live .pf i{display:none}
+.side2.foe .tc.live .pf b{font-size:30px;color:#fffaf0}
+.side2.foe .tc.live .art{height:112px}
+.side2.foe .tc.live .mv{min-height:40px!important;padding:2px 6px}
+.side2.foe .tc.live .mv b{font-size:22px!important;color:#fffaf0;line-height:1;white-space:normal}
+.side2.foe .tc.live .mv .p{font-size:28px}
+.side2.foe .tc.live .mv .c{width:30px;gap:2px}
+.side2.foe .tc.live .mv .c i{width:12px;height:12px}
+.side2.foe .tc.live .ft{display:none}
+.side2.foe .tc.live .top .tbadge{width:32px;height:32px}
+.side2.foe .tc.live .top .tbadge svg{width:72%;height:72%}
+/* name tags on every waiting card, yours and Rua's */
+.wcard .wtag{position:absolute;left:50%;top:100%;translate:-50% 2px;z-index:4;max-width:84px;padding:1px 5px;border-radius:6px;background:#15110ce6;border:1px solid var(--tcol);color:#fffaf0;font:700 12px/1.15 'Andika',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.wcard .wtag.long{font-size:12px;letter-spacing:-.2px}
+.side2.foe .wcard .wtag{top:100%}

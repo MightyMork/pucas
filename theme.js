@@ -6,6 +6,7 @@
   const nav = (act, label, ic, extra) => `<button class="w1-tab" ${act}><span class="ti">${ic}</span><span>${label}</span>${extra || ""}</button>`;
   window.homeHTML = function () {
     const k = K(), id = myId(), d = deck(), little = k.mode === "little";
+    setTimeout(newPlaces, 0);
     const waiting = S.requests.find(r => r.kid === kid && r.status === "waiting");
     const badge = d.ready ? `<span class="badge">${d.ready}</span>` : waiting ? '<span class="badge">⏳</span>' : "";
     const sw = S.device === "family" ? `<button class="pxb sm" data-act="who" aria-label="Switch player">${PX.swap}</button>` : `<button class="pxb sm" data-act="lock" aria-label="Grown-ups">${PX.lock}</button>`;
@@ -13,7 +14,7 @@
     const quick = little ? [[`data-act="setup" data-m="normal"`, "Big-kid match"], [`data-act="setup" data-m="quick"`, "Quick match"]] : [[`data-act="setup" data-m="quick"`, "Quick match"], [`data-act="play" data-m="little"`, "Little match"]];
     return `<div class="w1-top"><button data-act="avatars" aria-label="Change my avatar">${avatarHTML(kid)}</button><div class="grow"><h1>${kid}</h1><div class="w1-lv">Level ${level(kid)} · <span class="gem"></span> ${k.gems} gems</div></div>
       <button class="pxb sm" data-act="howto" aria-label="How to play">${PX.help}</button><button class="pxb sm" data-act="sndopen" aria-label="Sound and music">${ICON_SND}</button>${sw}</div>
-    <div class="w1-strip" id="pcstrip" role="listbox" aria-label="Choose a place">${WILD.KEYS.map(key => { const r = WILD.RG[key], on = key === WILD.cur; return `<button class="w1-pc${on ? " on" : ""}" data-pc="${key}" role="option" aria-selected="${on}" aria-label="${r.ga}, ${r.place}"><i style="background-image:url(${r.img})"></i><span>${r.ga}</span></button>`; }).join("")}</div>
+    <div class="w1-strip" id="pcstrip" role="listbox" aria-label="Choose a place">${pins().filter(key => WILD.RG[key]).map(key => { const r = WILD.RG[key], on = key === WILD.cur; return `<button class="w1-pc${on ? " on" : ""}" data-pc="${key}" role="option" aria-selected="${on}" aria-label="${r.ga}, ${r.place}"><i style="background-image:url(${r.img})"></i><span>${r.ga}</span></button>`; }).join("")}<button class="w1-pc w1-more" data-act="places" aria-label="More places"><i></i><span>More places</span><b aria-hidden="true">＋</b></button></div>
     <p class="w1-place" aria-live="polite"><span class="rg-place">${(WILD.RG[WILD.cur] || {}).place || ""}</span></p>
     <div class="w1-stage"><span class="w1-shadow"></span><img class="w1-puca" src="${img(id, "happy")}" alt="${C[id].name}"></div>
     <div class="w1-plate"><b>${C[id].name}</b><span>leads your deck</span><button class="chip tchip" data-act="timer" aria-label="Playtime: ${k.minsLeft} minutes left today. Grown-ups can add time.">⏱ ${k.minsLeft} min <span class="tlk">${PX.lock}</span></button></div>
@@ -28,7 +29,7 @@
     s.querySelectorAll(".w1-pc").forEach(c => { const d = Math.min(Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) / (c.offsetWidth + 10), 1);
       c.style.transform = `translateY(${(d * 10).toFixed(1)}px) scale(${(1 - d * .14).toFixed(3)})`; c.style.opacity = (1 - d * .4).toFixed(2); }); }
   function nearest(s) { const mid = s.scrollLeft + s.clientWidth / 2; let best = null, d = 1e9;
-    s.querySelectorAll(".w1-pc").forEach(c => { const m = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (m < d) { d = m; best = c; } }); return best && best.dataset.pc; }
+    s.querySelectorAll(".w1-pc[data-pc]").forEach(c => { const m = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (m < d) { d = m; best = c; } }); return best && best.dataset.pc; }
   function center(key, smooth) { const s = strip(), c = s && s.querySelector(`[data-pc="${key}"]`); if (!c) return;
     const left = c.offsetLeft - (s.clientWidth - c.offsetWidth) / 2; if (Math.abs(s.scrollLeft - left) < 2) return look(s);
     auto = true; s.scrollTo({ left, behavior: smooth && !REDUCE() ? "smooth" : "auto" }); if (!smooth || REDUCE()) { look(s); auto = false; } }

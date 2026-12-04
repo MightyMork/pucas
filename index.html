@@ -799,7 +799,9 @@ function pins() {
   return d.pins;
 }
 /* A place that has just unlocked: pin it straight away if there's room, otherwise offer a swap. */
+const calmHome = () => R === "home" && !busy && !($("#ovl") && $("#ovl").innerHTML.trim());
 function newPlaces() {
+  if (!kid || !calmHome()) return; /* only on a quiet home screen: never over the Punt flip or a sheet */
   const d = deck(); pins(); d.placesKnown = d.placesKnown || [];
   const fresh = Object.keys(PLACE_NEED).filter(x => placeOpen(x) && !d.placesKnown.includes(x));
   if (!fresh.length) return;
@@ -807,7 +809,8 @@ function newPlaces() {
   const swap = [];
   fresh.forEach(x => { if (d.pins.length < PIN_MAX) { d.pins.push(x); toast("New place!", `${STAGES[x].en}: ${STAGES[x].place}. You got ${C[PLACE_NEED[x].baby].name}!`); } else swap.push(x); });
   save();
-  if (swap.length) setTimeout(() => swapSheet(swap[0]), 300);
+  /* if the kid has moved on in the meantime, forget it for now and ask next time home is quiet */
+  if (swap.length) setTimeout(() => { if (calmHome()) swapSheet(swap[0]); else { d.placesKnown = d.placesKnown.filter(x => !swap.includes(x)); save(); } }, 300);
 }
 function swapSheet(key) {
   const d = deck(), st = STAGES[key], baby = C[PLACE_NEED[key].baby].name;
@@ -1108,7 +1111,9 @@ const HICON = {
 function gemSvg(f, e, h) { return `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h14l6 8-13 17L3 12z" fill="${f}" stroke="${e}" stroke-width="2"/><path d="M3 12h26M9 4l4 8 3 17M23 4l-4 8-3 17" stroke="${e}" stroke-width="1.2" fill="none"/><path d="M11 6h5l-3 5z" fill="${h}"/></svg>`; }
 const ACORN = '<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M5 9c0-3 3-5 7-5s7 2 7 5z" fill="#8a5a2b"/><path d="M12 2v3" stroke="#5a3a1a" stroke-width="2"/><path d="M6 9h12c0 6-3 11-6 12-3-1-6-6-6-12z" fill="#d48a3c"/><path d="M8 4l-2-2M16 4l2-2" stroke="#E3B23C" stroke-width="2"/></svg>';
 const SIL = '<svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><circle cx="12" cy="9" r="5" fill="#4a4370"/><path d="M3 23c1-6 5-8 9-8s8 2 9 8z" fill="#4a4370"/><text x="12" y="12" text-anchor="middle" font-size="7" fill="#b9afd0" font-family="monospace">?</text></svg>';
-function img(id, pose) { return "img/" + id + "-" + (pose || "idle") + ".png"; }
+/* Mac Tíre's new sheet (Mark picked it, 4 Dec 2026): the old files stay on disk, unused */
+const ART_V2 = { mactire: 1 };
+function img(id, pose) { return "img/" + id + "-" + (pose || "idle") + (ART_V2[id] ? "-v2" : "") + ".png"; }
 /* Stage sizes (signed off 21 Nov 2026): babies 70%, young 85%, grown 100%, Mythics 110% in battles. */
 function stageSize(id) { const c = C[id]; return c.mythic ? 1.1 : [0.7, 0.85, 1][c.stage - 1] || 1; }
 /* Where each home's floor is (0 = top of the picture, 1 = bottom), so a Púca stands on solid ground in battles. */
@@ -1149,14 +1154,14 @@ const HERO = {
   puffle: { img: "img/hero-puffle.jpg", pos: "50% 42%" },
   gustbeak: { img: "img/hero-gustbeak.jpg", pos: "52% 45%" },
   toirni: { img: "img/hero-toirni.jpg", pos: "48% 50%" },
-  mactire: { img: "img/hero-mactire.jpg", pos: "45% 50%" },
+  mactire: { img: "img/hero-mactire-v2.jpg", pos: "50% 62%" },
   mor: { img: "img/hero-mor.jpg", pos: "42% 36%" },
   cubbit: { img: "img/hero-cubbit.jpg", pos: "47% 60%" },
   cavegrumble: { img: "img/hero-cavegrumble.jpg", pos: "52% 60%" },
   mathuin: { img: "img/hero-mathuin.jpg", pos: "52% 58%" },
-  splishy: { img: "img/hero-splishy.jpg", pos: "48% 60%" },
-  surfspin: { img: "img/hero-surfspin.jpg", pos: "55% 48%" },
-  deilf: { img: "img/hero-deilf.jpg", pos: "42% 55%" },
+  splishy: { img: "img/hero-splishy-v3.jpg", pos: "50% 50%" },
+  surfspin: { img: "img/hero-surfspin-v3.jpg", pos: "53% 42%" },
+  deilf: { img: "img/hero-deilf-v3.jpg", pos: "55% 40%" },
   scampit: { img: "img/hero-scampit.jpg", pos: "45% 50%" },
   branchdash: { img: "img/hero-branchdash.jpg", pos: "45% 50%" },
   catcrainn: { img: "img/hero-catcrainn.jpg", pos: "50% 52%" },
@@ -1191,6 +1196,23 @@ function tcard(id, opts) {
   <div class="sc"><span class="sc1">Strong vs ${strongs.length ? strongs.map(k => tb(k)).join("") : "—"}</span><span class="sc1">Careful of ${weaks.length ? weaks.map(k => tb(k)).join("") : "—"}</span></div>
   <div class="ft"><span>${c.no}/150 · WILD ÉIRE</span><span>${P.RARITY[c.rarity].split(" · ")[0]}</span></div></div></div></div>`;
 }
+/* Cards are a fixed 240×336. If a phone draws text bigger than ours (Android's font size setting), shrink
+   that card's text blocks until everything fits, so no line runs off the card (Mark, 4 Dec 2026). */
+const FIT_TEXT = ".tc .in > .wh, .tc .in > .mv, .tc .in > .sc, .tc .in > .ft, .tc .top .ga, .sb .in > div:not(.hd), .hc .in > .d, .hc .in > .ft, .lc .in > .d, .lc .in > .ft";
+function cardFits(inn) { const r = inn.getBoundingClientRect(); if (!r.height) return true;
+  if (inn.scrollHeight > inn.clientHeight + 1 || inn.scrollWidth > inn.clientWidth + 1) return false;
+  return [...inn.querySelectorAll("*")].every(e => { const q = e.getBoundingClientRect(); return !q.height || (q.bottom <= r.bottom + 1 && q.right <= r.right + 1 && q.left >= r.left - 1); }); }
+function fitCards(root, force) {
+  (root || document).querySelectorAll(".tc > .in, .sb > .in, .hc > .in, .lc > .in").forEach(inn => {
+    if (!force && inn.dataset.fit) return; if (!inn.getBoundingClientRect().height) return; inn.dataset.fit = 1;
+    const parts = [...inn.querySelectorAll(FIT_TEXT)]; parts.forEach(e => e.style.zoom = "");
+    for (let z = 1; z > .62 && !cardFits(inn); ) { z = +(z - .04).toFixed(2); parts.forEach(e => e.style.zoom = z); }
+  });
+}
+window.fitCards = fitCards;
+{ let q = 0; const go = () => { q = 0; fitCards(); };
+  new MutationObserver(() => { if (!q) q = requestAnimationFrame(go); }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitCards(null, true)); }
 function littleView() { return (R === "match" || R === "result") && M ? M.mode === "little" : !!(kid && S.kids[kid] && S.kids[kid].mode === "little"); }
 function sback(id) {
   const c = C[id], s = ST[id], t = T[c.type], line = P.LINES[c.line].map(x => C[x].name).join(" → ");
@@ -1220,7 +1242,7 @@ function packArt(mini) {
 }
 function avatarHTML(k, big, px) {
   const a = (S.cards[k] && S.cards[k].avatar) || S.kids[k].puca;
-  return `<span class="av${big ? " big" : ""}${C[a] && C[a].mythic ? " myth" : ""}" style="background-image:url(img/av/${a}.jpg)${px ? `;width:${px}px;height:${px}px;border-width:${px < 40 ? 2 : 3}px` : ""}" role="img" aria-label="${k}'s avatar"></span>`;
+  return `<span class="av${big ? " big" : ""}${C[a] && C[a].mythic ? " myth" : ""}" style="background-image:url(img/av/${avf(a)}.jpg)${px ? `;width:${px}px;height:${px}px;border-width:${px < 40 ? 2 : 3}px` : ""}" role="img" aria-label="${k}'s avatar"></span>`;
 }
 function avatarsFor(k) {
   const d = S.cards[k] || { own: {} };
@@ -1524,10 +1546,11 @@ async function puntFlip(a, b) {
   speak(`Flip the Punt! ${a} is the harp. ${b} is the hare.`);
   await new Promise(res => { $("#flipBtn").onclick = () => res(); });
   $("#flipBtn").style.visibility = "hidden"; SFX.tap();
-  const c = $("#coin"); c.style.transform = `translateY(-160px) rotateX(${spins * 180}deg)`;
-  for (let i = 0; i < 6; i++) { blip([520 + i * 60], "square", .05); await wait(170); }
-  c.style.transition = "transform .45s cubic-bezier(.5,0,.6,1.4)"; c.style.transform = `translateY(0) rotateX(${spins * 180}deg)`;
-  await wait(500); SFX.win();
+  const c = $("#coin"), blips = async () => { for (let i = 0; i < 6; i++) { blip([520 + i * 60], "square", .05); await wait(170); } };
+  /* pucas-v24: the 2D flip (effects lab, screen 4): the 3D coin didn't show on Mark's phone */
+  if (window.pucasPunt) await pucasPunt(c, first !== a, spins, blips);
+  else { c.style.transform = `translateY(-160px) rotateX(${spins * 180}deg)`; await blips(); c.style.transition = "transform .45s cubic-bezier(.5,0,.6,1.4)"; c.style.transform = `translateY(0) rotateX(${spins * 180}deg)`; await wait(500); }
+  SFX.win();
   $("#puntRes").innerHTML = `<b>${first === a ? "Harp" : "Hare"}!</b> ${first} goes first.`; speak(`${first === a ? "Harp" : "Hare"}! ${first} goes first.`);
   await wait(1800); $("#ovl").innerHTML = ""; busy = false;
   return first;
@@ -1883,7 +1906,8 @@ async function showEvent(e) {
     if (a) a.src = img(e.who, "attack"); if (aside) aside.classList.add("atk");
     anim(ac, [{ transform: "none" }, { transform: `translateY(${-dy * 4}px)`, offset: .25 }, { transform: `translateY(${dy * 16}px) scale(1.02)`, offset: .5 }, { transform: "none" }], { duration: 680, easing: "ease-in-out" });
     SFX.tap();
-    await projectile(e.side, 1 - e.side, type);
+    /* pucas-v24: the move's pixel effect (fx/pucas-fx.js); it returns when the move lands. No effect: the old blob. */
+    if (!(window.pucasFx && await pucasFx(e, host, a, d))) await projectile(e.side, 1 - e.side, type);
     if (!REDUCE()) await wait(40);
     if (d) d.src = img(e.target, "hit");
     if (e.dmg) {
@@ -1924,6 +1948,7 @@ async function showEvent(e) {
     const d = $("#spr" + e.side), dc = $(mine ? "#kA" : "#rA"); if (d) d.src = img(e.who, "tired");
     setMsg(little ? `${nm} needs a rest.${mine ? " Well done!" : ""}` : `${nm} is puffed out and goes for a rest.${mine ? " Well done!" : ""}`, true);
     SFX.rest(); await wait(900);
+    if (window.pucasPoof) pucasPoof(e.side, e.who);
     if (d) d.src = img(e.who, "asleep");
     if (dc) {
       const st = document.createElement("div"); st.className = "stamp"; st.textContent = "💤 PUFFED OUT"; dc.appendChild(st);
@@ -1943,7 +1968,10 @@ async function showEvent(e) {
   else if (e.t === "swap") { renderMatch(); enterCard(e.side); setMsg(`${nameOf(e.side, e.who)} comes out front!`, true); SFX.card(); await wait(1300); }
   else if (e.t === "help") {
     const h = H[e.card];
-    if (e.side !== VIEW || h.legend) { holdUp([{ k: "help", id: e.card }], 0, (e.side === VIEW ? "You play" : ownerName(e.side) + " plays") + "…"); await wait(h.legend ? 2200 : 1500); closeSheet(); }
+    if (e.side !== VIEW || h.legend) { holdUp([{ k: "help", id: e.card }], 0, (e.side === VIEW ? "You play" : ownerName(e.side) + " plays") + "…");
+      /* pucas-v24: a Legend card lifts, a gold sunburst blooms behind it, and what it does is made visible */
+      if (!(h.legend && window.pucasLegend && await pucasLegend(e, $("#ovl .hold")))) await wait(h.legend ? 2200 : 1500);
+      closeSheet(); }
     let t = `${who(e.side)} played ${h.name}!`;
     if (e.back) t = `${C[e.back].name} is back from its rest!`;
     else if (e.swapTo) t = `${C[e.swapTo].name} comes out front!`;
@@ -1954,14 +1982,14 @@ async function showEvent(e) {
     else if (e.card === "hound") t += " It blocks the next move.";
     else if (e.card === "den") t += " Swapping is free.";
     else if (e.drew) t += ` +${e.drew} card${e.drew > 1 ? "s" : ""}.`;
-    renderMatch(); if (e.heal) floatAt(e.side, "+" + e.heal, true); if (e.hit) { floatAt(1 - e.side, "−" + e.hit); SFX.hit(); }
+    renderMatch(); if (!h.legend && window.pucasHelp) pucasHelp(e); if (e.heal) floatAt(e.side, "+" + e.heal, true); if (e.hit) { floatAt(1 - e.side, "−" + e.hit); SFX.hit(); }
     e.gem ? SFX.gem() : SFX.card(); setMsg(t, true); await wait(1400);
   } else if (e.t === "attach") {
     /* An automatic gem is placed in the same moment as the move or swap that follows it, so the board
        already shows the moment before: light one socket instead of redrawing a board that is ahead of the story. */
     if (!e.auto) renderMatch(); SFX.gem();
     const gcol = GEMCOL[H[e.card].gem] || "#fff", isFront = e.at === M.sides[e.side].front;
-    if (isFront) { const lit = e.auto ? lightSocket(e.side, H[e.card].gem, e.match) : null, on = [...document.querySelectorAll(`#sk${e.side} .sk.on`)]; dropGem(lit || on[on.length - 1], gcol); }
+    if (isFront) { const lit = e.auto ? lightSocket(e.side, H[e.card].gem, e.match) : null, on = [...document.querySelectorAll(`#sk${e.side} .sk.on`)], gel = lit || on[on.length - 1]; dropGem(gel, gcol); if (window.pucasGem) setTimeout(() => pucasGem(gel, H[e.card].gem), REDUCE() ? 0 : 430); }
     else { const w = document.querySelector(`.wcard[data-side="${e.side}"][data-i="${e.at}"]`), host = $("#mat"); if (w) { anim(w, [{ scale: "1" }, { scale: "1.35" }, { scale: "1" }], { duration: 560 }); if (host) setTimeout(() => { const p = spot(w, host); burst(host, p.x, p.y, gcol, 10, 46); ringAt(host, p.x, p.y, gcol); }, REDUCE() ? 0 : 250); } }
     setMsg(e.token ? `${e.side === VIEW ? "Your" : ownerName(e.side) + "'s"} gem went on ${C[e.who].name}!${e.match ? " 💎 +10!" : ""}` : `${who(e.side)} put ${H[e.card].name} on ${C[e.who].name}!${e.match ? " 💎 +10!" : ""}`, e.side === VIEW);
     await wait(e.auto ? 600 : e.side === VIEW ? 1200 : 1000);
@@ -2041,6 +2069,8 @@ async function growMoment(e) {
 async function mythicMoment(e, callin) {
   const ov = $("#ovl"); if (!ov) return;
   const c = C[e.who], col = T[c.type].col, mine = e.side === VIEW;
+  /* pucas-v24: a Mythic's own arrival, with its own sky and ground (effects lab, screen 1). Reduced motion: the v23 moment. */
+  if (!callin && window.pucasMythic && await pucasMythic(e, ov, tcard(e.who), `${esc(c.name)} hears the call!<small>The Mythic comes to help ${mine ? "you" : esc(ownerName(e.side))}, right beside ${esc(C[e.beside].name)}.</small>`)) return;
   ov.innerHTML = `<div class="growm" style="--gc:${col}" role="dialog" aria-label="${esc(c.name)} comes to help">
     <div class="gm-rays"></div><div class="gm-glow"></div>
     <div class="gm-stage"><div class="gm-card">${tcard(e.who)}</div><div class="gm-flash"></div></div>
@@ -2099,7 +2129,9 @@ async function firstMoment(mode, kt, rt) {
     await new Promise(res => { $("#flipBtn").onclick = () => res(); });
     $("#flipBtn").hidden = true; SFX.tap();
     const c = $("#coin");
-    if (REDUCE()) { c.style.transition = "none"; c.style.transform = `rotateX(${spins * 180}deg)`; await wait(300); }
+    /* pucas-v24: the 2D flip (effects lab, screen 4), with the same blips, sounds and read-aloud */
+    if (window.pucasPunt) await pucasPunt(c, first === 1, spins, async () => { for (let i = 0; i < 6; i++) { blip([520 + i * 60], "square", .05); await wait(170); } });
+    else if (REDUCE()) { c.style.transition = "none"; c.style.transform = `rotateX(${spins * 180}deg)`; await wait(300); }
     else {
       c.style.transform = `translateY(-160px) rotateX(${spins * 180}deg)`;
       for (let i = 0; i < 6; i++) { blip([520 + i * 60], "square", .05); await wait(170); }
@@ -2387,8 +2419,10 @@ async function openPack() {
   wrote("cards/" + kid, `Opened pack ${d.packs}: ${got.map(g => g.k === "puca" ? C[g.id].name : H[g.id].name).join(", ")}`);
   act(`${kid} opened card pack ${d.packs}`); save();
   PACK = { got, flipped: 0, helper: c.helper, double: c.double };
-  const p = $(".pack"); if (p) { const pi = p.querySelector(".pimg"); if (pi) pi.src = "img/pack-open.png"; p.classList.add("tear"); p.style.animation = "none"; }
-  SFX.pack(); await wait(650);
+  const p = $(".pack"); SFX.pack();
+  /* pucas-v24: the pack shakes and grows, a gold sunburst, then gold bursts tear it open (effects lab, screen 3) */
+  if (p && window.pucasPackOpen) p.style.animation = "none";
+  if (!(p && window.pucasPackOpen && await pucasPackOpen(p))) { if (p) { const pi = p.querySelector(".pimg"); if (pi) pi.src = "img/pack-open.png"; p.classList.add("tear"); p.style.animation = "none"; } await wait(650); }
   $("#app").innerHTML = `<h1 style="text-align:center">${c.double ? "A double pack!" : c.helper ? "A helper pack!" : "Your pack!"}</h1><p class="sub" style="text-align:center">Tap each card to turn it over.</p><div class="reveal" id="rev"></div><div id="after"></div>`;
   for (let i = 0; i < got.length; i++) {
     await wait(350); if (!$("#rev")) return;
@@ -2404,6 +2438,7 @@ function packFlip(el) {
   const g = PACK.got[+el.dataset.i];
   speak(g.k === "puca" ? (C[g.id].rarity === 5 ? "Wow! A Mythic Púca! " : C[g.id].rarity === 4 ? "Wow! A legendary Púca! " : "A new Púca! ") + C[g.id].name : (H[g.id].legend ? "A Legend card! " : "") + H[g.id].name);
   if ((g.k === "puca" && C[g.id].rarity >= 4) || (g.k === "help" && H[g.id].legend)) confetti();
+  if (window.pucasPackFlip) pucasPackFlip(el, g);
   if (++PACK.flipped === PACK.got.length) setTimeout(() => {
     const a = $("#after"); if (!a) return;
     a.innerHTML = `<p style="text-align:center">${PACK.helper ? "You have every Púca made so far! New Púcas are coming soon." : PACK.double ? "Two new Púcas! Added to your cards." : "Added to your cards!"}</p><button class="btn" data-act="go" data-r="cards">See my cards</button><button class="btn alt" data-act="go" data-r="home" style="margin-top:10px">Home</button>`;
@@ -2416,15 +2451,68 @@ function looksSheet() {
   sheet(`<h2>Pick a look</h2><p class="sub">Try each one in a match and tell me which you like.</p>
   <h2 style="font-size:18px">Button pictures</h2><div class="opt">${b("icons", 1, "1 · Real cards and pack")}${b("icons", 2, "2 · Pixel icons")}${b("icons", 3, "3 · Big picture tiles")}</div>
   <h2 style="font-size:18px;margin-top:14px">Testing</h2><button class="btn alt small" data-act="testcards">Give both kids every card</button><p class="sub">All the Púcas (with Mythics), gem cards, Help cards and Legends, so you can try everything.</p>
-  <h2 style="font-size:18px;margin-top:14px">New avatars (testing)</h2><button class="btn alt small" data-act="avcompare">Old and new avatars side by side</button><p class="sub">The new avatars aren't live yet. Mark picks.</p>
+  <h2 style="font-size:18px;margin-top:14px">Battle effects (testing)</h2><button class="btn alt small" data-act="fxgal">Battle effects gallery</button><p class="sub">Play any move of any Púca on the real board, as you or as Rua, and the Mythic, Legend and Punt moments.</p><p class="sub" style="font-size:12px">Battle effects: pixelfx by patch-gg (MIT). Licence in fx/LICENSE-pixelfx.txt.</p>
+  <h2 style="font-size:18px;margin-top:14px">Avatars (testing)</h2><button class="btn alt small" data-act="avcompare">Old and new avatars side by side</button><p class="sub">The new avatars are live. This shows the old ones beside them.</p>
   <h2 style="font-size:18px;margin-top:14px">Help tour (testing)</h2><button class="btn alt small" data-tour="resetoffer">Show the first-time tour offer again</button><p class="sub">Next time ${kid || "a kid"} taps Play, the "First time?" question comes back.</p>
   <button class="btn small" data-act="close" style="margin-top:10px">Done</button>`);
 }
+/* ---------- Battle effects gallery (pucas-v24, brief part 7): every move on the real board, as you and as Rua ---------- */
+let GAL = null;
+const GAL_IDS = () => Object.keys(C).filter(k => C[k].moves).sort((a, b) => (C[a].no || 0) - (C[b].no || 0));
+function fxGallery() {
+  closeSheet(); GAL = GAL || { id: GAL_IDS()[0], mi: 0, rua: false, speed: 1 };
+  galBoard();
+}
+function galFoe() { return GAL.id === "mossnub" ? "dabbit" : "mossnub"; }
+function galBoard() {
+  const me = [GAL.id], them = [galFoe()], kt = GAL.rua ? them : me, rt = GAL.rua ? me : them;
+  matchCfg = { mode: "normal", kt, rt, stage: deck().stage || "donegal", gallery: true, mine: [myId(), null] };
+  M = P.newMatch({ mode: "normal", kidTeam: kt, ruaTeam: rt, kidHelp: {}, ruaHelp: {}, rng: Math.random, auto: false, first: 0 });
+  M.kind = "normal"; R = "match"; VIEW = 0; busy = true; evIdx = M.events.length; M.msg = "Battle effects gallery";
+  render(); galBar();
+}
+function galBar() {
+  let b = $("#galbar"); if (!b) { b = document.createElement("div"); b.id = "galbar"; b.className = "galbar"; document.body.appendChild(b); }
+  const g = GAL, mv = C[g.id].moves, inf = window.pucasFxInfo ? pucasFxInfo(g.id, g.mi) : { recipe: "", from: "" };
+  b.classList.toggle("min", !!g.min);
+  b.innerHTML = `<div class="row"><select id="galpick" aria-label="Púca">${GAL_IDS().map(k => `<option value="${k}"${k === g.id ? " selected" : ""}>${String(C[k].no || "").padStart(3, "0")} ${esc(C[k].name)}</option>`).join("")}</select><button data-gal="min" aria-label="${g.min ? "Show the controls" : "Hide the controls"}">${g.min ? "▴ Show" : "▾ Hide"}</button><button data-gal="close">Close</button></div>
+  <div class="row">${mv.map((m, i) => `<button data-gal="mv" data-i="${i}" class="${i === g.mi ? "on" : ""}">${esc(m.n)}</button>`).join("")}</div>
+  <div class="row"><button data-gal="side" class="${g.rua ? "" : "on"}" data-v="0">As you</button><button data-gal="side" class="${g.rua ? "on" : ""}" data-v="1">As Rua</button>
+    <button data-gal="speed" data-v="1" class="${g.speed === 1 ? "on" : ""}">1x</button><button data-gal="speed" data-v=".5" class="${g.speed === .5 ? "on" : ""}">0.5x</button>
+    <button data-gal="play">▶ Play</button><button data-gal="next">Next move ›</button></div>
+  <div class="row"><button data-gal="myth" data-v="mactire">Mac Tíre arrives</button><button data-gal="myth" data-v="mor">Mór arrives</button><button data-gal="punt">Punt flip</button>${["setanta", "hound", "conchobar", "gigi"].map(k => `<button data-gal="leg" data-v="${k}">${esc(H[k].name)}</button>`).join("")}</div>
+  <div class="gal-info">${esc(mv[g.mi].n)}: ${inf.recipe === "own" ? "its own effect" : "its type's effect"}, from the ${esc(inf.from)}.</div>`;
+  $("#galpick").onchange = e => { g.id = e.target.value; g.mi = 0; galBoard(); };
+}
+let galBusy = false;
+async function galPlay() {
+  if (galBusy || !M) return; galBusy = true;
+  const g = GAL, m = C[g.id].moves[g.mi], side = g.rua ? 1 : 0;
+  const ev = { t: "move", side, who: g.id, target: galFoe(), move: m.n, mi: g.mi, dmg: m.p, strong: false, mist: false, guard: false, power: false };
+  if (m.fx === "guard") ev.guardUp = true; if (m.fx === "heal") ev.heal = 10; if (m.fx === "draw") ev.drew = 1; if (m.fx === "mist") ev.misted = true;
+  try { await showEvent(ev); } catch (x) { console.error(x); }
+  if (R === "match" && M && matchCfg && matchCfg.gallery) renderMatch(); galBusy = false;
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-gal]"); if (!b || !GAL) return; const g = GAL, k = b.dataset.gal;
+  if (k === "close") { $("#galbar").remove(); if (window.pucasFxSpeed) pucasFxSpeed(1); M = null; matchCfg = null; busy = false; R = "home"; render(); return; }
+  if (k === "min") { g.min = !g.min; galBar(); return; }
+  if (galBusy) return;
+  if (k === "mv") { g.mi = +b.dataset.i; galBar(); return galPlay(); }
+  if (k === "side") { g.rua = b.dataset.v === "1"; galBoard(); return; }
+  if (k === "speed") { g.speed = +b.dataset.v; if (window.pucasFxSpeed) pucasFxSpeed(g.speed); galBar(); return; }
+  if (k === "play") return galPlay();
+  if (k === "next") { const ids = GAL_IDS(); if (g.mi === 0) g.mi = 1; else { g.mi = 0; g.id = ids[(ids.indexOf(g.id) + 1) % ids.length]; } galBoard(); return galPlay(); }
+  if (k === "myth") { galBusy = true; await mythicMoment({ t: "mythic", side: g.rua ? 1 : 0, who: b.dataset.v, beside: g.id, at: 1 }); galBusy = false; return; }
+  if (k === "leg") { galBusy = true; const c = b.dataset.v; try { await showEvent({ t: "help", side: g.rua ? 1 : 0, card: c, who: g.id, legend: true, hit: c === "setanta" ? 50 : 0 }); } catch (x) { console.error(x); } renderMatch(); galBusy = false; return; }
+  if (k === "punt") { galBusy = true; await puntFlip(kid || "Donnacha", KIDS.find(x => x !== kid) || "Rían"); busy = true; galBusy = false; }
+});
 /* Avatars redone by one rule (brief F part 2): old beside new, for Mark to pick. Not live until he does. */
 const AV_NEW = Object.assign(Object.fromEntries(["bogbellow", "bogbop", "branchdash", "brocmor", "cairnback", "cairnie", "catcrainn", "cavegrumble", "cheepit", "conchobar", "cruachan", "cubbit", "dabbit", "deilf", "dobharchu", "dreoilin", "emberbrush", "faolchu", "gealach", "gigi", "gustbeak", "hollybreast", "hopsy", "hound", "howlit", "mathuin", "monog", "moonhopper", "mor", "mossnub", "puffle", "scampit", "silverhowl", "sparkit", "spideog", "splashtail", "splishy", "surfspin", "thornback", "tiptail", "toirni", "wallsinger", "whitethorn"].map(x => [x, x + "-v2"])), { mactire: "mactire-v3" });
+const avf = a => AV_NEW[a] || a; /* the new-rule avatars are live (Mark, 4 Dec 2026) */
 function avCompare() {
   const cell = (id, f, myth) => `<span class="av${myth ? " myth" : ""}" style="background-image:url(img/av/${f}.jpg);width:56px;height:56px"></span>`;
-  sheet(`<h2>Avatars: old and new</h2><p class="sub">Left is live now, right is the new one. Babies use the front pose, Young the happy pose, Grown the idle pose; Mythics get the gold ring.</p>
+  sheet(`<h2>Avatars: old and new</h2><p class="sub">Left is the old avatar, right is the new one (live now). Babies use the front pose, Young the happy pose, Grown the idle pose; Mythics get the gold ring.</p>
   <div class="avcmp">${Object.keys(AV_NEW).map(id => { const m = C[id] && C[id].mythic, n = C[id] ? C[id].name : (PEOPLE.find(p => p[0] === id) || [0, id])[1];
     return `<div>${cell(id, id, m)}${cell(id, AV_NEW[id], m)}<small>${esc(n)}</small></div>`; }).join("")}</div>
   <button class="btn small" data-act="glooks" style="margin-top:10px">Back</button>`);
@@ -2444,7 +2532,7 @@ function testCards() {
 /* ---------- avatars ---------- */
 function avatarSheet() {
   const { pucas, people } = avatarsFor(kid), cur = deck().avatar;
-  const btn = (id, name, open, note) => `<button ${open ? `data-act="setav" data-a="${id}"` : "disabled"} class="${cur === id ? "on" : ""}"><span class="av${open ? "" : " lock"}${C[id] && C[id].mythic ? " myth" : ""}" ${open ? `style="background-image:url(img/av/${id}.jpg)"` : ""}>${open ? "" : SIL}</span>${name}${note ? `<br><small>${note}</small>` : ""}</button>`;
+  const btn = (id, name, open, note) => `<button ${open ? `data-act="setav" data-a="${id}"` : "disabled"} class="${cur === id ? "on" : ""}"><span class="av${open ? "" : " lock"}${C[id] && C[id].mythic ? " myth" : ""}" ${open ? `style="background-image:url(img/av/${avf(id)}.jpg)"` : ""}>${open ? "" : SIL}</span>${name}${note ? `<br><small>${note}</small>` : ""}</button>`;
   sheet(`<h2>My avatar</h2><p class="sub">Faces you've met. Meet more Púcas and people in stories and adventures to unlock them.</p>
   <h2 style="font-size:18px">Púcas</h2><div class="avgrid">${pucas.map(id => btn(id, C[id].name, true)).join("")}</div>
   <h2 style="font-size:18px;margin-top:14px">People</h2><div class="avgrid">${people.map(p => btn(p.id, p.name, p.open, p.open ? "" : "Meet in a story")).join("")}</div>
@@ -2566,6 +2654,7 @@ document.addEventListener("click", e => {
     case "gtest": testCards(); save(); toast("Test cards", "Every card added to both kids' collections, for grown-up testing.", true); grownSheet(); break;
     case "glooks": looksSheet(); break;
     case "avcompare": avCompare(); break;
+    case "fxgal": fxGallery(); break;
     case "ginstall": doInstall(); break;
     case "playhere": PLAY_HERE = true; render(); break;
     case "gsync": LINK.sync(true).then(() => { project(); grownSheet(); }); break;
@@ -2989,6 +3078,8 @@ render();
 <!-- Field Guide look (signed off 3 Dec 2026): pixel icons, motion, Wild Éire regions, Slate theme -->
 <script src="pix.js"></script>
 <script src="fx.js"></script>
+<script src="fx/pfx.js"></script>
+<script src="fx/pucas-fx.js"></script>
 <script src="regions.js"></script>
 <script src="wild.js"></script>
 <script src="theme.js"></script>

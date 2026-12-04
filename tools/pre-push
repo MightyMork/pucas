@@ -1,0 +1,4 @@
+#!/bin/sh
+# Púcas Cards pre-push: no card text may run off a card (see CLAUDE.md).
+cd "$(git rev-parse --show-toplevel)" || exit 1
+node tools/cardfit.js || { echo "Push stopped: card text runs off a card. Fix it, then push again."; exit 1; }

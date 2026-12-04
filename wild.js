@@ -15,8 +15,10 @@
   document.body.prepend(root);
   const slots = [...root.querySelectorAll(".wslot")], part = root.querySelector(".wpart");
   let cur = null, which = 0, lock = false;
-  function particles(type) {
+  function particles(type, key) {
     part.innerHTML = ""; if (still()) return;
+    /* pucas-v24: soft light, mist and weather on a canvas behind the page (fx/pucas-fx.js) instead of these particles */
+    const amb = !!(window.pucasAmb && !window.__ambOff && pucasAmb(key)); root.classList.toggle("pfx-on", amb); if (amb) return;
     for (let i = 0; i < 12; i++) { const p = document.createElement("i"); p.className = "wp " + type; p.style.left = (Math.random() * 100) + "%"; p.style.top = (20 + Math.random() * 75) + "%";
       p.style.animationDelay = (-Math.random() * 9) + "s"; p.style.animationDuration = (6 + Math.random() * 6) + "s"; part.appendChild(p); }
   }
@@ -56,7 +58,7 @@
          no dark dip in the middle, which is what made the old crossfade flash */
       off.style.zIndex = 0; on.style.zIndex = 1;
       on.style.transition = "none"; on.style.opacity = 0; on.style.transform = "scale(1.04)";
-      const finish = () => { off.style.opacity = 0; particles(PART[key] || "pollen"); part.style.opacity = 1; busy = false;
+      const finish = () => { off.style.opacity = 0; particles(PART[key] || "pollen", key); part.style.opacity = 1; busy = false;
         if (pending) { const p = pending; pending = null; if (p !== cur) set(p); } };
       if (instant || still()) { on.style.opacity = 1; on.style.transform = "none"; return finish(); }
       requestAnimationFrame(() => requestAnimationFrame(() => { on.style.transition = ""; on.style.opacity = 1; on.style.transform = "none"; setTimeout(finish, DUR + 40); }));

@@ -219,6 +219,7 @@ h1{font-size:30px}h2{font-size:22px}
 /* setup */
 /* set-up (brief H): headings with a dark outline and soft shadow, so they read on any place; Play always in view */
 #app.setup h1,#app.setup h2{color:#fffaf0;text-shadow:-2px -2px 0 #1b1410,2px -2px 0 #1b1410,-2px 2px 0 #1b1410,2px 2px 0 #1b1410,0 -2px 0 #1b1410,0 2px 0 #1b1410,-2px 0 0 #1b1410,2px 0 0 #1b1410,0 4px 12px #000b}
+#app.setup .slab{text-shadow:-2px -2px 0 #1b1410,2px -2px 0 #1b1410,-2px 2px 0 #1b1410,2px 2px 0 #1b1410,0 -2px 0 #1b1410,0 2px 0 #1b1410,-2px 0 0 #1b1410,2px 0 0 #1b1410,0 3px 10px #000b} /* v26: "Out front" / "Waiting" read on any place */
 #app.setup{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .playbar{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:18px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#0009 40%)}
 .playbar .btn{display:block;width:100%;max-width:560px;margin:0 auto}
@@ -1188,7 +1189,7 @@ const HERO = {
   faolchu: { img: "img/hero-faolchu.jpg", pos: "42% 52%" },
   /* Batch 3 (heroes-batch3.json). Wideyawn keeps the wide-open-mouth hero (Mark, 4 Dec 2026). */
   moobit: { img: "img/hero-moobit.jpg", pos: "48% 52%" },
-  heatherhorn: { img: "img/hero-heatherhorn.jpg", pos: "50% 52%" },
+  heatherhorn: { img: "img/hero-heatherhorn-v2.jpg", pos: "50% 50%" }, /* v26: reframed so the young bull fills the picture (brief I) */
   donncuailnge: { img: "img/hero-donncuailnge.jpg", pos: "45% 52%" },
   basky: { img: "img/hero-basky.jpg", pos: "50% 52%" },
   wideyawn: { img: "img/hero-wideyawn.jpg", pos: "50% 52%" },
@@ -1447,7 +1448,7 @@ function setupHTML() {
   const quick = setupMode === "quick", d = deck(), mine = C[myId()].line, n = quick ? 1 : 3;
   if (!SETUP_TEAM || SETUP_TEAM.length !== n || SETUP_TEAM.mode !== setupMode) { SETUP_TEAM = rollTeam(n); SETUP_TEAM.mode = setupMode; }
   const b = SETUP_TEAM;
-  const slots = b.map((id, i) => `<div class="slotbox${i === 0 ? " front" : ""}"><div class="slotcard">${tcard(id, { mine: C[id].line === mine })}</div>${i === 0 ? "Out front" : "Waiting"}</div>`).join("");
+  const slots = b.map((id, i) => `<div class="slotbox${i === 0 ? " front" : ""}"><div class="slotcard">${tcard(id, { mine: C[id].line === mine })}</div><span class="slab">${i === 0 ? "Out front" : "Waiting"}</span></div>`).join("");
   const myth = quick ? [] : ownedIds(d).filter(x => C[x].mythic);
   const shown = pins().includes(d.stage) ? pins() : [d.stage].concat(pins());
   const stg = shown.map(s => `<button class="stg${d.stage === s ? " on" : ""}" data-act="stage" data-s="${s}" style="background-image:url(${STAGES[s].img})"><span>${STAGES[s].name}</span></button>`).join("")
@@ -1696,7 +1697,13 @@ function bigNum(side, text, cls) {
   anim(e, [{ transform: "translate(-50%,-50%) scale(.2)", opacity: 0 }, { transform: "translate(-50%,-62%) scale(1.5)", opacity: 1, offset: .22 }, { transform: "translate(-50%,-72%) scale(1)", opacity: 1, offset: .6 }, { transform: "translate(-50%,-150%) scale(1)", opacity: 0 }], { duration: 1250, easing: "ease-out" });
   setTimeout(() => e.remove(), 1300);
 }
-function banner(text, cls) { const mat = $("#mat"); if (!mat) return; const mr = mat.getBoundingClientRect(); const e = fxEl("banner " + (cls || ""), document.body, 0, 0, null, esc(text)); e.style.position = "fixed"; e.style.zIndex = 40; e.style.left = 0; e.style.top = (mr.top + mr.height * .46) + "px"; anim(e, [{ transform: "translate(-120%,-50%)", opacity: 0 }, { transform: "translate(0,-50%)", opacity: 1, offset: .14 }, { transform: "translate(0,-50%)", opacity: 1, offset: .82 }, { transform: "translate(120%,-50%)", opacity: 0 }], { duration: 3140, easing: "ease-in-out" }); setTimeout(() => e.remove(), 3190); }
+/* v26: a help or gem card's message must never sit under the turn banner: the card sends the banner off early */
+let BANNER = null;
+async function bannerOff() { /* any turn banner on screen (index.html's or fx.js's ribbon) slides away quickly */
+  BANNER = null; const bs = [...document.querySelectorAll("body > .banner, .banner2")]; if (!bs.length) return;
+  bs.forEach(b => anim(b, [{ opacity: 1 }, { transform: "translateX(40%)", opacity: 0 }], { duration: 220, easing: "ease-in", fill: "forwards" }));
+  if (!REDUCE()) await wait(230); bs.forEach(b => b.remove()); }
+function banner(text, cls) { const mat = $("#mat"); if (!mat) return; const mr = mat.getBoundingClientRect(); const e = fxEl("banner " + (cls || ""), document.body, 0, 0, null, esc(text)); e.style.position = "fixed"; e.style.zIndex = 40; e.style.left = 0; e.style.top = (mr.top + mr.height * .46) + "px"; anim(e, [{ transform: "translate(-120%,-50%)", opacity: 0 }, { transform: "translate(0,-50%)", opacity: 1, offset: .14 }, { transform: "translate(0,-50%)", opacity: 1, offset: .82 }, { transform: "translate(120%,-50%)", opacity: 0 }], { duration: 3140, easing: "ease-in-out" }); BANNER = e; setTimeout(() => { e.remove(); if (BANNER === e) BANNER = null; }, 3190); }
 async function projectile(fromSide, toSide, type) {
   const host = $("#mat"), a = $("#spr" + fromSide), d = $("#spr" + toSide); if (!host || !a || !d || REDUCE()) return;
   const A = spot(a, host), D = spot(d, host), col = T[type].col;
@@ -2010,7 +2017,7 @@ async function showEvent(e) {
     setMsg(e.why === "time" ? `Pop! ${nameOf(e.side, e.who)}'s bubble floats away.` : `Pop! The bubble stays behind when ${nameOf(e.side, e.who)} goes back.`, true); await wait(900); }
   else if (e.t === "swap") { renderMatch(); enterCard(e.side); setMsg(`${nameOf(e.side, e.who)} comes out front!`, true); SFX.card(); await wait(1300); }
   else if (e.t === "help") {
-    const h = H[e.card];
+    const h = H[e.card]; await bannerOff();
     if (e.side !== VIEW || h.legend) { holdUp([{ k: "help", id: e.card }], 0, (e.side === VIEW ? "You play" : ownerName(e.side) + " plays") + "…");
       /* pucas-v24: a Legend card lifts, a gold sunburst blooms behind it, and what it does is made visible */
       if (!(h.legend && window.pucasLegend && await pucasLegend(e, $("#ovl .hold")))) await wait(h.legend ? 2200 : 1500);
@@ -2024,11 +2031,12 @@ async function showEvent(e) {
     else if (e.gemMinus) t += ` ${e.target ? C[e.target].name : "The other Púca"} giggles and loses ${e.gemMinus} gem!`;
     else if (e.card === "hound") t += " It blocks the next move.";
     else if (e.card === "den") t += " Swapping is free.";
-    else if (e.bubble) t += ` The next move against it does ${e.bubble} less.`;
+    else if (e.bubble) t += ` The next move against ${e.side === VIEW ? C[e.on || P.front(M.sides[e.side]).id].name : nameOf(e.side, e.on || P.front(M.sides[e.side]).id)} does ${e.bubble} less.`;
     else if (e.drew) t += ` +${e.drew} card${e.drew > 1 ? "s" : ""}.`;
     renderMatch(); if (!h.legend && window.pucasHelp) pucasHelp(e); if (e.heal) floatAt(e.side, "+" + e.heal, true); if (e.hit) { floatAt(1 - e.side, "−" + e.hit); SFX.hit(); }
     e.gem ? SFX.gem() : SFX.card(); setMsg(t, true); await wait(1400);
   } else if (e.t === "attach") {
+    await bannerOff();
     /* An automatic gem is placed in the same moment as the move or swap that follows it, so the board
        already shows the moment before: light one socket instead of redrawing a board that is ahead of the story. */
     if (!e.auto) renderMatch(); SFX.gem();

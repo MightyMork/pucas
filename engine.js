@@ -35,7 +35,7 @@
                   moves: [mv("Lough Guard", 3, 40, "Stands firm. Takes 10 less next turn.", "guard"), mv("Rolling Wave", 4, 95, "A great wave rolls in.")] },
     emberbrush: { no: "006", name: "Emberbrush", ga: "sionnach",     say: "SHUN-ukh",        type: "hearth", stage: 2, puff: 80,  rarity: 2, line: "sparkit", kind: "Young fox",        home: "The Cave Plains, Roscommon",
                   moves: [mv("Quick Pounce", 2, 30, "Fast as a flicker."), mv("Ember Burst", 3, 50, "A burst of warm sparks.")] },
-    cruachan:   { no: "007", name: "Cruachan",   ga: "Cruachan",     say: "KROO-uh-khun",    type: "hearth", stage: 3, puff: 120, rarity: 4, line: "sparkit", kind: "Fire fox",         home: "The cave gate at Rathcroghan",
+    cruachan:   { no: "007", name: "Cruachan",   ga: "sionnach",     say: "SHUN-ukh",    type: "hearth", stage: 3, puff: 120, rarity: 4, line: "sparkit", kind: "Fire fox",         home: "The cave gate at Rathcroghan",
                   moves: [mv("Cave Glow", 3, 40, "A warm glow. Gets 10 Puff back.", "heal"), mv("Turf Fire", 4, 95, "A sweep of glowing sparks.")] },
     thornback:  { no: "008", name: "Thornback",  ga: "gráinneog",    say: "GRAWN-yog",       type: "moss",   stage: 2, puff: 80,  rarity: 2, line: "mossnub", kind: "Young hedgehog",   home: "The Old Woods, Leitrim",
                   moves: [mv("Thorn Poke", 2, 30, "A quick, prickly poke."), mv("Blossom Roll", 3, 50, "Rolls into a spiky ball. Takes 10 less next turn.", "guard")] },
@@ -58,13 +58,13 @@
                   moves: [mv("Croak", 1, 10, "A very loud croak."), mv("Bog Splat", 2, 30, "Mud! The other Púca's next move does 10 less.", "mist")] },
     bogbellow:  { no: "017", name: "Bogbellow",  ga: "cnádán",      say: "KNAW-dawn",     type: "bog",     stage: 2, puff: 80,  rarity: 2, line: "bogbop",  kind: "Young toad",        home: "The Bog Heart, Offaly",
                   moves: [mv("Big Croak", 2, 30, "So loud the reeds shake."), mv("Mud Wave", 3, 50, "A wave of soft bog mud.")] },
-    monog:      { no: "018", name: "Mónóg",      ga: "Mónóg",       say: "MOE-nogue",     type: "bog",     stage: 3, puff: 120, rarity: 3, line: "bogbop",  kind: "Bog keeper",        home: "The Bog Heart, Offaly",
+    monog:      { no: "018", name: "Mónóg",      ga: "cnádán",       say: "KNAW-dawn",     type: "bog",     stage: 3, puff: 120, rarity: 3, line: "bogbop",  kind: "Bog keeper",        home: "The Bog Heart, Offaly",
                   moves: [mv("Peat Puff", 3, 40, "The other Púca's next move does 10 less.", "mist"), mv("Bog Flood", 4, 95, "The bog rises up.")] },
     puffle:     { no: "019", name: "Puffle",     ga: "puifín",      say: "PWIF-een",      type: "storm",   stage: 1, puff: 50,  rarity: 1, line: "puffle",  kind: "Puffin chick",      home: "The causeway cliffs, Antrim",
                   moves: [mv("Peck", 1, 10, "A tiny peck."), mv("Gust", 2, 30, "A gust of sea wind.")] },
     gustbeak:   { no: "020", name: "Gustbeak",   ga: "puifín",      say: "PWIF-een",      type: "storm",   stage: 2, puff: 80,  rarity: 2, line: "puffle",  kind: "Young puffin",      home: "The causeway cliffs, Antrim",
                   moves: [mv("Wing Flap", 2, 30, "Flap flap flap!"), mv("Sea Squall", 3, 50, "A squall off the sea.")] },
-    toirni:     { no: "021", name: "Toirní",     ga: "Toirní",      say: "TUR-nee",       type: "storm",   stage: 3, puff: 120, rarity: 3, line: "puffle",  kind: "Thunder puffin",    home: "The causeway cliffs, Antrim",
+    toirni:     { no: "021", name: "Toirní",     ga: "puifín",      say: "PWIF-een",       type: "storm",   stage: 3, puff: 120, rarity: 3, line: "puffle",  kind: "Thunder puffin",    home: "The causeway cliffs, Antrim",
                   moves: [mv("Thunder Dive", 3, 45, "Dives like a bolt."), mv("Storm Call", 4, 100, "Calls up the whole storm.")] },
     /* Batch 1 (Mark, 3 Dec 2026): bear, dolphin and pine marten. Data: Donri › Docs › PUCAS_BATCH1_DATA.md.
        Irish still to proofread. Boireann (144) is the bear line's story card, not in packs. */
@@ -72,7 +72,7 @@
                   moves: [mv("Tumble", 1, 10, "Rolls over and bumps right into them."), mv("Burren Hug", 2, 30, "A big bear hug. Takes 10 less next turn.", "guard")] },
     cavegrumble:{ no: "025", name: "Cavegrumble", ga: "béar",        say: "BAIR",          type: "stone",  stage: 2, puff: 80,  rarity: 2, line: "cubbit",  kind: "Young bear",        home: "Aillwee Cave, the Burren, Clare",
                   moves: [mv("Grumble", 2, 30, "A low grumble rolls out of the cave."), mv("Shoulder Slam", 3, 50, "Stony shoulders first!")] },
-    mathuin:    { no: "026", name: "Mathúin",     ga: "Mathúin",     say: "MAH-hoon",      type: "stone",  stage: 3, puff: 120, rarity: 3, line: "cubbit",  kind: "Great bear",        home: "Aillwee Cave, the Burren, Clare",
+    mathuin:    { no: "026", name: "Mathúin",     ga: "béar",     say: "BAIR",      type: "stone",  stage: 3, puff: 120, rarity: 3, line: "cubbit",  kind: "Great bear",        home: "Aillwee Cave, the Burren, Clare",
                   moves: [mv("Limestone Guard", 3, 40, "Curls behind its stony back. Takes 10 less next turn.", "guard"), mv("Burren Quake", 4, 95, "The whole stone pavement shakes.")] },
     splishy:    { no: "027", name: "Splishy",     ga: "deilf",       say: "delf",          type: "wave",   stage: 1, puff: 50,  rarity: 1, line: "splishy", kind: "Dolphin calf",      home: "Dingle harbour, Kerry",
                   moves: [mv("Squirt", 1, 10, "A cheeky squirt from its blowhole."), mv("Happy Clicks", 2, 30, "Clicks and whistles. Pick up a card.", "draw")] },
@@ -84,7 +84,7 @@
                   moves: [mv("Nibble", 1, 10, "A tiny, cheeky nibble."), mv("Tree Scamper", 2, 30, "Up and down the tree so fast that the other Púca's next move does 10 less.", "mist")] },
     branchdash: { no: "031", name: "Branchdash",  ga: "cat crainn",  say: "kot KRAN",      type: "hearth", stage: 2, puff: 80,  rarity: 2, line: "scampit", kind: "Young pine marten", home: "The Slieve Bloom woods, Laois",
                   moves: [mv("Branch Leap", 2, 30, "Leaps from branch to branch."), mv("Glow Dash", 3, 50, "A dash with its bib glowing bright.")] },
-    catcrainn:  { no: "032", name: "Cat Crainn",  ga: "Cat Crainn",  say: "kot KRAN",      type: "hearth", stage: 3, puff: 120, rarity: 3, line: "scampit", kind: "Tree cat",          home: "The Slieve Bloom woods, Laois",
+    catcrainn:  { no: "032", name: "Cat Crainn",  ga: "cat crainn",  say: "kot KRAN",      type: "hearth", stage: 3, puff: 120, rarity: 3, line: "scampit", kind: "Tree cat",          home: "The Slieve Bloom woods, Laois",
                   moves: [mv("Fire Tail Flash", 3, 40, "Its ember tail flashes. The other Púca's next move does 10 less.", "mist"), mv("Ember Glow Rush", 4, 95, "A rush of warm, glowing embers.")] },
     /* Batch 2 (Mark, 3 Dec 2026): robin, wren and wolf. Data: Donri › Docs › PUCAS_BATCH2_DATA.md. Irish still to proofread.
        The wolf line grows on into Mac Tíre (stage 4, Mythic). */
@@ -92,32 +92,32 @@
                   moves: [mv("Peep Peep", 1, 10, "A tiny peep with its beak wide open."), mv("Holly Hop", 2, 30, "Hops along the holly and finds something. Pick up a card.", "draw")] },
     hollybreast:{ no: "034", name: "Hollybreast", ga: "spideog",     say: "SPID-ohg",      type: "hearth", stage: 2, puff: 80,  rarity: 2, line: "cheepit", kind: "Young robin",       home: "The holly woods on Howth Head, Dublin",
                   moves: [mv("Holly Flutter", 2, 30, "A quick flutter through the holly leaves."), mv("Red Breast Puff", 3, 50, "Puffs out its new red breast, proud as can be.")] },
-    spideog:    { no: "035", name: "Spideog",     ga: "Spideog",     say: "SPID-ohg",      type: "hearth", stage: 3, puff: 120, rarity: 3, line: "cheepit", kind: "Robin",             home: "The holly woods on Howth Head, Dublin",
+    spideog:    { no: "035", name: "Spideog",     ga: "spideog",     say: "SPID-ohg",      type: "hearth", stage: 3, puff: 120, rarity: 3, line: "cheepit", kind: "Robin",             home: "The holly woods on Howth Head, Dublin",
                   moves: [mv("Hearth Song", 3, 40, "A warm winter song. Gets 10 Puff back.", "heal"), mv("Robin's Glow", 4, 95, "Its red breast glows like a hearth fire.")] },
     tiptail:    { no: "036", name: "Tiptail",     ga: "dreoilín",    say: "DROH-leen",     type: "stone",  stage: 1, puff: 50,  rarity: 1, line: "tiptail", kind: "Wren chick",        home: "The dry-stone walls of Dingle, Kerry",
                   moves: [mv("Tail Flick", 1, 10, "Flicks its stubby tail up, ready to go."), mv("Wall Hide", 2, 30, "Tucks into a gap in the stone wall. Takes 10 less next turn.", "guard")] },
     wallsinger: { no: "037", name: "Wallsinger",  ga: "dreoilín",    say: "DROH-leen",     type: "stone",  stage: 2, puff: 80,  rarity: 2, line: "tiptail", kind: "Young wren",        home: "The dry-stone walls of Dingle, Kerry",
                   moves: [mv("Loud Trill", 2, 30, "So loud, for such a small bird!"), mv("Stone Hop", 3, 50, "Hops from stone to stone along the wall.")] },
-    dreoilin:   { no: "038", name: "Dreoilín",    ga: "Dreoilín",    say: "DROH-leen",     type: "stone",  stage: 3, puff: 120, rarity: 3, line: "tiptail", kind: "Wren",              home: "The dry-stone walls of Dingle, Kerry",
+    dreoilin:   { no: "038", name: "Dreoilín",    ga: "dreoilín",    say: "DROH-leen",     type: "stone",  stage: 3, puff: 120, rarity: 3, line: "tiptail", kind: "Wren",              home: "The dry-stone walls of Dingle, Kerry",
                   moves: [mv("Wall Song", 3, 40, "A song so loud that the other Púca's next move does 10 less.", "mist"), mv("Highest Flight", 4, 95, "Rides up past the eagle to fly highest of all.")] },
     howlit:     { no: "039", name: "Howlit",      ga: "mac tíre",    say: "mok TEER-eh",   type: "glimmer", stage: 1, puff: 50, rarity: 1, line: "howlit",  kind: "Wolf pup",          home: "The hills round Brownshill, Carlow",
                   moves: [mv("Paw Pounce", 1, 10, "A floppy pounce on too-big paws."), mv("Little Howl", 2, 30, "A tiny howl at the moon. The other Púca's next move does 10 less.", "mist")] },
     silverhowl: { no: "040", name: "Silverhowl",  ga: "mac tíre",    say: "mok TEER-eh",   type: "glimmer", stage: 2, puff: 80, rarity: 2, line: "howlit",  kind: "Young wolf",        home: "The hills round Brownshill, Carlow",
                   moves: [mv("Hill Run", 2, 30, "Races over the Carlow hills."), mv("Silver Ruff", 3, 50, "Shakes out its silver ruff and charges in.")] },
-    faolchu:    { no: "041", name: "Faolchú",     ga: "Faolchú",     say: "FAYL-khoo",     type: "glimmer", stage: 3, puff: 120, rarity: 3, line: "howlit", kind: "Grey wolf",         home: "The hills round Brownshill, Carlow",
+    faolchu:    { no: "041", name: "Faolchú",     ga: "mac tíre",     say: "mok TEER-eh",     type: "glimmer", stage: 3, puff: 120, rarity: 3, line: "howlit", kind: "Grey wolf",         home: "The hills round Brownshill, Carlow",
                   moves: [mv("Pack Call", 3, 40, "Calls the pack close. Gets 10 Puff back.", "heal"), mv("Starlight Chase", 4, 95, "Runs under the stars, its forehead mark shining.")] },
     /* Batch 3 (Mark, 3 Dec 2026; last art 4 Dec): cow and basking shark. Data: Donri › Docs › PUCAS_BATCH3_DATA.md. Irish still to proofread. */
     moobit:     { no: "042", name: "Moobit",        ga: "lao",           say: "lay",                   type: "stone", stage: 1, puff: 50,  rarity: 1, line: "moobit", kind: "Calf",                home: "The Cooley Mountains, Louth",
                   moves: [mv("Little Moo", 1, 10, "A small, surprised moo."), mv("Clover Munch", 2, 30, "Munches sweet clover. Gets 10 Puff back.", "heal")] },
     heatherhorn:{ no: "043", name: "Heatherhorn",   ga: "tarbh",         say: "TAR-uv",                type: "stone", stage: 2, puff: 80,  rarity: 2, line: "moobit", kind: "Young bull",          home: "The Cooley Mountains, Louth",
                   moves: [mv("Horn Nudge", 2, 30, "A push with its little new horns."), mv("Hill Charge", 3, 50, "Trots up the hill, then down with a thump.")] },
-    donncuailnge:{ no: "044", name: "Donn Cuailnge", ga: "Donn Cuailnge", say: "DUN COOL-in-yeh",       type: "stone", stage: 3, puff: 120, rarity: 4, line: "moobit", kind: "The Brown Bull of Cooley", home: "The Cooley Mountains, Louth",
+    donncuailnge:{ no: "044", name: "Donn Cuailnge", ga: "tarbh", say: "TAR-uv",       type: "stone", stage: 3, puff: 120, rarity: 4, line: "moobit", kind: "The Brown Bull of Cooley", home: "The Cooley Mountains, Louth",
                   moves: [mv("Mighty Bellow", 3, 40, "A bellow that shakes the Cooley hills. The other Púca's next move does 10 less.", "mist"), mv("Brown Bull Rush", 4, 95, "The great bull of the Táin thunders in.")] },
     basky:      { no: "045", name: "Basky",         ga: "liamhán gréine", say: "LEE-uh-vawn GRAY-nyeh", type: "wave",  stage: 1, puff: 50,  rarity: 1, line: "basky",  kind: "Basking shark pup",   home: "Keem Bay, Achill, Mayo",
                   moves: [mv("Bubble Gulp", 1, 10, "A gulp that blows a bubble."), mv("Wide Scoop", 2, 30, "Opens its round mouth and scoops. Pick up a card.", "draw")] },
     wideyawn:   { no: "046", name: "Wideyawn",      ga: "liamhán gréine", say: "LEE-uh-vawn GRAY-nyeh", type: "wave",  stage: 2, puff: 80,  rarity: 2, line: "basky",  kind: "Young basking shark", home: "Keem Bay, Achill, Mayo",
                   moves: [mv("Fin Glide", 2, 30, "Glides past with its fin up like a sail."), mv("Big Gulp", 3, 50, "A great big gulp of sea.")] },
-    liamhan:    { no: "047", name: "Liamhán",       ga: "Liamhán",       say: "LEE-uh-vawn",           type: "wave",  stage: 3, puff: 120, rarity: 3, line: "basky",  kind: "Basking shark",       home: "Keem Bay, Achill, Mayo",
+    liamhan:    { no: "047", name: "Liamhán",       ga: "liamhán gréine",       say: "LEE-uh-vawn GRAY-nyeh",           type: "wave",  stage: 3, puff: 120, rarity: 3, line: "basky",  kind: "Basking shark",       home: "Keem Bay, Achill, Mayo",
                   moves: [mv("Sun Bask", 3, 40, "Basks in the sun, calm and steady. Takes 10 less next turn.", "guard"), mv("Giant Sweep", 4, 95, "Its great tail sweeps a wave in.")] },
     mactire:    { no: "022", name: "Mac Tíre",   ga: "mac tíre",    say: "mok TEER-eh",   type: "glimmer", stage: 4, puff: 140, rarity: 5, line: "howlit", kind: "Grey wolf (Mythic)", home: "Brownshill, Carlow", mythic: 1,
                   moves: [mv("Moon Howl", 3, 45, "The other Púca's next move does 10 less.", "mist"), mv("Silver Run", 4, 95, "Runs like moonlight on the hills.")] },
@@ -176,7 +176,7 @@
     faolchu: st("041", "The top of the hill at Brownshill", "Moonlit nights on the hills", "Its star mark glows brighter when the moon is full", "Wolves lived in Ireland for thousands of years. The last one is said to have lived in Carlow, about 240 years ago."),
     moobit: st("042", "The green slopes of the Cooley Mountains", "Clover and buttercups", "Its knobbly knees wobble when it runs", "A calf can stand up and walk within an hour of being born."),
     heatherhorn: st("043", "The heather on the Cooley hills", "Rolling in purple heather", "Always has a sprig of heather stuck on a horn", "Cows chew their food twice: they bring it back up and chew it again. This is called chewing the cud."),
-    donncuailnge: st("044", "The top of the Cooley Mountains", "Sunny days and wide green valleys", "Lets the little calves slide down its back", "In ancient Ireland, cattle were treasure. People counted how rich someone was by their cows.", "In the Táin, the oldest story of Ireland, everyone wanted the Brown Bull of Cooley. It was so big that fifty children could play on its back."),
+    donncuailnge: st("044", "The top of the Cooley Mountains", "Sunny days and wide green valleys", "Lets the little calves slide down its back", "In ancient Ireland, cattle were treasure. People counted how rich someone was by their cows.", "In the Táin, one of the oldest stories in Ireland, everyone wanted the Brown Bull of Cooley. It was so big that fifty children could play on its back."),
     basky: st("045", "The clear green water of Keem Bay, Achill", "Warm sunny water", "Yawns whenever it is happy", "The basking shark is the second-biggest fish in the world, after the whale shark."),
     wideyawn: st("046", "Just under the waves of Keem Bay", "Floating near the top in the sun", "Its yawn is wider than it is", "It swims with its huge mouth open to catch tiny plankton. It is gentle and harmless."),
     liamhan: st("047", "The open sea off Achill", "Summer sunshine on the water", "Little fish ride along beside it like friends", "Its Irish name, liamhán gréine, means 'shark of the sun', because it basks near the top of the sea on sunny days."),
@@ -782,7 +782,7 @@
     if (h.bench) { var bi = damagedBench(s); var bm = s.mons[bi]; var bg = Math.min(h.bench, bm.max - bm.puff); bm.puff += bg; ev.heal = bg; ev.who = bm.id; }
     if (k === "tune") { var ob = benchAlive(o), tw = front(o).id; o.front = ob[0]; o.guard = 0; ev.swapTo = o.mons[ob[0]].id; if (o.bubble) popBubble(m, 1 - m.turn, "swap", tw); }
     if (k === "hound") { s.shield = true; }
-    if (h.bubble) { s.bubble = h.bubble; ev.bubble = h.bubble; }
+    if (h.bubble) { s.bubble = h.bubble; ev.bubble = h.bubble; ev.on = front(s).id; }
     if (k === "gigi") {
       var rest = -1; s.mons.forEach(function (x, j) { if (x.out && rest < 0) rest = j; });
       if (rest >= 0) { s.mons[rest].out = false; s.mons[rest].puff = 40; ev.back = s.mons[rest].id; }

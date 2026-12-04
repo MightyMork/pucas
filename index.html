@@ -217,6 +217,11 @@ h1{font-size:30px}h2{font-size:22px}
 .ghost{position:fixed;z-index:90;pointer-events:none;transform:rotate(-4deg) scale(1.08);filter:drop-shadow(0 10px 12px #000c)}
 
 /* setup */
+/* set-up (brief H): headings with a dark outline and soft shadow, so they read on any place; Play always in view */
+#app.setup h1,#app.setup h2{color:#fffaf0;text-shadow:-2px -2px 0 #1b1410,2px -2px 0 #1b1410,-2px 2px 0 #1b1410,2px 2px 0 #1b1410,0 -2px 0 #1b1410,0 2px 0 #1b1410,-2px 0 0 #1b1410,2px 0 0 #1b1410,0 4px 12px #000b}
+#app.setup{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.playbar{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:18px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#0009 40%)}
+.playbar .btn{display:block;width:100%;max-width:560px;margin:0 auto}
 .slots{display:flex;gap:10px;justify-content:center;align-items:flex-end}
 .slotbox{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:var(--soft)}
 .slotbox .tcw{zoom:.42}
@@ -442,6 +447,7 @@ h1{font-size:30px}h2{font-size:22px}
 .vsb.strong{background:#5fd29a;color:#05210f}.vsb.weak{background:#ffb27a;color:#3a1500}
 .fxr{position:absolute;right:4px;top:27px;display:flex;flex-direction:column;gap:2px;z-index:3;align-items:flex-end}
 .fxr .fxc{font-size:11px;padding:0 5px}
+.fxc .bubb{font-weight:inherit;color:#c8eef4;text-shadow:0 0 4px #7ac8d8}.fxc:has(.bubb){background:#0c3a4acc;box-shadow:0 0 0 1px #7ac8d8,0 0 8px #7ac8d880}
 .pbar{position:absolute;left:0;right:0;bottom:0;height:13px;background:#0a0a1cdd;border-top:2px solid var(--tdark);z-index:3}
 .pbar i{position:absolute;left:0;top:0;bottom:0;background:#5fd29a;transition:width .7s cubic-bezier(.3,.7,.2,1)}
 .pbar i.mid{background:#f2c14e}.pbar i.low{background:#ef7a3a}
@@ -465,6 +471,13 @@ h1{font-size:30px}h2{font-size:22px}
 @keyframes actglow{50%{box-shadow:0 0 0 3px #fff4d6,0 0 32px 9px #e3b23cdd}}
 .side2:not(.act) .pcw .tcw{filter:brightness(.86)}
 .side2.foe .tc.live{min-height:0}
+/* the front card always fits its space (brief H): the move line shrinks, then clamps to 2 lines, then 1, then hides;
+   then the picture gets shorter, then the whole card a little smaller. Names, Puff and damage always show in full. */
+.tc.live .mv .mt span.md{display:block}
+.tc.live.lc2 .mv .mt span.md{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.tc.live.lc1 .mv .mt span.md{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
+.tc.live.lc0 .mv .mt span.md{display:none}
+
 .side2.foe .tc.live .mv{min-height:40px}
 .side2.foe .tc.live .mv .mt span{display:none}
 .side2.foe .tc.live .mv b{font-size:17px}
@@ -508,7 +521,7 @@ h1{font-size:30px}h2{font-size:22px}
 .tc.live .pf i{display:block;font-size:9px}
 .wcard .wn{font-size:16px;bottom:13px}
 .sk{border-color:#fff4}
-.side2.me .arena{--mw:98px;height:292px}
+.side2.me .arena{--mw:98px;height:316px} /* brief H: a little more room, so the front card keeps its move lines */
 .side2.foe .arena{--mw:60px;height:176px}
 .side2.me .tc.live .mv{min-height:54px}
 .side2.foe .tc.live .mv{min-height:44px}
@@ -578,12 +591,6 @@ h1{font-size:30px}h2{font-size:22px}
 .fan3{position:relative;width:56px;height:56px}
 .fan3 .tcw{zoom:.15;position:absolute;top:0}
 .fan3 .tcw:nth-child(1){left:0;transform:rotate(-12deg)}.fan3 .tcw:nth-child(2){left:60px;transform:rotate(0)}.fan3 .tcw:nth-child(3){left:120px;transform:rotate(12deg)}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.tile{background:#2c2852;border:3px solid #3b3766;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:10px 6px;aspect-ratio:1/1;position:relative;overflow:hidden}
-.tile .pic{flex:1;display:flex;align-items:center;justify-content:center;width:100%}
-.tile .pic img{max-height:100px}
-.tile b{font-size:19px;color:var(--cream)}
-.tile .fan3{transform:scale(1.9);transform-origin:50% 50%}
 .opt{display:flex;gap:8px;flex-wrap:wrap}
 .opt button{border:2px solid #3b3766;background:#2c2852;padding:8px 12px;min-height:44px;font-size:16px}
 .opt button.on{border-color:var(--gold);background:#3a3260}
@@ -783,12 +790,14 @@ const STAGES = {
   kerry:     { name: "Ciarraí", en: "Kerry", place: "Dingle harbour, open to the sea", img: "img/home-splishy.jpg" },
   laois:     { name: "Laois", en: "Laois", place: "The Slieve Bloom woods", img: "img/home-scampit.jpg" },
   /* New places come with their batches (Mark, 3 Dec 2026): Dublin with Batch 2. */
-  dublin:    { name: "Baile Átha Cliath", en: "Dublin", place: "The holly woods on Howth Head", img: "img/home-cheepit.jpg" }
+  dublin:    { name: "Baile Átha Cliath", en: "Dublin", place: "The holly woods on Howth Head", img: "img/home-cheepit.jpg" },
+  /* Louth with Batch 3 (brief G, 4 Dec 2026). The basking sharks live at Achill, which is Mayo: already a place. */
+  louth:     { name: "Lú", en: "Louth", place: "The Cooley Mountains, where the Brown Bull roamed", img: "img/home-moobit.jpg" }
 };
 /* The places strip (Mark, 3 Dec 2026): every place stays playable. Home shows up to 10 pinned postcards per kid,
    then "More places". A new place unlocks when the kid gets that family's baby. */
 const PIN_MAX = 10;
-const PLACE_NEED = { dublin: { baby: "cheepit", say: "Get a robin baby" } };
+const PLACE_NEED = { dublin: { baby: "cheepit", say: "Get a robin baby" }, louth: { baby: "moobit", say: "Get a cow baby" } };
 function placeOpen(key) { const n = PLACE_NEED[key]; return !n || ownedIds(deck()).includes(n.baby); }
 function placeOrder() { const k = Object.keys(STAGES); return ["donegal", "roscommon"].concat(k.filter(x => x !== "donegal" && x !== "roscommon")); }
 function pins() {
@@ -826,7 +835,7 @@ function pinToggle(key) {
   else { if (p.length >= PIN_MAX) { toast("Places", `${PIN_MAX} pinned is the most. Unpin one first.`); return; } p.push(key); }
   save(); SFX.tap();
 }
-const HOME_STAGE = { dabbit: "donegal", sparkit: "roscommon", mossnub: "leitrim", hopsy: "kildare", cairnie: "monaghan", bogbop: "offaly", puffle: "antrim", mactire: "carlow", mor: "offaly", cubbit: "clare", splishy: "kerry", scampit: "laois", cheepit: "dublin", tiptail: "kerry", howlit: "carlow" };
+const HOME_STAGE = { dabbit: "donegal", sparkit: "roscommon", mossnub: "leitrim", hopsy: "kildare", cairnie: "monaghan", bogbop: "offaly", puffle: "antrim", mactire: "carlow", mor: "offaly", cubbit: "clare", splishy: "kerry", scampit: "laois", cheepit: "dublin", tiptail: "kerry", howlit: "carlow", moobit: "louth", basky: "mayo" };
 
 /* ---------- avatars: faces you meet ---------- */
 const PEOPLE = [
@@ -838,7 +847,7 @@ const PEOPLE = [
 
 /* ---------- pretend family file ---------- */
 let S = { device: "family", clock: "real", kids: {}, cards: {}, requests: [], inbox: [], activity: [], matches: [], play: {}, written: [], opts: (() => { try { return JSON.parse(localStorage.getItem(KEY)) || { layout: "C", icons: 1 }; } catch (e) { return { layout: "C", icons: 1 }; } })() };
-function opts() { S.opts = S.opts || { layout: "C", icons: 1 }; return S.opts; }
+function opts() { S.opts = S.opts || { layout: "C", icons: 1 }; S.opts.icons = 1; return S.opts; } /* old saves that picked look 2 or 3 move to 1 (brief H) */
 const lastDeck = {}, seenXp = {}, lastMode = {};
 /* Build the game's view of the family from the real family file (Donrí). */
 function project() {
@@ -995,7 +1004,8 @@ const PLACE_TUNE = {
   clare:     { root: 349.23, mode: "ionian",     feel: "hornpipe", step: .21, wave: "square",   seed: 27 },
   kerry:     { root: 293.66, mode: "ionian",     feel: "jig",      step: .18, wave: "triangle", seed: 101 },
   laois:     { root: 392.00, mode: "aeolian",    feel: "reel",     step: .20, wave: "sawtooth", seed: 58 },
-  dublin:    { root: 349.23, mode: "mixolydian", feel: "jig",      step: .19, wave: "triangle", seed: 133 }
+  dublin:    { root: 349.23, mode: "mixolydian", feel: "jig",      step: .19, wave: "triangle", seed: 133 },
+  louth:     { root: 261.63, mode: "dorian",     feel: "reel",     step: .20, wave: "triangle", seed: 144 }
 };
 const MODES = { ionian: [0, 2, 4, 5, 7, 9, 11], dorian: [0, 2, 3, 5, 7, 9, 10], mixolydian: [0, 2, 4, 5, 7, 9, 10], aeolian: [0, 2, 3, 5, 7, 8, 10] };
 const PROGS = { ionian: [0, 4, 5, 3], dorian: [0, 6, 0, 4], mixolydian: [0, 6, 3, 0], aeolian: [0, 5, 6, 4] };
@@ -1112,12 +1122,12 @@ function gemSvg(f, e, h) { return `<svg viewBox="0 0 32 32" aria-hidden="true"><
 const ACORN = '<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M5 9c0-3 3-5 7-5s7 2 7 5z" fill="#8a5a2b"/><path d="M12 2v3" stroke="#5a3a1a" stroke-width="2"/><path d="M6 9h12c0 6-3 11-6 12-3-1-6-6-6-12z" fill="#d48a3c"/><path d="M8 4l-2-2M16 4l2-2" stroke="#E3B23C" stroke-width="2"/></svg>';
 const SIL = '<svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><circle cx="12" cy="9" r="5" fill="#4a4370"/><path d="M3 23c1-6 5-8 9-8s8 2 9 8z" fill="#4a4370"/><text x="12" y="12" text-anchor="middle" font-size="7" fill="#b9afd0" font-family="monospace">?</text></svg>';
 /* Mac Tíre's new sheet (Mark picked it, 4 Dec 2026): the old files stay on disk, unused */
-const ART_V2 = { mactire: 1 };
+const ART_V2 = { mactire: 1, wideyawn: 1 }; /* Wideyawn's v2 re-cut (approved 4 Dec 2026); there is no v1 sheet in the game */
 function img(id, pose) { return "img/" + id + "-" + (pose || "idle") + (ART_V2[id] ? "-v2" : "") + ".png"; }
 /* Stage sizes (signed off 21 Nov 2026): babies 70%, young 85%, grown 100%, Mythics 110% in battles. */
 function stageSize(id) { const c = C[id]; return c.mythic ? 1.1 : [0.7, 0.85, 1][c.stage - 1] || 1; }
 /* Where each home's floor is (0 = top of the picture, 1 = bottom), so a Púca stands on solid ground in battles. */
-const GROUND = { dabbit: .84, sparkit: .79, mossnub: .80, hopsy: .80, cairnie: .82, bogbop: .79, puffle: .77, mactire: .80, mor: .79, cubbit: .81, splishy: .64, scampit: .82, cheepit: .80, tiptail: .80, howlit: .80 };
+const GROUND = { dabbit: .84, sparkit: .79, mossnub: .80, hopsy: .80, cairnie: .82, bogbop: .79, puffle: .77, mactire: .80, mor: .79, cubbit: .81, splishy: .64, scampit: .82, cheepit: .80, tiptail: .80, howlit: .80, moobit: .80 };
 function fitGround() {
   document.querySelectorAll(".tc.live .art[data-ground]").forEach(el => {
     const g = GROUND[el.dataset.ground]; if (!g) return;
@@ -1129,7 +1139,8 @@ function fitGround() {
 }
 addEventListener("resize", () => { if (R === "match") fitGround(); });
 const HOME_OVERRIDE = { mactire: "img/home-mactire.jpg" }; // Mac Tíre keeps its own card background for now (Mark to decide)
-function homeImg(id) { return HOME_OVERRIDE[id] || "img/home-" + C[id].line + ".jpg"; }
+const HOME_LINE = { basky: "img/home-basky-v2.jpg" }; /* Basky's home: the v2 painting (approved 4 Dec 2026) */
+function homeImg(id) { return HOME_OVERRIDE[id] || HOME_LINE[C[id].line] || "img/home-" + C[id].line + ".jpg"; }
 /* Hero art (v16): the Púca painted into its own home. Used on cards and the home screen
    where one exists; battles keep the cut-out sprites for their poses. pos = focus point (from heroes.json). */
 const HERO = {
@@ -1174,7 +1185,14 @@ const HERO = {
   dreoilin: { img: "img/hero-dreoilin.jpg", pos: "52% 55%" },
   howlit: { img: "img/hero-howlit.jpg", pos: "37% 62%" },
   silverhowl: { img: "img/hero-silverhowl.jpg", pos: "47% 62%" },
-  faolchu: { img: "img/hero-faolchu.jpg", pos: "42% 52%" }
+  faolchu: { img: "img/hero-faolchu.jpg", pos: "42% 52%" },
+  /* Batch 3 (heroes-batch3.json). Wideyawn keeps the wide-open-mouth hero (Mark, 4 Dec 2026). */
+  moobit: { img: "img/hero-moobit.jpg", pos: "48% 52%" },
+  heatherhorn: { img: "img/hero-heatherhorn.jpg", pos: "50% 52%" },
+  donncuailnge: { img: "img/hero-donncuailnge.jpg", pos: "45% 52%" },
+  basky: { img: "img/hero-basky.jpg", pos: "50% 52%" },
+  wideyawn: { img: "img/hero-wideyawn.jpg", pos: "50% 52%" },
+  liamhan: { img: "img/hero-liamhan.jpg", pos: "50% 50%" }
 };
 function heroOf(id) { return HERO[id] || null; }
 function cardArt(id, c) { const h = heroOf(id);
@@ -1212,13 +1230,13 @@ function fitCards(root, force) {
 window.fitCards = fitCards;
 { let q = 0; const go = () => { q = 0; fitCards(); };
   new MutationObserver(() => { if (!q) q = requestAnimationFrame(go); }).observe(document.documentElement, { childList: true, subtree: true });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitCards(null, true)); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitCards(null, true); if (R === "match" && M) fitLive(); }); }
 function littleView() { return (R === "match" || R === "result") && M ? M.mode === "little" : !!(kid && S.kids[kid] && S.kids[kid].mode === "little"); }
 function sback(id) {
   const c = C[id], s = ST[id], t = T[c.type], line = P.LINES[c.line].map(x => C[x].name).join(" → ");
   const row = (k, v) => `<div><div class="k">${k}</div><p>${v}</p></div>`;
   return `<div class="tcw"><div class="sb notch" style="--tcol:${t.col};--tdark:${t.dark}"><div class="in"><div class="hd"><b>${c.name}'s story</b><span class="tbadge" style="background:${t.col}">${TICON[c.type]}</span></div>
-  ${row("LIVES", s.lives)}${row("LOVES", s.loves)}${row("FUNNY HABIT", s.habit)}${row("REAL FACT", s.fact)}${row("THE LEGEND", s.legend)}${row("GROWS UP INTO", line)}
+  ${row("LIVES", s.lives)}${row("LOVES", s.loves)}${row("FUNNY HABIT", s.habit)}${row("REAL FACT", s.fact)}${s.legend ? row("THE LEGEND", s.legend) : ""}${row("GROWS UP INTO", line)}
   <div class="ft"><span>STORY ${s.no} · WILD ÉIRE</span><span>© DONRÍ 2026</span></div></div></div></div>`;
 }
 function lcard(k) {
@@ -1257,7 +1275,7 @@ function avatarsFor(k) {
 /* ---------- screens ---------- */
 function render() {
   updateBar();
-  const app = $("#app"); app.className = "";
+  const app = $("#app"); app.className = R === "setup" ? "setup" : "";
   if (S.device !== "family" && Date.now() > unlockedUntil) kid = S.device;
   if (!kid && R !== "nopuca") R = "who";
   const g = R === "nopuca" ? null : gate();
@@ -1270,7 +1288,9 @@ function render() {
   else if (R === "setup") app.innerHTML = setupHTML();
   else if (R === "match") renderMatch();
   else if (R === "result") app.innerHTML = resultHTML();
-  if (R !== "match") window.scrollTo(0, 0);
+  /* every screen opens at the top, a match too (brief H): a match only stays where it is while it redraws itself */
+  if (R !== "match" || render.last !== "match") window.scrollTo(0, 0);
+  render.last = R;
   sndBtnSync();
 }
 function updateBar() {
@@ -1310,7 +1330,6 @@ function homeHTML() {
   const top = `<div class="row" style="margin-bottom:8px"><button data-act="avatars" aria-label="Change my avatar">${avatarHTML(kid)}</button><h1 class="grow" style="margin:0">${kid}</h1><button class="pxb" data-act="howto" aria-label="How to play">${PX.help}</button><button class="pxb" data-act="sndopen" aria-label="Sound and music">${ICON_SND}</button>${S.device === "family" ? `<button class="pxb" data-act="who" aria-label="Switch player">${PX.swap}</button>` : `<button class="pxb" data-act="lock" aria-label="Grown-ups">${PX.lock}</button>`}</div>`;
   const pics = homePics();
   const bt = (act, label, pic, extra) => `<button class="btn alt hb" ${act} style="position:relative">${pic ? `<span class="ico">${pic}</span>` : ""}<span>${label}</span>${extra || ""}</button>`;
-  const tile = (act, label, pic, extra) => `<button class="tile" ${act}><span class="pic">${pic}</span><b>${label}</b>${extra || ""}</button>`;
   const badge = d.ready ? `<span class="badge">${d.ready}</span>` : waiting ? '<span class="badge">⏳</span>' : "";
   const items = k.mode === "little"
     ? [[`data-act="setup" data-m="normal"`, "Big-kid match", pics.big], [`data-act="setup" data-m="quick"`, "Quick match", pics.quick]]
@@ -1318,7 +1337,7 @@ function homeHTML() {
   items.push([`data-act="go" data-r="cards"`, "My cards", pics.cards], [`data-act="go" data-r="packs"`, "Packs", pics.pack, badge]);
   items.push([`data-act="hvh"`, "Play a friend", pics.friend], [`data-act="howto"`, "How to play", pics.help]);
   const main = k.mode === "little" ? `<button class="btn" data-act="play" data-m="little">▶ Play with Rua</button>` : `<button class="btn" data-act="setup" data-m="normal">▶ Match: 3 Púcas each</button>`;
-  const grid = opts().icons === 3 ? `<div class="tiles">${items.map(x => tile(...x)).join("")}</div>` : `<div class="g2" style="margin-top:10px">${items.map(x => bt(...x)).join("")}</div>`;
+  const grid = `<div class="g2" style="margin-top:10px">${items.map(x => bt(...x)).join("")}</div>`; /* the look is settled: real cards and pack (brief H, 4 Dec 2026) */
   return top + `${heroOf(id) ? `<div class="hero" role="img" aria-label="${C[id].name}" style="background-image:url(${heroOf(id).img});background-position:${heroOf(id).pos}">` : `<div class="hero" style="background-image:url(${STAGES[d.stage].img})"><img src="${img(id)}" alt="${C[id].name}">`}<div class="lbl"><div class="px" style="font-size:26px;color:var(--cream)">${C[id].name}</div><div class="sub" style="color:#e8def5">Level ${level(kid)} in Púcas Cara · leads your deck</div></div></div>
   <div class="row wrap" style="margin:10px 0"><span class="chip"><span class="gem"></span> ${k.gems} gems</span><button class="chip tchip" data-act="timer" aria-label="Playtime: ${k.minsLeft} minutes left today. Grown-ups can add time.">⏱ ${k.minsLeft} min left today${k.extra ? ` <small>(+${k.extra})</small>` : ""} <span class="tlk">${PX.lock}</span></button></div>
   ${main}${grid}`;
@@ -1351,13 +1370,11 @@ const PIX = (() => {
   };
 })();
 function homePics() {
-  const o = opts().icons, b = board(), id = myId(), baby = K().puca;
+  const b = board(), id = myId(), baby = K().puca;
   const two = [kid, ...KIDS.filter(k => k !== kid)].filter(Boolean).slice(0, 2); // at most 2 avatars, so the button text stays clear
   const friend = `<span style="display:flex;gap:2px">${two.map(k => avatarHTML(k, false, 30)).join("")}</span>`;
-  if (o === 2) return { cards: PIX.cards, pack: PIX.pack, quick: PIX.quick, little: PIX.little, big: PIX.big, friend: PX.friend, help: PX.help };
   const fan = `<span class="fan3">${b.slice(0, 3).map(x => tcard(x)).join("")}</span>`;
   const pk = `<span class="pack mini">${packArt(true)}</span>`;
-  if (o === 3) return { cards: fan, pack: pk, quick: `<img src="${img(id, "attack")}" alt="">`, little: `<img src="${img(baby, "happy")}" alt="">`, friend: `<span style="display:flex;gap:4px">${two.map(k => avatarHTML(k, false, 60)).join("")}</span>`, help: `<img src="${img(id, "happy")}" alt=""><span style="position:absolute;top:8px;right:12px;width:40px">${PX.help}</span>`, big: `<span style="display:flex"><img src="${img(b[0])}" alt="" style="height:70px"><img src="${img(b[1] || b[0])}" alt="" style="height:70px"><img src="${img(b[2] || b[0])}" alt="" style="height:70px"></span>` };
   return { cards: fan, pack: pk, quick: `<img src="${img(id)}" alt="" style="height:52px">`, little: `<img src="${img(baby, "happy")}" alt="" style="height:52px">`, big: `<img src="${img(b[0])}" alt="" style="height:52px">`, friend, help: PX.help };
 }
 let CF = { type: "all", rar: 0, stage: 0, sort: "no", open: false };
@@ -1441,7 +1458,7 @@ function setupHTML() {
   <div class="slots">${slots}</div>
   <button class="btn alt small" data-act="shuffleteam" style="margin-top:10px">🔀 Shuffle</button>
   <p class="sub" style="margin-top:8px">🌱 Every match starts with babies, so it's fair. Puff out 3 of the other team to win.${quick ? "" : setupMode === "little" ? " When one of your Púcas needs a rest, a new baby from your cards comes to help." : " Baby cards in your hand join your team (up to 5). Young and grown cards help them grow after 2 moves."}${myth.length ? `<br>✨ If you're down to your last Púca, ${myth.map(x => C[x].name).join(" or ")} might come to help.` : ""}</p>
-  <button class="btn" data-act="play" data-m="${setupMode}" style="margin-top:14px">▶ Start the match</button>`;
+  <div class="playbar"><button class="btn" data-act="play" data-m="${setupMode}">▶ Start the match</button></div>`;
 }
 function placesSheet() {
   const d = deck(), p = pins(), byEn = {}; Object.keys(STAGES).forEach(k => byEn[STAGES[k].en] = k);
@@ -1496,7 +1513,7 @@ async function startMatch(mode) {
   const rx = others3(rt, allBabies, kp.extra.length), rr = others3(rt, allBabies, kp.reserve.length);
   const kidGrow = kp.extra.concat(kp.grow), ruaGrow = rx.concat(P.ruaGrowFor(rt.concat(rx), kp.grow.length));
   const kidMythic = myMythic(d), ruaMythic = kidMythic ? P.MYTHICS[Math.floor(rng() * P.MYTHICS.length)] : null;
-  const ruaHelp = Object.assign({}, P.starterDeck(P.ALL_LINES[Math.floor(rng() * 3)]).help, Object.keys(d.help).some(x => H[x] && H[x].legend && d.help[x]) ? { setanta: 1 } : {});
+  const ruaHelp = Object.assign({}, P.starterDeck(P.ALL_LINES[Math.floor(rng() * 3)]).help, Object.keys(d.help).some(x => H[x] && H[x].legend && d.help[x]) ? { setanta: 1 } : {}, d.help.bubble ? { bubble: 1 } : {}); /* Rua has a Glencar Bubble once the kid has one (v25) */
   const first = await firstMoment(mode, kt, rt);
   M = P.newMatch({ mode: mode === "little" ? "little" : "normal", kidTeam: kt, ruaTeam: rt, kidHelp: d.help, ruaHelp, kidGrow, ruaGrow, kidReserve: kp.reserve, ruaReserve: rr, koWin: mode === "quick" ? 1 : 3, kidMythic: mode === "quick" ? null : kidMythic, ruaMythic: mode === "quick" ? null : ruaMythic, rng, auto: false, first });
   M.sides[0].manual = true; M.kind = mode; evIdx = first === 1 ? 0 : M.events.length; busy = first === 1; R = "match"; VIEW = 0; matchCfg.mine = [myId(), null];
@@ -1717,7 +1734,7 @@ function needNudge(mi) {
   setMsg(M.mode === "little" ? `Needs ${m.c} emerald${m.c > 1 ? "s" : ""}. You have ${have}.` : `Needs ${m.c} gem${m.c > 1 ? "s" : ""} on ${C[mon.id].name}. It has ${have}.`, true);
   anim($("#sk" + VIEW), [{ translate: "0" }, { translate: "-6px" }, { translate: "6px" }, { translate: "-4px" }, { translate: "0" }], { duration: 380 }); buzz(30);
 }
-const fxChips = s => [s.guard ? "🛡 −10" : "", s.mist ? "🌫 −10" : "", s.power ? "💎 +10" : ""].filter(Boolean).map(x => `<span class="fxc">${x}</span>`).join("");
+const fxChips = s => [s.bubble ? `<b class="bubb">🫧 −${s.bubble}</b>` : "", s.guard && !(s.bubble >= s.guard) ? "🛡 −10" : "", s.mist ? "🌫 −10" : "", s.power ? "💎 +10" : ""].filter(Boolean).map(x => `<span class="fxc">${x}</span>`).join("");
 /* Team dots are lives: puff out this many of a team's Púcas to win (3, or 1 in a quick match). */
 const teamDots = s => { const n = (M && M.koWin) || 3, k = s.kos || 0; return `<span class="dots" role="img" aria-label="${n - k} of ${n} still to go">${Array.from({ length: n }, (_, i) => `<i class="${i < k ? "off" : ""}"></i>`).join("")}</span>`; };
 function socketsHTML(side, mon) {
@@ -1734,7 +1751,7 @@ function liveCard(side) {
   const foeMon = P.front(M.sides[1 - side]), have = little ? s.gems : mon.gems, mine = me && humanTurn();
   const mvs = P.movesOf(M, mon.id).map((m, i) => {
     const ok = have >= m.c, r = P.dmgFor(M, side, i);
-    const inner = `<span class="c">${Array.from({ length: m.c }, (_, k) => `<i class="${k < have ? "f" : ""}"></i>`).join("")}</span><span class="mt"><b>${m.n}</b><span>${m.d}</span></span><span class="p" data-dmg="${side}-${mon.id}-${i}">${r.dmg}${r.strong ? '<small class="bz up">💪 +10</small>' : ""}${r.gemPower ? '<small class="bz up">💎 +10</small>' : ""}${r.plusPower ? `<small class="bz up">🍀 +${r.plusPower}</small>` : ""}${r.minus ? `<small class="bz dn">🛡️ −${r.minus}</small>` : ""}</span>`;
+    const inner = `<span class="c">${Array.from({ length: m.c }, (_, k) => `<i class="${k < have ? "f" : ""}"></i>`).join("")}</span><span class="mt"><b>${m.n}</b><span class="md">${m.d}</span></span><span class="p" data-dmg="${side}-${mon.id}-${i}">${r.dmg}${r.strong ? '<small class="bz up">💪 +10</small>' : ""}${r.gemPower ? '<small class="bz up">💎 +10</small>' : ""}${r.plusPower ? `<small class="bz up">🍀 +${r.plusPower}</small>` : ""}${r.minus ? `<small class="bz dn">🛡️ −${r.minus}</small>` : ""}</span>`;
     return me ? `<button class="mv live ${ok ? "ok" : "no"}${mine && ok ? " go" : ""}" data-act="move" data-i="${i}" data-mi="${i}" aria-label="${m.n}, ${m.c} gems, ${r.dmg} damage${ok ? "" : ", needs more gems"}">${inner}</button>` : `<div class="mv ${ok ? "ok" : "no"}" data-mi="${i}">${inner}</div>`;
   }).join("");
   const v = me ? vsOf(mon.id, foeMon.id) : "even";
@@ -1748,6 +1765,27 @@ function liveCard(side) {
     <div class="mvs">${mvs}</div>
     <div class="ft"><span>${c.no}/150 · WILD ÉIRE</span><span>${c.kind}</span></div></div></div></span></div>`;
 }
+/* brief H: fit each front card into its own space (the arena), whatever the phone's text size. Measured, not guessed. */
+/* in order: shrink the move line a little, clamp it to 2 lines, make the whole card a little smaller, then 1 line,
+   then smaller again, and only then hide the move line (hold a move to read it). The picture is never cut. */
+const LIVE_STEPS = [["", .92, 1], ["", .85, 1], ["lc2", .85, 1], ["lc2", .85, .96], ["lc2", .85, .92], ["lc2", .85, .88], ["lc1", .85, .88], ["lc1", .85, .84], ["lc1", .85, .8], ["lc0", 1, .8]];
+function liveFits(pcw) { const a = pcw.closest(".arena"); if (!a) return true; const r = pcw.getBoundingClientRect(), q = a.getBoundingClientRect(); return r.height <= q.height + 1; }
+function fitLive(root) {
+  (root || document).querySelectorAll(".arena > .pcw").forEach(pcw => {
+    const tc = pcw.querySelector(".tc.live"); if (!tc || !pcw.getBoundingClientRect().height) return;
+    const mds = [...tc.querySelectorAll(".mv .md")]; if (!pcw.dataset.z0) pcw.dataset.z0 = parseFloat(getComputedStyle(pcw).getPropertyValue("--z")) || 1;
+    const z0 = +pcw.dataset.z0, set = (cl, dz, cz) => { tc.classList.remove("lc2", "lc1", "lc0"); if (cl) tc.classList.add(cl); mds.forEach(e => e.style.zoom = dz === 1 ? "" : dz); pcw.style.setProperty("--z", +(z0 * cz).toFixed(3), "important"); };
+    set("", 1, 1); let k = 0;
+    for (; k < LIVE_STEPS.length && !liveFits(pcw); k++) set(...LIVE_STEPS[k]);
+    for (let f = .8; f > .5 && !liveFits(pcw); ) { f = +(f - .03).toFixed(2); set("lc0", 1, f); k++; }
+    /* a long one-word move name ("Moonbeam") at big text: that name alone gets a little smaller, never cut */
+    const wide = b => { const box = b.parentElement.getBoundingClientRect(); return b.scrollWidth > b.clientWidth + 1 || b.getBoundingClientRect().right > box.right + 1; };
+    tc.querySelectorAll(".mv b, .nm").forEach(b => { b.style.zoom = ""; for (let z = 1; z > .6 && wide(b); ) { z = +(z - .05).toFixed(2); b.style.zoom = z; } });
+    tc.dataset.fitstep = k;
+  });
+}
+window.fitLive = fitLive;
+addEventListener("resize", () => { if (R === "match" && M) fitLive(); });
 function waitCard(side, o, j) {
   const me = side === VIEW, x = o.x, c = C[x.id], t = T[c.type], pct = x.puff / x.max, rf = P.front(M.sides[1 - side]);
   const sk = M.mode === "normal" && !x.out ? `<span class="wsk">${x.gemTypes.map(g => `<i style="background:${GEMCOL[g]}"></i>`).join("")}</span>` : "";
@@ -1795,7 +1833,7 @@ function renderMatch() {
     ${M.auto ? "" : `<p class="sub" style="font-size:13px;text-align:center;margin:6px 0 0">Drag a card to where it goes. Gold lights show you where. 💪 means strong against Rua's Púca, 😟 means careful.</p>`}`;
   } else h += `<div style="text-align:center;margin-top:8px"><button class="btn alt small" style="width:auto;margin:0 auto" data-act="pass" ${myTurn ? "" : "disabled"}>${PX.save} Wait a turn</button></div>`;
   app.innerHTML = h;
-  fitGround();
+  fitGround(); fitLive();
   popDamage();
 }
 /* When a card changes what a move will do, the number pops and shows the change, so kids see it worked. */
@@ -1919,9 +1957,11 @@ async function showEvent(e) {
     }
     bigNum(1 - e.side, e.dmg ? "−" + e.dmg : "0", e.strong ? "strong" : "");
     paintPuff(1 - e.side, M.sides[1 - e.side].mons.find(x => x.id === e.target));
+    if (e.bubblePop) { if (window.pucasBubblePop) pucasBubblePop(1 - e.side, e.target); const fr = document.querySelector(`#${1 - e.side === VIEW ? "kA" : "rA"} .bubb`); if (fr) fr.closest(".fxc").remove(); SFX.tap(); }
     if (e.heal) { bigNum(e.side, "+" + e.heal, "heal"); paintPuff(e.side, M.sides[e.side].mons.find(x => x.id === e.who)); }
     let t = `${C[e.who].name} used ${e.move}!`;
     if (e.shield) t = "Culann's Hound blocked it!";
+    else if (e.bubblePop) t += e.bubble ? " The bubble took 20 and popped!" : " The bubble popped!";
     else if (!little && e.strong) t += " Strong!";
     setMsg(t, true);
     await wait(little ? 1300 : 1100);
@@ -1965,6 +2005,9 @@ async function showEvent(e) {
       await wait(1900);
     } else await wait(900);
   } else if (e.t === "out") { renderMatch(); enterCard(e.side); setMsg(`${nameOf(e.side, e.who)} comes out front!`, true); SFX.card(); await wait(1300); }
+  else if (e.t === "bubblepop") { /* the Glencar Bubble pops by itself: at the start of its owner's turn, or when that Púca is swapped out */
+    if (window.pucasBubblePop && e.why === "time") pucasBubblePop(e.side, e.who); renderMatch(); SFX.tap();
+    setMsg(e.why === "time" ? `Pop! ${nameOf(e.side, e.who)}'s bubble floats away.` : `Pop! The bubble stays behind when ${nameOf(e.side, e.who)} goes back.`, true); await wait(900); }
   else if (e.t === "swap") { renderMatch(); enterCard(e.side); setMsg(`${nameOf(e.side, e.who)} comes out front!`, true); SFX.card(); await wait(1300); }
   else if (e.t === "help") {
     const h = H[e.card];
@@ -1981,6 +2024,7 @@ async function showEvent(e) {
     else if (e.gemMinus) t += ` ${e.target ? C[e.target].name : "The other Púca"} giggles and loses ${e.gemMinus} gem!`;
     else if (e.card === "hound") t += " It blocks the next move.";
     else if (e.card === "den") t += " Swapping is free.";
+    else if (e.bubble) t += ` The next move against it does ${e.bubble} less.`;
     else if (e.drew) t += ` +${e.drew} card${e.drew > 1 ? "s" : ""}.`;
     renderMatch(); if (!h.legend && window.pucasHelp) pucasHelp(e); if (e.heal) floatAt(e.side, "+" + e.heal, true); if (e.hit) { floatAt(1 - e.side, "−" + e.hit); SFX.hit(); }
     e.gem ? SFX.gem() : SFX.card(); setMsg(t, true); await wait(1400);
@@ -2335,6 +2379,15 @@ function hintsFor(kind, i) {
 }
 function showHints(list) { clearHints(); list.forEach(x => document.querySelectorAll(x.sel).forEach(el => { el.classList.add("target"); el.dataset.tip = x.tip; })); }
 function clearHints() { document.querySelectorAll(".target").forEach(el => el.classList.remove("target")); }
+/* brief H: hold a move on the front card to see (and hear) its whole line, when the card had to shorten it */
+let mvHold = null;
+document.addEventListener("pointerdown", e => {
+  const mv = e.target.closest(".arena .pcw .mv[data-mi]"); if (!mv || R !== "match" || !M) return;
+  const pcw = mv.closest(".pcw"), side = +pcw.dataset.side, id = P.front(M.sides[side]).id, m = P.movesOf(M, id)[+mv.dataset.mi];
+  clearTimeout(mvHold); mvHold = setTimeout(() => { mvHold = null; suppressClick = true; setTimeout(() => suppressClick = false, 400); setMsg(`${m.n}: ${m.d}`, true); anim(mv, [{ filter: "brightness(1.5)" }, { filter: "none" }], { duration: 300 }); }, 480);
+});
+["pointerup", "pointercancel", "pointerleave"].forEach(t => document.addEventListener(t, () => { clearTimeout(mvHold); mvHold = null; }));
+document.addEventListener("pointermove", e => { if (mvHold && e.movementX * e.movementX + e.movementY * e.movementY > 64) { clearTimeout(mvHold); mvHold = null; } });
 document.addEventListener("pointerdown", e => {
   const el = e.target.closest("[data-drag]");
   if (!el || R !== "match" || busy || !M || M.turn !== VIEW || $(".hold")) return;
@@ -2447,10 +2500,7 @@ function packFlip(el) {
 
 /* ---------- options to compare ---------- */
 function looksSheet() {
-  const o = opts(), b = (k, v, l) => `<button class="${o[k] === v ? "on" : ""}" data-act="setopt" data-k="${k}" data-v="${v}">${l}</button>`;
-  sheet(`<h2>Pick a look</h2><p class="sub">Try each one in a match and tell me which you like.</p>
-  <h2 style="font-size:18px">Button pictures</h2><div class="opt">${b("icons", 1, "1 · Real cards and pack")}${b("icons", 2, "2 · Pixel icons")}${b("icons", 3, "3 · Big picture tiles")}</div>
-  <h2 style="font-size:18px;margin-top:14px">Testing</h2><button class="btn alt small" data-act="testcards">Give both kids every card</button><p class="sub">All the Púcas (with Mythics), gem cards, Help cards and Legends, so you can try everything.</p>
+  sheet(`<h2 style="font-size:18px">Testing</h2><button class="btn alt small" data-act="testcards">Give both kids every card</button><p class="sub">All the Púcas (with Mythics), gem cards, Help cards and Legends, so you can try everything.</p>
   <h2 style="font-size:18px;margin-top:14px">Battle effects (testing)</h2><button class="btn alt small" data-act="fxgal">Battle effects gallery</button><p class="sub">Play any move of any Púca on the real board, as you or as Rua, and the Mythic, Legend and Punt moments.</p><p class="sub" style="font-size:12px">Battle effects: pixelfx by patch-gg (MIT). Licence in fx/LICENSE-pixelfx.txt.</p>
   <h2 style="font-size:18px;margin-top:14px">Avatars (testing)</h2><button class="btn alt small" data-act="avcompare">Old and new avatars side by side</button><p class="sub">The new avatars are live. This shows the old ones beside them.</p>
   <h2 style="font-size:18px;margin-top:14px">Help tour (testing)</h2><button class="btn alt small" data-tour="resetoffer">Show the first-time tour offer again</button><p class="sub">Next time ${kid || "a kid"} taps Play, the "First time?" question comes back.</p>
@@ -2508,7 +2558,7 @@ document.addEventListener("click", async e => {
   if (k === "punt") { galBusy = true; await puntFlip(kid || "Donnacha", KIDS.find(x => x !== kid) || "Rían"); busy = true; galBusy = false; }
 });
 /* Avatars redone by one rule (brief F part 2): old beside new, for Mark to pick. Not live until he does. */
-const AV_NEW = Object.assign(Object.fromEntries(["bogbellow", "bogbop", "branchdash", "brocmor", "cairnback", "cairnie", "catcrainn", "cavegrumble", "cheepit", "conchobar", "cruachan", "cubbit", "dabbit", "deilf", "dobharchu", "dreoilin", "emberbrush", "faolchu", "gealach", "gigi", "gustbeak", "hollybreast", "hopsy", "hound", "howlit", "mathuin", "monog", "moonhopper", "mor", "mossnub", "puffle", "scampit", "silverhowl", "sparkit", "spideog", "splashtail", "splishy", "surfspin", "thornback", "tiptail", "toirni", "wallsinger", "whitethorn"].map(x => [x, x + "-v2"])), { mactire: "mactire-v3" });
+const AV_NEW = Object.assign(Object.fromEntries(["bogbellow", "bogbop", "branchdash", "brocmor", "cairnback", "cairnie", "catcrainn", "cavegrumble", "cheepit", "conchobar", "cruachan", "cubbit", "dabbit", "deilf", "dobharchu", "dreoilin", "emberbrush", "faolchu", "gealach", "gigi", "gustbeak", "hollybreast", "hopsy", "hound", "howlit", "mathuin", "monog", "moonhopper", "mor", "mossnub", "puffle", "scampit", "silverhowl", "sparkit", "spideog", "splashtail", "splishy", "surfspin", "thornback", "tiptail", "toirni", "wallsinger", "whitethorn", "moobit", "heatherhorn", "donncuailnge", "basky", "wideyawn", "liamhan"].map(x => [x, x + "-v2"])), { mactire: "mactire-v3" });
 const avf = a => AV_NEW[a] || a; /* the new-rule avatars are live (Mark, 4 Dec 2026) */
 function avCompare() {
   const cell = (id, f, myth) => `<span class="av${myth ? " myth" : ""}" style="background-image:url(img/av/${f}.jpg);width:56px;height:56px"></span>`;
@@ -2666,7 +2716,6 @@ document.addEventListener("click", e => {
     case "hvhpick": HVH.k = el.dataset.k; hvhSheet(); break;
     case "hvhmode": HVH.m = el.dataset.m; hvhSheet(); break;
     case "hvhgo": if (gate()) { R = "home"; render(); break; } startHvh(); break;
-    case "setopt": { const o = opts(); o[el.dataset.k] = el.dataset.k === "icons" ? +el.dataset.v : el.dataset.v; save(); looksSheet(); if (R === "match" && M) renderMatch(); else render(); break; }
     case "testcards": testCards(); toast("Prototype", "Both kids now have every card."); looksSheet(); if (R !== "match") render(); break;
     case "close": closeSheet(); if (R !== "match") render(); break;
     case "dtab": dTab = el.dataset.t; openDonri(); break;
@@ -2790,7 +2839,7 @@ function grownSheet(k) {
   } else body = `<p class="sub">Tap a kid to give more time or change their game.</p>`;
   sheet(`<h2>Grown-ups</h2>${who}${body}
   <p class="sub">Gems, packs, the usual daily playtime and the PIN are set in Donrí. Card pack requests appear in Donrí under Waiting for your OK.</p>
-  <div class="card"><div class="row wrap" style="gap:8px"><button class="btn alt small" data-act="glooks">Looks</button><button class="btn alt small" data-act="gsync">Sync now</button><button class="btn alt small" data-act="gtest">Add test cards</button></div>
+  <div class="card"><div class="row wrap" style="gap:8px"><button class="btn alt small" data-act="glooks">Testing</button><button class="btn alt small" data-act="gsync">Sync now</button><button class="btn alt small" data-act="gtest">Add test cards</button></div>
   <p class="muted" style="margin:8px 0 0">Sync: ${LINK.state}${LINK.error ? " (" + String(LINK.error.message || LINK.error).slice(0, 80) + ")" : ""}. "Add test cards" gives both kids every card, for trying things out.</p></div>
   ${installCard()}
   <a class="btn" href="/donrifamily/" style="display:block;text-align:center;text-decoration:none">Back to Donrí</a>

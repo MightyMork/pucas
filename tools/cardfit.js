@@ -2,6 +2,9 @@
 // and every help and Legend card, must keep all its text inside the card. Each card is held up big
 // (the "My Púcas" view) with the phone's text at 100%, 115% and 130% (Android's font size setting),
 // and the small cards on the My cards page are checked too.
+// Also (brief H, pucas-v25): the front card in a real match, for every Púca, on your side and on Rua's, at 360, 390
+// and 412 px with the same three text sizes: it must fit its space, never cover the turn strip, the team rows or the
+// hand, and its name, Puff and each move's name and damage must show in full.
 // Usage: node tools/cardfit.js            (needs Playwright; serves this folder on a free port)
 //        NOFIT=1 node tools/cardfit.js    (turns the fitting off, to see what it would catch)
 // Exit code 1 and a list of cards if any text runs off.
@@ -19,7 +22,7 @@ const fam = () => ({ app: 'donri', v: 1, cols: { settings: { family: { members: 
   await new Promise(r => server.listen(0, r)); const port = server.address().port;
   const { chromium } = require('playwright'); const browser = await chromium.launch();
   const bad = []; let checked = 0;
-  for (const w of [360, 412, 454]) {
+  for (const w of [360, 390, 412, 454]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, serviceWorkers: 'block' });
     const page = await ctx.newPage(); const errors = []; page.on('pageerror', e => errors.push(String(e)));
     await page.route(/graph\.microsoft\.com|login\.microsoftonline|ntfy\.sh|fonts\.g/, r => r.abort());
@@ -55,6 +58,35 @@ const fam = () => ({ app: 'donri', v: 1, cols: { settings: { family: { members: 
     const grid = await page.evaluate(async () => { R = 'cards'; render(); await new Promise(r => setTimeout(r, 400)); fitCards();
       return [...document.querySelectorAll('.tc > .in, .sb > .in, .hc > .in, .lc > .in')].filter(inn => inn.getBoundingClientRect().height && !cardFits(inn)).map(inn => inn.querySelector('.nm, .hd b') && inn.querySelector('.nm, .hd b').textContent); });
     grid.forEach(n => bad.push({ w, where: 'My cards grid', card: n }));
+    // the front card in a real match (brief H)
+    if (w !== 454) for (const scale of [1, 1.15, 1.3]) {
+      const r = await page.evaluate(scale => {
+        const out = [], ids = Object.keys(C), fill = ['dabbit', 'sparkit', 'mossnub', 'cheepit'];
+        const over = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+        for (const id of ids) {
+          const t = fill.filter(x => x !== id);
+          M = P.newMatch({ mode: 'normal', kidTeam: [id, t[0], t[1]], ruaTeam: [id, t[1], t[2]], kidHelp: { oatcake: 2, honey: 1, wisp: 1 }, ruaHelp: { oatcake: 2 } });
+          M.sides[0].manual = true; M.kind = 'normal'; matchCfg = { mode: 'normal', kt: [id], rt: [id], stage: 'donegal', mine: [null, null] }; R = 'match'; VIEW = 0; busy = false; evIdx = M.events.length;
+          renderMatch();
+          document.querySelectorAll('.arena > .pcw').forEach(pcw => { const els = [...pcw.querySelectorAll('*')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()));
+            const sz = els.map(e => parseFloat(getComputedStyle(e).fontSize)); els.forEach((e, j) => e.style.fontSize = (sz[j] * scale) + 'px'); });
+          fitLive();
+          document.querySelectorAll('.arena > .pcw').forEach(pcw => {
+            const side = pcw.classList.contains('mine') ? 'you' : 'Rua', ar = pcw.closest('.arena').getBoundingClientRect(), r = pcw.getBoundingClientRect(), why = [];
+            if (r.top < ar.top - 1 || r.bottom > ar.bottom + 1) why.push(`card ${Math.round(r.height)}px tall in a ${Math.round(ar.height)}px space`);
+            for (const sel of ['.now', '.hfan', '.shead2']) document.querySelectorAll('#app ' + sel).forEach(o => { if (over(r, o.getBoundingClientRect())) why.push('covers ' + sel); });
+            const inn = pcw.querySelector('.tc.live > .in').getBoundingClientRect();
+            pcw.querySelectorAll('.nm, .pf b, .mv b, .mv .p').forEach(e => { const q = e.getBoundingClientRect(); if (getComputedStyle(e).display === 'none' || !q.height) why.push('hidden: ' + e.className + ' ' + e.textContent.trim().slice(0, 16));
+              else if (q.right > inn.right + 1 || q.left < inn.left - 1 || q.bottom > inn.bottom + 1 || e.scrollWidth > e.clientWidth + 1 && e.clientWidth) why.push('cut: ' + (e.className || e.tagName) + ' ' + e.textContent.trim().slice(0, 16)); });
+            out.push(why.length ? { card: id, side, why } : { ok: 1, step: +pcw.querySelector('.tc.live').dataset.fitstep || 0 });
+          });
+        }
+        M = null; R = 'home'; render(); return out;
+      }, scale);
+      checked += r.filter(x => x.ok).length;
+      r.filter(x => !x.ok).forEach(x => bad.push(Object.assign({ w, scale, where: 'front card in a match' }, x)));
+      if (w === 360) { const sh = r.filter(x => x.ok && x.step); console.log(`match front card, text ${Math.round(scale * 100)}% at 360px: ${sh.length} of ${r.length} had to shorten (most: step ${sh.length ? Math.max(...sh.map(x => x.step)) : 0})`); }
+    }
     if (errors.length) bad.push({ w, errors });
     await ctx.close();
   }

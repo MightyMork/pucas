@@ -106,6 +106,19 @@
                   moves: [mv("Hill Run", 2, 30, "Races over the Carlow hills."), mv("Silver Ruff", 3, 50, "Shakes out its silver ruff and charges in.")] },
     faolchu:    { no: "041", name: "Faolchú",     ga: "Faolchú",     say: "FAYL-khoo",     type: "glimmer", stage: 3, puff: 120, rarity: 3, line: "howlit", kind: "Grey wolf",         home: "The hills round Brownshill, Carlow",
                   moves: [mv("Pack Call", 3, 40, "Calls the pack close. Gets 10 Puff back.", "heal"), mv("Starlight Chase", 4, 95, "Runs under the stars, its forehead mark shining.")] },
+    /* Batch 3 (Mark, 3 Dec 2026; last art 4 Dec): cow and basking shark. Data: Donri › Docs › PUCAS_BATCH3_DATA.md. Irish still to proofread. */
+    moobit:     { no: "042", name: "Moobit",        ga: "lao",           say: "lay",                   type: "stone", stage: 1, puff: 50,  rarity: 1, line: "moobit", kind: "Calf",                home: "The Cooley Mountains, Louth",
+                  moves: [mv("Little Moo", 1, 10, "A small, surprised moo."), mv("Clover Munch", 2, 30, "Munches sweet clover. Gets 10 Puff back.", "heal")] },
+    heatherhorn:{ no: "043", name: "Heatherhorn",   ga: "tarbh",         say: "TAR-uv",                type: "stone", stage: 2, puff: 80,  rarity: 2, line: "moobit", kind: "Young bull",          home: "The Cooley Mountains, Louth",
+                  moves: [mv("Horn Nudge", 2, 30, "A push with its little new horns."), mv("Hill Charge", 3, 50, "Trots up the hill, then down with a thump.")] },
+    donncuailnge:{ no: "044", name: "Donn Cuailnge", ga: "Donn Cuailnge", say: "DUN COOL-in-yeh",       type: "stone", stage: 3, puff: 120, rarity: 4, line: "moobit", kind: "The Brown Bull of Cooley", home: "The Cooley Mountains, Louth",
+                  moves: [mv("Mighty Bellow", 3, 40, "A bellow that shakes the Cooley hills. The other Púca's next move does 10 less.", "mist"), mv("Brown Bull Rush", 4, 95, "The great bull of the Táin thunders in.")] },
+    basky:      { no: "045", name: "Basky",         ga: "liamhán gréine", say: "LEE-uh-vawn GRAY-nyeh", type: "wave",  stage: 1, puff: 50,  rarity: 1, line: "basky",  kind: "Basking shark pup",   home: "Keem Bay, Achill, Mayo",
+                  moves: [mv("Bubble Gulp", 1, 10, "A gulp that blows a bubble."), mv("Wide Scoop", 2, 30, "Opens its round mouth and scoops. Pick up a card.", "draw")] },
+    wideyawn:   { no: "046", name: "Wideyawn",      ga: "liamhán gréine", say: "LEE-uh-vawn GRAY-nyeh", type: "wave",  stage: 2, puff: 80,  rarity: 2, line: "basky",  kind: "Young basking shark", home: "Keem Bay, Achill, Mayo",
+                  moves: [mv("Fin Glide", 2, 30, "Glides past with its fin up like a sail."), mv("Big Gulp", 3, 50, "A great big gulp of sea.")] },
+    liamhan:    { no: "047", name: "Liamhán",       ga: "Liamhán",       say: "LEE-uh-vawn",           type: "wave",  stage: 3, puff: 120, rarity: 3, line: "basky",  kind: "Basking shark",       home: "Keem Bay, Achill, Mayo",
+                  moves: [mv("Sun Bask", 3, 40, "Basks in the sun, calm and steady. Takes 10 less next turn.", "guard"), mv("Giant Sweep", 4, 95, "Its great tail sweeps a wave in.")] },
     mactire:    { no: "022", name: "Mac Tíre",   ga: "mac tíre",    say: "mok TEER-eh",   type: "glimmer", stage: 4, puff: 140, rarity: 5, line: "howlit", kind: "Grey wolf (Mythic)", home: "Brownshill, Carlow", mythic: 1,
                   moves: [mv("Moon Howl", 3, 45, "The other Púca's next move does 10 less.", "mist"), mv("Silver Run", 4, 95, "Runs like moonlight on the hills.")] },
     mor:        { no: "023", name: "Mór",        ga: "an fia mór",  say: "un FEE-uh MORE", type: "bog",    stage: 3, puff: 140, rarity: 5, line: "mor",     kind: "Giant elk (Mythic)", home: "The Bog Heart, Offaly", mythic: 1,
@@ -161,6 +174,12 @@
     howlit: st("039", "A den in the hills round Brownshill, Carlow", "Chasing its own white tail tip", "Trips over its own big paws", "Wolf pups are born deaf and blind, and they stay snug in the den for their first few weeks."),
     silverhowl: st("040", "The hills round Brownshill, Carlow", "Running with the pack at dusk", "Howls along whenever anyone sings", "Wolves howl to call their pack together, and a howl can be heard for miles."),
     faolchu: st("041", "The top of the hill at Brownshill", "Moonlit nights on the hills", "Its star mark glows brighter when the moon is full", "Wolves lived in Ireland for thousands of years. The last one is said to have lived in Carlow, about 240 years ago."),
+    moobit: st("042", "The green slopes of the Cooley Mountains", "Clover and buttercups", "Its knobbly knees wobble when it runs", "A calf can stand up and walk within an hour of being born."),
+    heatherhorn: st("043", "The heather on the Cooley hills", "Rolling in purple heather", "Always has a sprig of heather stuck on a horn", "Cows chew their food twice: they bring it back up and chew it again. This is called chewing the cud."),
+    donncuailnge: st("044", "The top of the Cooley Mountains", "Sunny days and wide green valleys", "Lets the little calves slide down its back", "In ancient Ireland, cattle were treasure. People counted how rich someone was by their cows.", "In the Táin, the oldest story of Ireland, everyone wanted the Brown Bull of Cooley. It was so big that fifty children could play on its back."),
+    basky: st("045", "The clear green water of Keem Bay, Achill", "Warm sunny water", "Yawns whenever it is happy", "The basking shark is the second-biggest fish in the world, after the whale shark."),
+    wideyawn: st("046", "Just under the waves of Keem Bay", "Floating near the top in the sun", "Its yawn is wider than it is", "It swims with its huge mouth open to catch tiny plankton. It is gentle and harmless."),
+    liamhan: st("047", "The open sea off Achill", "Summer sunshine on the water", "Little fish ride along beside it like friends", "Its Irish name, liamhán gréine, means 'shark of the sun', because it basks near the top of the sea on sunny days."),
     whitethorn: st("009", "In the roots of the lone hawthorn tree, in an old fairy fort", "Quiet mornings and the first blossom of May", "Hums so softly the hawthorn flowers sway", "People in Ireland have long left lone hawthorn trees uncut, believing they belong to the fairies.", "Nobody cuts a lone hawthorn, because Whitethorn sleeps in its roots and keeps the doorway open.")
   };
   var LINES = {
@@ -177,10 +196,12 @@
     cheepit: ["cheepit", "hollybreast", "spideog"],
     tiptail: ["tiptail", "wallsinger", "dreoilin"],
     howlit:  ["howlit", "silverhowl", "faolchu", "mactire"], // stage 4: Faolchú grows into Mac Tíre (Mythic)
+    moobit:  ["moobit", "heatherhorn", "donncuailnge"],
+    basky:   ["basky", "wideyawn", "liamhan"],
     mor:     ["mor"]
   };
   var LINE_ORDER = ["dabbit", "sparkit", "mossnub"];
-  var ALL_LINES = ["dabbit", "sparkit", "mossnub", "hopsy", "cairnie", "bogbop", "puffle", "cubbit", "splishy", "scampit", "cheepit", "tiptail", "howlit"];
+  var ALL_LINES = ["dabbit", "sparkit", "mossnub", "hopsy", "cairnie", "bogbop", "puffle", "cubbit", "splishy", "scampit", "cheepit", "tiptail", "howlit", "moobit", "basky"];
   var RARITY = { 1: "◆ Common · Gnáth", 2: "◆◆ Uncommon · Annamh", 3: "◆◆◆ Rare · Fíorannamh", 4: "✦ Legendary · Finscéal", 5: "✸ Mythic · Miotas" };
 
   var HELP = {
@@ -209,6 +230,7 @@
     setanta:  { name: "Setanta", legend: 1, art: "legend-setanta.jpg", d: "Setanta's sliotar flies! 50 Puff off the other Púca out front.", hit: 50 },
     hound:    { name: "Culann's Hound", legend: 1, art: "legend-hound.jpg", d: "The great hound guards your Púca. The next move against it does nothing." },
     conchobar:{ name: "King Conchobar", legend: 1, art: "legend-conchobar.jpg", d: "The king cheers you on: a gem for every one of your Púcas!", gemPlus: 3, gemAll: 1 },
+    bubble:   { name: "Glencar Bubble", img: "toy-bubble.png", d: "A shiny bubble from Glencar waterfall floats round your Púca. The next move against it does 20 less.", bubble: 20 },
     sodabread:{ name: "Gigi's Soda Bread", img: "help-sodabread.png", d: "Gigi's soda bread, warm from the hearth. +20 Puff for every Púca on your team.", healAll: 20 },
     gigi:     { name: "Gigi's Rest Well", legend: 1, art: "legend-gigi.jpg", d: "A Púca that is resting comes back with 40 Puff. If none are resting, your Púca out front gets +40." }
   };
@@ -216,7 +238,7 @@
   /* Where each card goes on the table: on your Púca out front, on the other Púca, or anywhere. */
   var TARGET = { oatcake: "mine", honey: "mine", berries: "mine", emerald: "mine", sapphire: "mine", ruby: "mine", pearl: "mine", quartz: "mine", amber: "mine", opal: "mine", diamond: "mine",
     mist: "theirs", wisp: "any", den: "any", water: "bench", pebble: "mine", tune: "theirs", fish: "mine", apple: "mine", pinecone: "theirs", carrot: "mine", feather: "theirs",
-    setanta: "theirs", hound: "mine", conchobar: "any", gigi: "any", sodabread: "any" };
+    setanta: "theirs", hound: "mine", conchobar: "any", gigi: "any", sodabread: "any", bubble: "mine" };
   var GEM_OF = { wave: "sapphire", hearth: "ruby", moss: "emerald", storm: "pearl", stone: "quartz", bog: "amber", glimmer: "opal", star: "diamond" };
   /* Normal (big-kid) mode uses trading-card gems: one gem card a turn goes ON a Púca
      and stays there. Moves need that many gems on the Púca out front; gems are not used
@@ -261,7 +283,10 @@
     /* Batch 2 (3 Dec 2026). Mac Tíre stays in The Mythics, so kids who own it keep it. */
     { name: "The robins", ids: ["cheepit", "hollybreast", "spideog"], batch: 2 },
     { name: "The wrens", ids: ["tiptail", "wallsinger", "dreoilin"], batch: 2 },
-    { name: "The wolves", ids: ["howlit", "silverhowl", "faolchu"], batch: 2 }
+    { name: "The wolves", ids: ["howlit", "silverhowl", "faolchu"], batch: 2 },
+    /* Batch 3 (3 Dec 2026, into the game 4 Dec) */
+    { name: "The cows", ids: ["moobit", "heatherhorn", "donncuailnge"], batch: 3 },
+    { name: "The basking sharks", ids: ["basky", "wideyawn", "liamhan"], batch: 3 }
   ];
   var TOTAL_PUCAS = 150;
   /* The order packs hand Púcas out: young forms of the other starters first, babies
@@ -271,7 +296,9 @@
     /* Batch 1: babies first, then young, then grown, never three of one family in a row (roster pack order). */
     "cubbit", "splishy", "scampit", "cavegrumble", "surfspin", "branchdash", "mathuin", "deilf", "catcrainn",
     /* Batch 2 (roster pack order) */
-    "cheepit", "howlit", "tiptail", "hollybreast", "silverhowl", "wallsinger", "spideog", "faolchu", "dreoilin"];
+    "cheepit", "howlit", "tiptail", "hollybreast", "silverhowl", "wallsinger", "spideog", "faolchu", "dreoilin",
+    /* Batch 3 (roster pack order) */
+    "moobit", "basky", "heatherhorn", "wideyawn", "donncuailnge", "liamhan"];
   var LEGEND_AT = { 6: "setanta", 9: "gigi", 12: "hound", 15: "conchobar" };
   /* Story Púcas (signed off 1 Dec 2026): never in a pack. A kid gets the card when they
      read its book, like Blue with The Hawthorn Door. Boireann's card art is cut out later. */
@@ -283,8 +310,8 @@
   }
   var HELP_TURN = ["apple", "water", "pebble", "tune", "honey", "berries", "mist", "fish", "pinecone", "oatcake", "wisp", "den"];
   /* Each batch's support cards start turning up in packs once that batch's families are out. */
-  var BATCH_HELP = { 1: ["carrot", "feather"], 2: ["sodabread"] };
-  var HELP_WITH = { cubbit: "carrot", splishy: "feather", cheepit: "sodabread" };
+  var BATCH_HELP = { 1: ["carrot", "feather"], 2: ["sodabread"], 3: ["bubble"] };
+  var HELP_WITH = { cubbit: "carrot", splishy: "feather", cheepit: "sodabread", moobit: "bubble" };
   function helpTurn(families) {
     var out = HELP_TURN.slice();
     FAMILIES.slice(0, families == null ? FAMILIES.length : families).forEach(function (f) {
@@ -399,7 +426,7 @@
   function hasGemCard(s) { return s.hand.some(isGem); }
   function mkSide(team, help, rng, extra, little) {
     return { mons: team.map(function (id) { return mkMon(id, little); }), front: 0, gems: 1, hand: [], legendUsed: false, shield: false, deck: shuffle(helpList(help).concat(extra || []), rng),
-             guard: 0, mist: 0, power: 0, freeSwap: false, helpUsed: false, swapped: false, grew: false, token: null, pouch: [], bonusUsed: false };
+             guard: 0, bubble: 0, mist: 0, power: 0, freeSwap: false, helpUsed: false, swapped: false, grew: false, token: null, pouch: [], bonusUsed: false };
   }
   function front(s) { return s.mons[s.front]; }
   /* New gem costs (Mark, 3 Dec 2026): small and big moves cost 1+2 (baby), 2+3 (young), 3+4 (grown and Mythic).
@@ -455,6 +482,7 @@
   }
   function startTurn(m) {
     var s = m.sides[m.turn], freeGem = false;
+    if (s.bubble) popBubble(m, m.turn, "time");
     if (!tcg(m)) s.gems = Math.min(MAX_GEMS, s.gems + 1);
     s.guard = 0; s.helpUsed = false; s.swapped = false; s.freeSwap = false; s.grew = false; s.attached = false;
     s.got = []; s.gotPouch = []; s.bonusUsed = false;
@@ -522,9 +550,10 @@
     dmg += s.power || 0;
     var fm = front(s), matched = tcg(m) && (fm.gemTypes.indexOf(a.type) >= 0 || (s.token === GEM_OF[a.type] && fm.gems < MON_GEMS && si === m.turn));
     if (matched) dmg += 10;
-    var mist = s.mist, guard = o.guard;
+    /* Glencar Bubble and guard don't stack: the bigger one counts (Mark, 3 Dec 2026). */
+    var mist = s.mist, bub = o.bubble || 0, guard = Math.max(o.guard, bub);
     dmg = Math.max(Math.min(10, mvv.p), dmg - mist - guard); // a move always does at least 10
-    return { dmg: dmg, strong: strong, mist: mist > 0, guard: guard > 0, power: (s.power || 0) > 0, gemPower: matched,
+    return { dmg: dmg, strong: strong, mist: mist > 0, guard: guard > 0, bubble: bub > 0 && bub >= o.guard, power: (s.power || 0) > 0, gemPower: matched,
       base: mvv.p, plusPower: s.power || 0, minus: Math.min(mist + guard, Math.max(0, mvv.p + (strong ? 10 : 0) + (s.power || 0) + (matched ? 10 : 0) - Math.min(10, mvv.p))) };
   }
   /* Gems on the front Púca, counting a token that would go there on its own. */
@@ -541,9 +570,11 @@
     var me = front(s), mvv = movesOf(m, me.id)[mi], target = front(o);
     var r = dmgFor(m, si, mi);
     if (!tcg(m)) s.gems -= mvv.c;
-    s.mist = 0; s.power = 0; o.guard = 0; o.shield = false;
+    var popped = !r.shield && !!o.bubble; /* the bubble takes one hit, then pops (Culann's Hound's shield takes it first) */
+    s.mist = 0; s.power = 0; o.guard = 0; o.shield = false; if (popped) o.bubble = 0;
     target.puff = Math.max(0, target.puff - r.dmg);
     var ev = { t: "move", side: si, who: me.id, target: target.id, move: mvv.n, mi: mi, dmg: r.dmg, strong: r.strong, mist: r.mist, guard: r.guard, power: r.power };
+    if (popped) { ev.bubble = !!r.bubble; ev.bubblePop = true; }
     if (mvv.fx === "guard") { s.guard = 10; ev.guardUp = true; }
     if (mvv.fx === "heal") { var h = Math.min(10, me.max - me.puff); me.puff += h; ev.heal = h; }
     if (mvv.fx === "draw") ev.drew = draw(s, 1);
@@ -614,6 +645,12 @@
     s.mons.forEach(function (x, i) { if (i !== s.front && !x.out) r.push(i); });
     return r;
   }
+  /* The Glencar Bubble pops: after one hit, at the start of its side's next turn, or when that Púca is swapped out. */
+  function popBubble(m, si, why, who) {
+    var s = m.sides[si]; if (!s.bubble) return;
+    s.bubble = 0;
+    m.events.push({ t: "bubblepop", side: si, who: who || front(s).id, why: why });
+  }
   function canSwap(m, to) {
     var s = m.sides[m.turn];
     return m.mode === "normal" && !m.over && !s.swapped && to !== s.front && s.mons[to] && !s.mons[to].out && (s.freeSwap || effGems(s) >= 1);
@@ -623,7 +660,9 @@
     var s = m.sides[m.turn], free = s.freeSwap;
     if (!free) autoPlace(m);
     if (!free) { var fr = front(s); fr.gems -= 1; fr.gemTypes.pop(); }
+    var was = front(s).id;
     s.freeSwap = false; s.front = to; s.swapped = true; s.guard = 0;
+    if (s.bubble) popBubble(m, m.turn, "swap", was);
     var ev = { t: "swap", side: m.turn, who: s.mons[to].id, free: free };
     m.events.push(ev);
     return ev;
@@ -678,6 +717,7 @@
       if (k === "gigi" && !s.mons.some(function (x) { return x.out; }) && f.puff >= f.max) return "Everyone is full of puff!";
       return null;
     }
+    if (h && h.bubble && s.bubble) return "Your Púca is already in a bubble!";
     if (s.helpUsed) return "One Help card a turn.";
     if (!h) return "No card there.";
     if (h.heal && !h.draw && !h.gemPlus && f.puff >= f.max) return "Already full of puff!";
@@ -740,8 +780,9 @@
     }
     if (h.power) { s.power = h.power; ev.power = h.power; }
     if (h.bench) { var bi = damagedBench(s); var bm = s.mons[bi]; var bg = Math.min(h.bench, bm.max - bm.puff); bm.puff += bg; ev.heal = bg; ev.who = bm.id; }
-    if (k === "tune") { var ob = benchAlive(o); o.front = ob[0]; o.guard = 0; ev.swapTo = o.mons[ob[0]].id; }
+    if (k === "tune") { var ob = benchAlive(o), tw = front(o).id; o.front = ob[0]; o.guard = 0; ev.swapTo = o.mons[ob[0]].id; if (o.bubble) popBubble(m, 1 - m.turn, "swap", tw); }
     if (k === "hound") { s.shield = true; }
+    if (h.bubble) { s.bubble = h.bubble; ev.bubble = h.bubble; }
     if (k === "gigi") {
       var rest = -1; s.mons.forEach(function (x, j) { if (x.out && rest < 0) rest = j; });
       if (rest >= 0) { s.mons[rest].out = false; s.mons[rest].puff = 40; ev.back = s.mons[rest].id; }
@@ -838,6 +879,9 @@
         if (k === "carrot" && f.max - f.puff >= 20) return { a: "help", i: i };
         if (k === "feather" && (tcg(m) ? of.gems : o.gems) >= 1) return { a: "help", i: i };
         if (k === "tune" && beats(oc.type, fc.type)) return { a: "help", i: i };
+        /* Glencar Bubble: when the other Púca is strong against Rua's, or could use its big move next turn. */
+        if (h.bubble) { var obig = movesOf(m, of.id)[1].c, ogems = tcg(m) ? of.gems + 1 : o.gems + 1;
+          if (f.puff > 20 && (beats(oc.type, fc.type) || ogems >= obig)) return { a: "help", i: i }; continue; }
         if (k === "wisp" && s.hand.length <= 2) return { a: "help", i: i };
       }
     }

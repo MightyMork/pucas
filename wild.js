@@ -6,7 +6,7 @@
   "use strict";
   const RG = window.__REGIONS__ || {}, KEYS = Object.keys(RG);
   const PART = { donegal: "spray", roscommon: "ember", leitrim: "leaf", kildare: "pollen", monaghan: "pollen", offaly: "firefly", antrim: "spray", carlow: "star",
-    galway: "firefly", mayo: "spray", sligo: "leaf", meath: "pollen", clare: "pollen", kerry: "spray", laois: "leaf", dublin: "leaf" };
+    galway: "firefly", mayo: "spray", sligo: "leaf", meath: "pollen", clare: "pollen", kerry: "spray", laois: "leaf", dublin: "leaf", louth: "pollen" };
   const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   try { ["sky", "land", "ground", "acc", "ink", "acct", "acctx"].forEach(n => CSS.registerProperty({ name: "--rg-" + n, syntax: "<color>", inherits: true, initialValue: "#000" })); } catch (e) {}
   const lum = h => { const n = parseInt(h.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255].map(v => { v /= 255; return v < .04 ? v / 12.9 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };

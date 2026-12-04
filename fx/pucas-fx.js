@@ -121,7 +121,10 @@
     cheepit: { mouth: [.85, .4], paws: [.4, .6] }, hollybreast: { mouth: [.9, .35], paws: [.5, .55] }, spideog: { mouth: [.9, .25], paws: [.3, .6] },
     tiptail: { mouth: [.85, .45], tail: [.1, .2] }, wallsinger: { mouth: [.95, .25], tail: [.1, .3] }, dreoilin: { mouth: [.9, .4], tail: [.1, .4] },
     howlit: { mouth: [.8, .45], paws: [.5, .9], tail: [.15, .8] }, silverhowl: { mouth: [.95, .3], paws: [.5, .9], tail: [.1, .6] }, faolchu: { mouth: [.85, .4], paws: [.5, .9], tail: [.1, .75] },
-    mactire: { mouth: [.9, .3], paws: [.55, .9], tail: [.15, .4] }, mor: { mouth: [.9, .45], paws: [.5, .9], back: [.6, .15] }
+    mactire: { mouth: [.9, .3], paws: [.55, .9], tail: [.15, .4] }, mor: { mouth: [.9, .45], paws: [.5, .9], back: [.6, .15] },
+    /* Batch 3 (pucas-v25) */
+    moobit: { mouth: [.85, .4], paws: [.5, .92], back: [.5, .3] }, heatherhorn: { mouth: [.85, .4], paws: [.6, .9], back: [.4, .35] }, donncuailnge: { mouth: [.85, .45], paws: [.5, .92], back: [.35, .3] },
+    basky: { mouth: [.75, .62], back: [.45, .25], tail: [.1, .4] }, wideyawn: { mouth: [.88, .62], back: [.5, .2], tail: [.1, .4] }, liamhan: { mouth: [.9, .62], back: [.55, .2], tail: [.1, .4] }
   };
   const ANCH_DEF = { mouth: [.7, .4], paws: [.55, .9], tail: [.2, .6], back: [.45, .3], body: [.5, .55] };
   const anchorOf = (id, part) => (ANCH[id] && ANCH[id][part]) || ANCH_DEF[part] || ANCH_DEF.body;
@@ -220,6 +223,17 @@
   const run = async c => { const A = c.A("body"), D = c.D; streak(c.L, A, D, c.p, .4, 5); await sleep(400); c.L.add(F.crit, { x: D.x, y: D.y + 6, palette: c.p }); };
   R["Silver Run"] = run; R["Starlight Chase"] = run; R["Hill Run"] = run; R["Glow Dash"] = run; R["Silver Ruff"] = run;
   R["Holly Hop"] = async c => { const D = c.D; await sleep(200); c.L.add(F.collect, { x: D.x, y: D.y + 8, palette: ["#0a2010", "#1a4a20", "#2f7a2a", "#c42a1a", "#ff5a4a", "#ffd0c8", "#ffffff", "#ffffff"] }); await sleep(250); };
+  /* Batch 3 (pucas-v25): the cows moo, munch and charge; the basking sharks gulp, glide and sweep */
+  const CLOVER = ["#0a2010", "#1a4a20", "#2f7a2a", "#5aa83a", "#9ad860", "#e8f8c8", "#ffffff", "#ffffff"], SEA = ["#06202a", "#0c3a4a", "#1a6a80", "#3a9ab0", "#7ac8d8", "#c8eef4", "#ffffff", "#ffffff"];
+  R["Little Moo"] = async c => { rings(c.L, c.A("mouth"), c.D, "#f6e2c0", 2, 220, .8, true); await sleep(520); c.L.add(F.spark, { x: c.D.x, y: c.D.y + 4, palette: STONE, height: 10 }); };
+  R["Clover Munch"] = async c => { const D = c.D; await sleep(150); c.L.add(F.collect, { x: D.x, y: D.y + 8, palette: CLOVER }); await sleep(300); c.L.add(F.thud, { x: D.x, y: D.y + 6, palette: STONE, warm: "#dcd8da", height: 12 }); };
+  R["Horn Nudge"] = async c => { const A = c.A("mouth"), D = c.D; streak(c.L, A, D, c.p, .3, 3); await sleep(320); c.L.add(F.thud, { x: D.x, y: D.y + 6, palette: STONE, warm: "#dcd8da", height: 14 }); };
+  R["Hill Charge"] = async c => { const A = c.A("body"), D = c.D; streak(c.L, A, D, c.p, .4, 5); await sleep(400); c.L.add(F.crit, { x: D.x, y: D.y + 6, palette: STONE.concat("#ffffff") }); c.L.add(F.thud, { x: D.x, y: D.y + 8, palette: STONE, warm: "#dcd8da", height: 18 }); };
+  R["Mighty Bellow"] = async c => { rings(c.L, c.A("mouth"), c.D, "#f0dcb0", 4, 170, 1.0); await sleep(680); c.L.add(F.thud, { x: c.D.x, y: c.D.y + 6, palette: STONE, warm: "#f0dcb0", height: 18 }); };
+  R["Brown Bull Rush"] = async c => { const A = c.A("body"), D = c.D; streak(c.L, A, D, ramp("#8a5a3a"), .45, 6); await sleep(450); return stomp(c, true); };
+  R["Bubble Gulp"] = async c => { const D = c.D; c.L.cut(F.bubbles, { x: D.x, y: D.y + D.h * .4, palette: SEA }, 1.1); await sleep(520); c.L.add(F.spark, { x: D.x, y: D.y + 4, palette: SEA, height: 10 }); };
+  R["Fin Glide"] = async c => { const A = c.A("body"), D = c.D; streak(c.L, A, D, SEA, .4, 4); await sleep(420); c.L.cut(F.splash, { x: D.x, y: D.y + D.h * .3, stone: false }, 1); };
+  R["Big Gulp"] = async c => { const A = c.A("mouth"), D = c.D; c.L.cut(F.ripples, { x: A.x, y: A.y + A.h * .4 }, 1.1); c.L.cut(F.bubbles, { x: D.x, y: D.y + D.h * .4, palette: SEA }, 1.4); await sleep(700); c.L.add(F.splash, { x: D.x, y: D.y + D.h * .3, stone: false }); };
 
   /* the type defaults: a small move is one effect; a big move is a charge-up, the strike, then an impact spark.
      Baby, young, grown and Mythic each get a step bigger. */
@@ -286,7 +300,9 @@
     const own = { "Pebble Toss": "paws", "Splash": "target", "Pounce": "target (paws)", "Ember Flick": "tail", "Apple Bonk": "paws", "Roll Up": "whole body", "Pebble Sling": "paws", "Squirt": "blowhole", "Happy Clicks": "mouth", "Harbour Song": "mouth",
       "Croak": "mouth", "Big Croak": "mouth", "Bog Splat": "mouth", "Mud Wave": "target", "Gust": "target (wings)", "Thunder Dive": "from above", "Peck": "beak", "Starlight Rain": "from above", "Petal Storm": "target", "Landslide": "ground", "Burren Quake": "ground",
       "Ancient Stomp": "ground", "Little Howl": "mouth", "Moon Howl": "mouth", "Wall Song": "mouth", "Loud Trill": "mouth", "Hearth Song": "mouth", "Thorn Poke": "ground", "Fire Tail Flash": "tail", "Ember Glow Rush": "tail", "Turf Fire": "tail",
-      "Silver Run": "whole body", "Starlight Chase": "whole body", "Hill Run": "whole body", "Glow Dash": "whole body", "Silver Ruff": "whole body", "Holly Hop": "target" };
+      "Silver Run": "whole body", "Starlight Chase": "whole body", "Hill Run": "whole body", "Glow Dash": "whole body", "Silver Ruff": "whole body", "Holly Hop": "target",
+      "Little Moo": "mouth", "Clover Munch": "target", "Horn Nudge": "horns", "Hill Charge": "whole body", "Mighty Bellow": "mouth", "Brown Bull Rush": "whole body, then ground",
+      "Bubble Gulp": "target", "Fin Glide": "whole body", "Big Gulp": "mouth" };
     if (own[name]) return own[name];
     return { wave: mi ? "target" : "mouth", hearth: "mouth", moss: mi ? "whole body" : "ground", stone: mi ? "back" : "paws", storm: "target", bog: mi ? "target" : "mouth", glimmer: "mouth", star: mi ? "from above" : "mouth" }[type] || "mouth";
   }
@@ -318,7 +334,20 @@
     else if (k === "tune") rings(L, A, D, "#fff2c0", 3, 220, 1.1, true);
     else if (k === "pebble") L.add(F.spark, { x: A.x, y: A.y, palette: STONE, height: 12 });
     else if (k === "feather") L.cut(F.feathers, { x: D.x, y: D.y }, 1.2);
+    else if (k === "bubble") pucasBubbleUp(e.side);
     else if (k === "pinecone") { lob(L, A, D, "cone", .42); setTimeout(() => L.add(F.thud, { x: D.x, y: D.y + 6, palette: ramp("#8a5a2a"), warm: "#c08a4a", height: 12 }), 420 / SPEED); }
+  };
+
+  /* pucas-v25: the Glencar Bubble. It floats up round the front Púca, then pops with a sparkle. */
+  window.pucasBubbleUp = function (side) {
+    const host = $("#mat"), el = $("#spr" + side), m = curMatch(); if (still() || !host || !el || !m) return;
+    const s = m.sides[side], id = s.mons[s.front].id, L = BAT.mount(host), A = spot(L, el, id, "body");
+    L.cut(F.bubbles, { x: A.x, y: A.y + A.h * .45, palette: SEA }, 1.2); setTimeout(() => L.add(F.collect, { x: A.x, y: A.y, palette: SEA }), 450 / SPEED);
+  };
+  window.pucasBubblePop = function (side, id) {
+    const host = $("#mat"), el = $("#spr" + side); if (still() || !host || !el) return;
+    const L = BAT.mount(host), A = spot(L, el, id, "body");
+    L.add(F.collect, { x: A.x, y: A.y, palette: SEA }); L.add(F.spark, { x: A.x, y: A.y - 4, palette: ["#ffffff", "#e8fbff", "#c8eef4", "#7ac8d8", "#3a9ab0", "#ffffff", "#ffffff", "#ffffff"], height: 14 });
   };
 
   /* ---------- part 6.1: Mythic arrival (lab screen 1) ----------
@@ -464,7 +493,8 @@
     clare: ["Tiny glints of light over the Burren's flowers", (L, Rg) => motes(L, Rg.acc)],
     kerry: ["Sea mist and sunlight over Dingle harbour", (L, Rg) => { fogs(L, Rg.sky); beams(L, Rg.acc); }],
     laois: ["Leaves and a few fireflies in the Slieve Bloom woods", (L, Rg) => { leafs(L, Rg); motes(L, Rg.acc); }],
-    dublin: ["Holly leaves drifting down, and winter light over Howth Head", (L, Rg) => { leafs(L, Rg); beams(L, Rg.sky); }]
+    dublin: ["Holly leaves drifting down, and winter light over Howth Head", (L, Rg) => { leafs(L, Rg); beams(L, Rg.sky); }],
+    louth: ["Clouds moving over the Cooley Mountains, and light on the heather", (L, Rg) => { fogs(L, Rg.sky); beams(L, Rg.acc); }]
   };
   let ambKey = null;
   window.pucasAmb = function (key) { /* true: the canvas has this place (the small CSS particles stay off) */

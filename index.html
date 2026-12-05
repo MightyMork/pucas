@@ -1425,7 +1425,7 @@ function packsHTML() {
   const no = S.requests.find(r => r.kid === kid && r.status === "no" && !r.seen);
   let body;
   if (d.ready) body = `<button class="pack" data-act="open" aria-label="Open your pack">${packArt()}</button><p style="text-align:center;font-size:22px;margin:0">A grown-up said yes! Tap to open.</p><div style="text-align:center">${sayBtn("A grown-up said yes! Tap your pack to open it.")}</div>`;
-  else if (waiting) body = `<div class="pack" style="opacity:.7">${packArt()}</div><div class="panel" style="text-align:center"><p style="font-size:24px;margin:0">⏳ Asking a grown-up…</p><p class="sub">Your pack opens when a grown-up says yes in Donrí.</p><button class="link" data-act="nevermind">Never mind</button></div>`;
+  else if (waiting) body = `<div class="pack" style="opacity:.7">${packArt()}</div><div class="panel" style="text-align:center">${waitingPanel()}</div>`;
   else if (no) body = `<div class="panel" style="text-align:center"><p style="font-size:22px">A grown-up said not yet.<br>Maybe another day!</p>${sayBtn("A grown-up said not yet. Maybe another day!")}<button class="btn alt small" data-act="seenNo" style="margin-top:10px">OK</button></div>`;
   else body = `<div class="pack" style="animation:none">${packArt()}</div>` + (k.gems >= P.PACK_PRICE
     ? `<button class="btn green" data-act="ask">Ask for a card pack · ${P.PACK_PRICE} gems</button><p class="sub">A grown-up says yes in Donrí, then Donrí takes the gems.</p>`
@@ -2468,7 +2468,14 @@ function ask() {
   LINK.patch("cards", kid + "-pack", { req: { at: Date.now(), price: P.PACK_PRICE }, answer: null });
   LINK.notifyGrownups("Card pack", `${kid} wants to open a Púcas card pack (${P.PACK_PRICE} gems). Say yes or not yet in Donrí.`);
   LINK.log(`${kid} asked to open a Púcas card pack`, kid);
-  project(); render(); speak("Asking a grown-up!");
+  NM_ASK = false; project(); render(); speak("Asking a grown-up!");
+  LINK.saveNow().then(() => { if (!(R === "match" || R === "result" || $(".ov") || PACK)) render(); }); // the ping goes once it's saved
+}
+let NM_ASK = false; // "Never mind" asks "are you sure?" first (5 Dec 2026)
+function waitingPanel() {
+  if (NM_ASK) return `<p style="font-size:22px;margin:0">Stop asking for the pack?</p><div class="row wrap" style="justify-content:center;gap:10px;margin-top:12px"><button class="btn green" data-act="nmKeep">Keep asking</button><button class="btn alt small" data-act="nmYes">Yes, stop</button></div>`;
+  const sent = LINK.saved;
+  return `<p style="font-size:24px;margin:0">${sent ? "✅ Sent to a grown-up" : "⏳ Sending to a grown-up…"}</p><p class="sub">${sent ? "Your pack opens when a grown-up says yes in Donrí." : (LINK.state === "offline" ? "No internet just now. It sends by itself when the internet is back." : "Just a moment…")}</p><button class="link" data-act="nevermind" style="margin-top:18px">Never mind</button>`;
 }
 let PACK = null;
 async function openPack() {
@@ -2778,7 +2785,9 @@ document.addEventListener("click", e => {
     case "quit": sheet(`<h2>Stop this match?</h2><p>Your Púcas will go home for a rest.</p><button class="btn" data-act="close">Keep playing</button><button class="btn alt" data-act="quityes" style="margin-top:10px">Stop</button>`, true); break;
     case "quityes": closeSheet(); R = "home"; M = null; busy = false; VIEW = 0; try { speechSynthesis.cancel(); } catch (x) {} render(); break;
     case "ask": ask(); break;
-    case "nevermind": { LINK.patch("cards", kid + "-pack", { req: null }); LINK.log(`${kid} said never mind to the card pack`, kid); project(); render(); break; }
+    case "nevermind": NM_ASK = true; render(); break;
+    case "nmKeep": NM_ASK = false; render(); break;
+    case "nmYes": { NM_ASK = false; LINK.patch("cards", kid + "-pack", { req: null }); LINK.log(`${kid} said never mind to the card pack`, kid); project(); render(); break; }
     case "nevermind_old": { const r = S.requests.find(x => x.kid === kid && x.status === "waiting"); if (r) { r.status = "cancelled"; wrote("requests/" + r.id, kid + " said never mind"); S.inbox = S.inbox.filter(n => n.req !== r.id); save(); } render(); break; }
     case "seenNo": { const pk = LINK.doc("cards", kid + "-pack") || {}; LINK.patch("cards", kid + "-pack", { answer: { ...(pk.answer || {}), seen: true } }); project(); render(); break; }
     case "open": openPack(); break;
@@ -2922,7 +2931,7 @@ addEventListener("popstate", () => {
 { const s0 = sheet; sheet = function (...a) { s0(...a); backSync(); }; }
 { const c0 = closeSheet; closeSheet = function () { c0(); setTimeout(backSync, 0); }; }
 LINK.on(kind => {
-  if (kind === "state") { updateBar(); return; }
+  if (kind === "state") { updateBar(); if (R === "packs" && !$(".ov") && !PACK) render(); return; }
   project();
   if (R === "match" || R === "result" || $(".ov") || PACK) { updateBar(); return; }
   render();

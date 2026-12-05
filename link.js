@@ -19,6 +19,9 @@
   let cfg = ls.get("donri.cfg", {}), tok = ls.get("donri.tok", null);
   let D = ls.get("donri.cards.data", null), etag = ls.get("donri.cards.etag", null), dirty = ls.get("donri.cards.dirty", false);
   let state = "start", lastErr = null, refreshing = null, busyP = Promise.resolve(), saveT = null;
+  /* ntfy pings wait here until the change they announce is saved in the family file (5 Dec 2026),
+     so a grown-up who taps the ping straight away finds the request already in Donrí. */
+  let notes = ls.get("donri.cards.notes", []);
   const listeners = [];
   const persist = () => { ls.set("donri.cards.data", D); ls.set("donri.cards.etag", etag); ls.set("donri.cards.dirty", dirty); };
 
@@ -84,12 +87,18 @@
     if (!cfg.c || !(cfg.d || cfg.s)) { state = "nofile"; emit(); return Promise.resolve(); }
     if (!tok) { state = "signedout"; emit(); return Promise.resolve(); }
     busyP = busyP.then(async () => {
-      try { const got = await pull(force); if (dirty) await push(); state = "ok"; lastErr = null; if (got) emit(); else emitState(); }
+      try { const got = await pull(force); if (dirty) await push(); state = "ok"; lastErr = null; flushNotes(); if (got) emit(); else emitState(); }
       catch (e) { lastErr = e; state = e.code === "signed_out" ? "signedout" : (D ? "offline" : "error"); emit(); }
     });
     return busyP;
   }
   function scheduleSave() { clearTimeout(saveT); saveT = setTimeout(() => sync(false), 600); }
+  function saveNow() { clearTimeout(saveT); return sync(false); }
+  function flushNotes() {
+    if (dirty || !notes.length) return;
+    const out = notes.splice(0); ls.set("donri.cards.notes", notes);
+    out.forEach(n => { try { fetch("https://ntfy.sh/", { method: "POST", body: JSON.stringify({ topic: n.topic, title: n.title, message: n.message, tags: ["black_joker"], click: DONRI + "#" + (n.link || "today") }) }); } catch (e) {} });
+  }
   const emit = () => listeners.forEach(f => f("data"));
   const emitState = () => listeners.forEach(f => f("state"));
 
@@ -131,16 +140,17 @@
   function log(text, by) { put("activity", uid(), { text, by: by || "Púcas cards", at: Date.now() }); }
   function notifyGrownups(title, message) {
     adults().filter(m => wants(m, "stars")).forEach(m => {
-      put("inbox", uid(), { to: m.name, title, message, link: "today", at: Date.now() });
-      try { fetch("https://ntfy.sh/", { method: "POST", body: JSON.stringify({ topic: m.topic, title, message, tags: ["black_joker"], click: DONRI + "#today" }) }); } catch (e) {}
+      put("inbox", uid(), { to: m.name, title, message, link: "today/pending", at: Date.now() });
+      notes.push({ topic: m.topic, title, message, link: "today/pending" });
     });
+    ls.set("donri.cards.notes", notes);
   }
   function addXp(k, n) { const p = doc("settings", "puca-" + k); if (!p) return; patch("settings", "puca-" + k, { xp: (Number(p.xp) || 0) + n }); }
 
   window.LINK = {
     DONRI, sync, put, patch, doc, docs, today, kids, adults, kidSettings, kidPref, gems, secsLeft, jobToday, playDoc, pinHash,
-    addPlay, log, notifyGrownups, addXp,
-    get state() { return state; }, get error() { return lastErr; }, get hasData() { return !!D; },
+    addPlay, log, notifyGrownups, addXp, saveNow,
+    get state() { return state; }, get saved() { return !dirty; }, get error() { return lastErr; }, get hasData() { return !!D; },
     on(f) { listeners.push(f); },
     device() { return ls.get("donri.kid", "") || "family"; },
     pinOk(p) { const h = kidSettings().pin; return !!h && pinHash(p) === h; },
@@ -149,7 +159,9 @@
       if (D) state = "ok";
       sync(true);
       setInterval(() => { if (document.visibilityState === "visible") sync(false); }, 20000);
-      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") sync(false); });
+      /* Going to the background (e.g. switching to Donrí): save at once, before Android pauses the page. */
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" || dirty) sync(false); });
+      window.addEventListener("pagehide", () => { if (dirty) saveNow(); });
     }
   };
 })();
